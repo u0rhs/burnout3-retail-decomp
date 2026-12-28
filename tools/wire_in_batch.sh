@@ -4586,3 +4586,10 @@ cp build/mw/GtFileSystem_002129A0.o build/assembly/asm/b3/_unclassified/GtFileSy
 cp build/mw/GtFileSystem_002125F0.o build/assembly/asm/b3/_unclassified/GtFileSystem_002125F0.o
 cp build/mw/B3DebugManager_00130BF0.o build/assembly/asm/b3/_unclassified/B3DebugManager_00130BF0.o
 cp build/mw/func_0013B670.o build/assembly/asm/b3/_unclassified/func_0013B670.o
+cp build/mw/func_00131AC0.o build/assembly/asm/b3/_unclassified/func_00131AC0.o
+cp build/mw/func_00131F90.o build/assembly/asm/b3/_unclassified/func_00131F90.o
+cp build/mw/func_00131B90.o build/assembly/asm/b3/_unclassified/func_00131B90.o
+cp build/mw/func_00135280.o build/assembly/asm/b3/_unclassified/func_00135280.o
+cp build/mw/func_00135620.o build/assembly/asm/b3/_unclassified/func_00135620.o
+cp build/mw/func_0013CC70.o build/assembly/asm/b3/_unclassified/func_0013CC70.o
+cp build/mw/func_001322B0.o build/assembly/asm/b3/_unclassified/func_001322B0.o

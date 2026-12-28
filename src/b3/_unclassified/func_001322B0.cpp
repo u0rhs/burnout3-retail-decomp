@@ -1,14 +1,11 @@
-// NONMATCHING: func_001322B0 -- retail 91 / ours 90 instructions, 8 in changed runs
+// func_001322B0 -- proven byte-matched under b119p + wibo (non-gp externs sized > 8 B).
 // gaps1c: hand-drafted from the asm
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
 // gaps1c (2026-11-02): hand-drafted from the retail asm (0x1322B0..0x132418). Unnamed (no retail_names.csv row; in
 // B3Game.cpp's range). func_00132600's "wait for the next stage" step (states 7, 9, 11): the stage's slot 0xC must
 // report ready, then the frame-rate manager (gGame + 0x2DA10 = D_0051BA50) is rebuilt with 20 / 40 (or D_004E11D8 /
 // D_004E11DC when D_004E2910 is clear) for in-game / front-end stages (the front-end stage embedded at gGame+0x2C668, or
 // a game mode embedded at +0x2D6D4 / +0x2D748), and the stage's +0x1AC byte goes to D_0055D7FB. Returns 1 when done.
-// TRACK: clean
-// EQUIV: [L] written from the asm: every branch, store and call accounted for
 
 struct UnkStruct_001322B0_st {
     unsigned char pad_0[0x1AC];
@@ -29,7 +26,7 @@ struct UnkStruct_001322B0 {
 extern signed char D_004E2910;               // [C] gp-relative (lb)
 extern float D_004E11D8;
 extern float D_004E11DC;
-extern unsigned char D_0055D7FB;
+extern unsigned char D_0055D7FB[];
 extern unsigned char D_01E75640[];
 extern unsigned char D_0051BA50[];           // [C] gGame + 0x2DA10: the CGtFramerateManager
 
@@ -63,6 +60,6 @@ extern "C" int func_001322B0(UnkStruct_001322B0 * self)
             Construct__19CGtFramerateManagerFff(D_0051BA50, D_004E11DC, 0.0f);
         }
     }
-    D_0055D7FB = self->field_2DA48->field_1AC;
+    D_0055D7FB[0] = self->field_2DA48->field_1AC;
     return 1;
 }

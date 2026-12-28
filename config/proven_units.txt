@@ -4658,3 +4658,10 @@
 0x2125F0,0x7C,1,GtFileSystem_002125F0,src/b3/_unclassified/GtFileSystem_002125F0.cpp
 0x130BF0,0x24,1,B3DebugManager_00130BF0,src/b3/_unclassified/B3DebugManager_00130BF0.cpp
 0x13B670,0x30,1,func_0013B670,src/b3/_unclassified/func_0013B670.cpp
+0x131AC0,0x6C,1,func_00131AC0,src/b3/_unclassified/func_00131AC0.cpp
+0x131F90,0xFC,1,func_00131F90,src/b3/_unclassified/func_00131F90.cpp
+0x131B90,0x10C,1,func_00131B90,src/b3/_unclassified/func_00131B90.cpp
+0x135280,0x114,1,func_00135280,src/b3/_unclassified/func_00135280.cpp
+0x135620,0x118,1,func_00135620,src/b3/_unclassified/func_00135620.cpp
+0x13CC70,0x160,1,func_0013CC70,src/b3/_unclassified/func_0013CC70.cpp
+0x1322B0,0x16C,1,func_001322B0,src/b3/_unclassified/func_001322B0.cpp
