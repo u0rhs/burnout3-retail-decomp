@@ -4665,3 +4665,5 @@
 0x135620,0x118,1,func_00135620,src/b3/_unclassified/func_00135620.cpp
 0x13CC70,0x160,1,func_0013CC70,src/b3/_unclassified/func_0013CC70.cpp
 0x1322B0,0x16C,1,func_001322B0,src/b3/_unclassified/func_001322B0.cpp
+0x131990,0x104,1,func_00131990,src/b3/_unclassified/func_00131990.cpp
+0x135740,0x31C,1,func_00135740,src/b3/_unclassified/func_00135740.cpp
