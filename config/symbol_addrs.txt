@@ -424,3 +424,4 @@ mnNumFilesystems__13CGTFileSystem = 0x004E28C4; // type:u32 size:0x4
 mbInstalledToRW__13CGTFileSystem = 0x004E28C8; // type:u32 size:0x4
 mpDefaultFilesystem__13CGTFileSystem = 0x004E28CC; // type:u32 size:0x4
 mpaFilesystems__13CGTFileSystem = 0x004E28D0; // type:u32 size:0x8
+func_0044D6D0 = 0x0044D6D0;

@@ -4622,3 +4622,5 @@ cp build/mw/func_004DB330.o build/assembly/asm/b3/_unclassified/func_004DB330.o
 cp build/mw/func_004DB890.o build/assembly/asm/b3/_unclassified/func_004DB890.o
 cp build/mw/func_004DC130.o build/assembly/asm/b3/_unclassified/func_004DC130.o
 cp build/mw/func_004DCF30.o build/assembly/asm/b3/_unclassified/func_004DCF30.o
+cp build/mw/func_0044D6D0.o build/assembly/asm/b3/_unclassified/func_0044D6D0.o
+cp build/mw/func_0044E400.o build/assembly/asm/b3/_unclassified/func_0044E400.o

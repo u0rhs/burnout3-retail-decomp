@@ -1,8 +1,4 @@
-// NONMATCHING: func_0044D6D0 -- retail 844 / ours 844 instructions, 93 in changed runs
 // draftT: 844/844, 93 changed, all stack-slot offsets (code, registers, schedule otherwise identical). Found: one row-draw inline (row index, CB3MenuPageManager * const m inside, colour &m->field_0[1], float o = -30.0f) + 'off = 0x2DA04' per branch (s4/s5 CSE); value text through an inlined Prepare wrapper (by-value CGtV4d param, render cb func_00453980) fixes the schedule; 'case 0: default:' fills the first jal delay slot; frame block written out (p's at 0x228/0x220). Left: temp slot order -- MWCC allocates inlined temps by inline depth; retail = p1,p2 | reparent copies#1, captions, reparent copies#2 | value pairs | label pairs+div copies, reparent r#1, tail label, reparent r#2 | div r's
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: [L] same calls/args/stores/CFG/registers as retail; residue is only stack-slot assignment of temporaries
 
 // func_0044D6D0 -- hand-written from retail (lifter refused). Same component family as func_00451F70 /
 // func_0044E400 / func_0044D180 / func_0044CF90 (rows at self+0xC, stride 0x24; counters at 0x180/0x1A0;
@@ -108,14 +104,19 @@ static inline void func_0044D6D0_inl4(UnkStruct_0044D6D0_txt *t, const CGtV2d &p
 }
 
 // label at the row's left edge, value text right-aligned at its right edge
-static inline UnkStruct_0044D6D0_r *func_0044D6D0_inl2(UnkStruct_0044D6D0 *self, int idx, const unsigned short *label, const unsigned short *txt)
+static inline void func_0044D6D0_lbl(UnkStruct_0044D6D0 *self, UnkStruct_0044D6D0_r *e, const unsigned short *label)
 {
-    UnkStruct_0044D6D0_r *e = &self->field_C[idx];
     CB3MenuPageManager * const m = &D_01E90240;
     float z = 0.0f;
     float f = 30.0f + (e->b.field_0->field_0.marValues[0] + z * e->b.field_0->field_8.marValues[0]);
     e->b.field_10 = ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E90240.field_1A0, self->field_8 + 2, e->b.field_8);
     func_0033D4E0(e->b.field_10, CGtV2d(f, 0.0f), CGtV2d(0.0f, 0.5f), 22.0f, &m->field_0[1], (void *)(D_00665ED0[0]), label, &D_004D3130.field_0, 2);
+}
+
+static inline UnkStruct_0044D6D0_r *func_0044D6D0_inl2(UnkStruct_0044D6D0 *self, int idx, const unsigned short *label, const unsigned short *txt)
+{
+    UnkStruct_0044D6D0_r *e = &self->field_C[idx];
+    func_0044D6D0_lbl(self, e, label);
     if (txt != 0) {
         float g = e->b.field_0->field_0.marValues[0] + e->b.field_0->field_8.marValues[0];
         e->b.field_14 = (UnkStruct_0044D6D0_txt *)ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E90240.field_1A0, self->field_8 + 2, e->b.field_8);
@@ -123,6 +124,32 @@ static inline UnkStruct_0044D6D0_r *func_0044D6D0_inl2(UnkStruct_0044D6D0 *self,
         func_0044D6D0_inl4(e->b.field_14, CGtV2d(g + o, 0.0f), CGtV2d(1.0f, 0.5f), 36.0f, D_01E903C0, D_00665ED0[0], txt);
     }
     return e;
+}
+
+static inline UnkStruct_0044D6D0_r *func_0044D6D0_inl2_wrap(UnkStruct_0044D6D0 *self, int idx, const unsigned short *label, const unsigned short *txt)
+{
+    return func_0044D6D0_inl2(self, idx, label, txt);
+}
+
+static inline void func_0044D6D0_cap1(UnkStruct_0044D6D0 *self, UnkStruct_0044D6D0_r *e)
+{
+    int layer = self->field_8 + 2;
+    unsigned short *s1 = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x40);
+    func_003D0960(s1, 0x40, func_00271A00(&D_0051BA44, 0xC09), 0);
+    float x1 = e->b.field_14->field_0.marValues[0] - 20.0f;
+    e->b.field_1C = (UnkStruct_0044D6D0_fr *)ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E90240.field_1A0, layer, e->b.field_8);
+    func_003D0710(e->b.field_1C, CGtV2d(x1, 0.0f), CGtV2d(1.0f, 0.5f), &D_01E90240.field_110, 1, 1, 1, (void *)(D_00665ED0[0]), 30.0f, 3.402823466e+38f, s1, 0);
+}
+
+static inline void func_0044D6D0_cap2(UnkStruct_0044D6D0 *self, UnkStruct_0044D6D0_r *e)
+{
+    int layer = self->field_8 + 2;
+    unsigned short *s2 = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x40);
+    func_003D0960(s2, 0x40, func_00271A00(&D_0051BA44, 0xC0A), 0);
+    float z2 = 0.0f;
+    float x2 = (30.0f + e->b.field_0->field_0.marValues[0]) + z2 * (e->b.field_0->field_8.marValues[0] - 60.0f);
+    e->b.field_20 = (UnkStruct_0044D6D0_fr *)ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E90240.field_1A0, layer, e->b.field_8);
+    func_003D0710(e->b.field_20, CGtV2d(x2, 0.0f), CGtV2d(0.0f, 0.5f), &D_01E90240.field_110, 1, 1, 0, (void *)(D_00665ED0[0]), 36.0f, 3.402823466e+38f, s2, 0);
 }
 
 // 0x0044D6D0
@@ -147,7 +174,7 @@ extern "C" void func_0044D6D0(UnkStruct_0044D6D0 *self, int mode)
         func_00453680(self, idx, 10, 4);
         off = 0x2DA04;
         label = func_00271A00(&D_0051BA44, 2542);
-        func_0044D6D0_inl2(self, idx, label, txt);
+        func_0044D6D0_inl2_wrap(self, idx, label, txt);
         next = func_003EABD0(D_01ECDA68.field_0, value, 4);
         break;
     case 1:
@@ -160,7 +187,7 @@ extern "C" void func_0044D6D0(UnkStruct_0044D6D0 *self, int mode)
         func_00453680(self, idx, 10, 4);
         off = 0x2DA04;
         label = func_00271A00(&D_0051BA44, 2551);
-        func_0044D6D0_inl2(self, idx, label, txt);
+        func_0044D6D0_inl2_wrap(self, idx, label, txt);
         next = func_003EABD0(D_01ECDA6C.field_0, value, 5);
         break;
     case 2:
@@ -173,7 +200,7 @@ extern "C" void func_0044D6D0(UnkStruct_0044D6D0 *self, int mode)
         func_00453680(self, idx, 10, 4);
         off = 0x2DA04;
         label = func_00271A00(&D_0051BA44, 2541);
-        func_0044D6D0_inl2(self, idx, label, txt);
+        func_0044D6D0_inl2_wrap(self, idx, label, txt);
         next = func_003EABD0(D_01ECDA70.field_0, value, 10);
         break;
     }
@@ -199,20 +226,9 @@ extern "C" void func_0044D6D0(UnkStruct_0044D6D0 *self, int mode)
         txt = self->field_140[idx];
         func_00453680(self, idx, 11, 4);
         label = func_00271A00((char *)&D_004EE040 + off, 0x9F5);
-        UnkStruct_0044D6D0_r *e = func_0044D6D0_inl2(self, idx, label, txt);
-        int layer = self->field_8 + 2;
-        unsigned short *s1 = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x40);
-        func_003D0960(s1, 0x40, func_00271A00(&D_0051BA44, 0xC09), 0);
-        float x1 = e->b.field_14->field_0.marValues[0] - 20.0f;
-        e->b.field_1C = (UnkStruct_0044D6D0_fr *)ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E90240.field_1A0, layer, e->b.field_8);
-        func_003D0710(e->b.field_1C, CGtV2d(x1, 0.0f), CGtV2d(1.0f, 0.5f), &D_01E90240.field_110, 1, 1, 1, (void *)(D_00665ED0[0]), 30.0f, 3.402823466e+38f, s1, 0);
-        layer = self->field_8 + 2;
-        unsigned short *s2 = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x40);
-        func_003D0960(s2, 0x40, func_00271A00(&D_0051BA44, 0xC0A), 0);
-        float z2 = 0.0f;
-        float x2 = (30.0f + e->b.field_0->field_0.marValues[0]) + z2 * (e->b.field_0->field_8.marValues[0] - 60.0f);
-        e->b.field_20 = (UnkStruct_0044D6D0_fr *)ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E90240.field_1A0, layer, e->b.field_8);
-        func_003D0710(e->b.field_20, CGtV2d(x2, 0.0f), CGtV2d(0.0f, 0.5f), &D_01E90240.field_110, 1, 1, 0, (void *)(D_00665ED0[0]), 36.0f, 3.402823466e+38f, s2, 0);
+        UnkStruct_0044D6D0_r *e = func_0044D6D0_inl2_wrap(self, idx, label, txt);
+        func_0044D6D0_cap1(self, e);
+        func_0044D6D0_cap2(self, e);
         e->b.field_1C->field_10 = D_004D3140;
         e->b.field_20->field_10 = D_004D3140;
         {
