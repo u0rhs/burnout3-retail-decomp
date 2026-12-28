@@ -1,10 +1,7 @@
-// NONMATCHING: func_004D5350 -- retail 166 / ours 166 instructions, 22 in changed runs
 // gaps1 (2026-11-02): generated from the retail asm by build/vt/gaps1/gen_sinit.py (symbolic execution of this branch-free
 // static initialiser: every global load, store and call in retail's order; the stack staging of 16-byte constants folded).
 // A C++ __sinit (.init section, 0x4D3E00-0x4DD81C): the constructor code of one translation unit's globals, kept as its
 // asm label (retail's own symbol is a local __sinit_<file>). Declarations are byte arrays; types [G] from store widths.
-// TRACK: clean
-// EQUIV: [L] generated: every instruction modelled or the generator refuses; behaviour_audit quiet
 
 extern unsigned char D_004B7650[];
 extern unsigned char D_004B7654[];
@@ -89,27 +86,27 @@ extern "C" void func_004D5350()
     *(float *)D_004B7680 = 1.0f;
     *(float *)D_004B7684 = 0.5f;
     *(float *)D_004B7688 = 1.0f;
-    *(float *)(kaMovementDirections + 0x4) = -1.0f;
     *(float *)D_004B768C = 0.0f;
-    *(float *)(kaMovementDirections + 0xC) = -1.0f;
     *(float *)D_004B7690 = 0.0f;
-    *(float *)(kaMovementDirections + 0x14) = 0.0f;
     *(float *)D_004B7694 = 0.0f;
-    *(float *)(kaMovementDirections + 0x1C) = 1.0f;
     *(float *)kaMovementDirections = 0.0f;
-    *(float *)(kaMovementDirections + 0x24) = 1.0f;
+    *(float *)(kaMovementDirections + 0x4) = -1.0f;
     *(float *)(kaMovementDirections + 0x8) = -1.0f;
-    *(float *)(kaMovementDirections + 0x2C) = 1.0f;
+    *(float *)(kaMovementDirections + 0xC) = -1.0f;
     *(float *)(kaMovementDirections + 0x10) = -1.0f;
-    *(float *)(kaMovementDirections + 0x34) = 0.0f;
+    *(float *)(kaMovementDirections + 0x14) = 0.0f;
     *(float *)(kaMovementDirections + 0x18) = -1.0f;
+    *(float *)(kaMovementDirections + 0x1C) = 1.0f;
     *(float *)(kaMovementDirections + 0x20) = 0.0f;
+    *(float *)(kaMovementDirections + 0x24) = 1.0f;
     *(float *)(kaMovementDirections + 0x28) = 1.0f;
+    *(float *)(kaMovementDirections + 0x2C) = 1.0f;
     *(float *)(kaMovementDirections + 0x30) = 1.0f;
+    *(float *)(kaMovementDirections + 0x34) = 0.0f;
     *(float *)(kaMovementDirections + 0x38) = 1.0f;
     *(float *)(kaMovementDirections + 0x3C) = -1.0f;
-    *(float *)(kaMovementDirections + 0x44) = 0.0f;
     *(float *)(kaMovementDirections + 0x40) = 0.0f;
+    *(float *)(kaMovementDirections + 0x44) = 0.0f;
     *(int *)_gPosComponentP1 = (int)D_004DE590;
     *(int *)_gLapComponentP1 = (int)D_004DE570;
     *(int *)_gBoostBarComponentP1 = (int)D_004DDEC0;

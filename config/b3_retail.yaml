@@ -5599,7 +5599,8 @@ segments:
       - { start: 0x3D44C0, type: asm, name: game/unit_004D44C0, linker_section_order: .ctor }
       - { start: 0x3D5320, type: asm, name: b3/_unclassified/func_004D5320, linker_section_order: .ctor }
       - { start: 0x3D5330, type: asm, name: b3/_unclassified/func_004D5330, linker_section_order: .ctor }
-      - { start: 0x3D5350, type: asm, name: game/unit_004D5350, linker_section_order: .ctor }
+      - { start: 0x3D5350, type: asm, name: b3/_unclassified/func_004D5350, linker_section_order: .ctor }
+      - { start: 0x3D55F0, type: asm, name: game/unit_004D55F0, linker_section_order: .ctor }
       - { start: 0x3D5890, type: asm, name: b3/_unclassified/func_004D5890, linker_section_order: .ctor }
       - { start: 0x3D58E0, type: asm, name: game/unit_004D58E0, linker_section_order: .ctor }
       - { start: 0x3D5930, type: asm, name: b3/_unclassified/func_004D5930, linker_section_order: .ctor }
@@ -5641,7 +5642,9 @@ segments:
       - { start: 0x3D81A0, type: asm, name: b3/gamesource/Menu/DebugMenu/Components/B3VSelectComponent_004D81A0, linker_section_order: .ctor }  # its .init (func_004D81A0)
       - { start: 0x3D81D0, type: asm, name: game/unit_004D81D0, linker_section_order: .ctor }
       - { start: 0x3D8330, type: asm, name: b3/_unclassified/func_004D8330, linker_section_order: .ctor }
-      - { start: 0x3D83B0, type: asm, name: game/unit_004D83B0, linker_section_order: .ctor }
+      - { start: 0x3D83B0, type: asm, name: b3/_unclassified/func_004D83B0, linker_section_order: .ctor }
+      - { start: 0x3D8450, type: asm, name: game/unit_004D8450, linker_section_order: .ctor }
+      - { start: 0x3D8540, type: asm, name: b3/_unclassified/func_004D8540, linker_section_order: .ctor }
       - { start: 0x3D8680, type: asm, name: b3/_unclassified/func_004D8680, linker_section_order: .ctor }
       - { start: 0x3D8710, type: asm, name: b3/_unclassified/func_004D8710, linker_section_order: .ctor }
       - { start: 0x3D87F0, type: asm, name: b3/_unclassified/func_004D87F0, linker_section_order: .ctor }
@@ -5669,6 +5672,8 @@ segments:
       - { start: 0x3D9700, type: asm, name: b3/_unclassified/func_004D9700, linker_section_order: .ctor }
       - { start: 0x3D9770, type: asm, name: b3/_unclassified/func_004D9770, linker_section_order: .ctor }
       - { start: 0x3D97E0, type: asm, name: game/unit_004D97E0, linker_section_order: .ctor }
+      - { start: 0x3D9A70, type: asm, name: b3/_unclassified/func_004D9A70, linker_section_order: .ctor }
+      - { start: 0x3D9B10, type: asm, name: game/unit_004D9B10, linker_section_order: .ctor }
       - { start: 0x3DA130, type: asm, name: b3/_unclassified/func_004DA130, linker_section_order: .ctor }
       - { start: 0x3DA1A0, type: asm, name: game/unit_004DA1A0, linker_section_order: .ctor }
       - { start: 0x3DA280, type: asm, name: b3/_unclassified/func_004DA280, linker_section_order: .ctor }
@@ -5691,13 +5696,15 @@ segments:
       - { start: 0x3DB070, type: asm, name: b3/_unclassified/func_004DB070, linker_section_order: .ctor }
       - { start: 0x3DB0E0, type: asm, name: game/unit_004DB0E0, linker_section_order: .ctor }
       - { start: 0x3DB300, type: asm, name: b3/_unclassified/func_004DB300, linker_section_order: .ctor }
-      - { start: 0x3DB330, type: asm, name: game/unit_004DB330, linker_section_order: .ctor }
+      - { start: 0x3DB330, type: asm, name: b3/_unclassified/func_004DB330, linker_section_order: .ctor }
       - { start: 0x3DB3E0, type: asm, name: b3/_unclassified/func_004DB3E0, linker_section_order: .ctor }
       - { start: 0x3DB400, type: asm, name: game/unit_004DB400, linker_section_order: .ctor }
       - { start: 0x3DB490, type: asm, name: b3/_unclassified/func_004DB490, linker_section_order: .ctor }
       - { start: 0x3DB600, type: asm, name: b3/_unclassified/func_004DB600, linker_section_order: .ctor }
       - { start: 0x3DB620, type: asm, name: b3/_unclassified/func_004DB620, linker_section_order: .ctor }
       - { start: 0x3DB660, type: asm, name: game/unit_004DB660, linker_section_order: .ctor }
+      - { start: 0x3DB890, type: asm, name: b3/_unclassified/func_004DB890, linker_section_order: .ctor }
+      - { start: 0x3DC130, type: asm, name: b3/_unclassified/func_004DC130, linker_section_order: .ctor }
       - { start: 0x3DC2B0, type: asm, name: b3/_unclassified/func_004DC2B0, linker_section_order: .ctor }
       - { start: 0x3DC2F0, type: asm, name: b3/_unclassified/func_004DC2F0, linker_section_order: .ctor }
       - { start: 0x3DC330, type: asm, name: game/unit_004DC330, linker_section_order: .ctor }
@@ -5720,7 +5727,8 @@ segments:
       - { start: 0x3DCC60, type: asm, name: b3/_unclassified/func_004DCC60, linker_section_order: .ctor }
       - { start: 0x3DCD10, type: asm, name: game/unit_004DCD10, linker_section_order: .ctor }
       - { start: 0x3DCF10, type: asm, name: b3/_unclassified/func_004DCF10, linker_section_order: .ctor }
-      - { start: 0x3DCF30, type: asm, name: game/unit_004DCF30, linker_section_order: .ctor }
+      - { start: 0x3DCF30, type: asm, name: b3/_unclassified/func_004DCF30, linker_section_order: .ctor }
+      - { start: 0x3DCF80, type: asm, name: game/unit_004DCF80, linker_section_order: .ctor }
       - { start: 0x3DD360, type: asm, name: b3/_unclassified/func_004DD360, linker_section_order: .ctor }
       - { start: 0x3DD390, type: asm, name: b3/_unclassified/func_004DD390, linker_section_order: .ctor }
       - { start: 0x3DD410, type: asm, name: game/unit_004DD410, linker_section_order: .ctor }
