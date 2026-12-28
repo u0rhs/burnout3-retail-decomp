@@ -1762,7 +1762,7 @@ segments:
       - [0x1810E0, asm, b3/_unclassified/B3SoundCrashManager_002810E0]
       - [0x181160, asm, game/unit_00281160]
       - [0x181890, asm, b3/_unclassified/func_00281890]
-      - [0x181C30, asm, game/unit_00281C30]
+      - [0x181C30, asm, b3/_unclassified/Prepare__20CB3SoundCrashManagerFv]
       - [0x182930, asm, b3/_unclassified/B3SoundCrashManager_00282930]
       - [0x182AC0, asm, b3/_unclassified/B3SoundCrashManager_00282AC0]
       - [0x183510, asm, b3/_unclassified/B3SoundScrape_00283510]

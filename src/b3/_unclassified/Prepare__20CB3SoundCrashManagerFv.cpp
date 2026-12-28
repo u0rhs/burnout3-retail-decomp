@@ -197,10 +197,10 @@ bool CB3SoundCrashManager::Prepare()
     char b30[0x100];
     int i;
     unsigned long s1;
-    int st = field_0;
-    if (st == 3) goto S3;
-    if (st == 2) goto S2;
-    if (st == 0x18 || st == 1 || st == 0x17) {
+    switch (field_0) {
+    case 0x17:
+    case 1:
+    case 0x18:
         if (field_880 == 0) goto LOADBANK;
     L94:
         if (field_8D8 != 0) goto UNREG;
@@ -325,10 +325,7 @@ bool CB3SoundCrashManager::Prepare()
             i++;
         } while (i < 4);
         field_0 = 2;
-    } else {
-        goto RET1;
-    }
-    S2:
+    case 2:
     {
         if (func_00131E40(&D_004EE040) == 0) goto R17;
         if (field_888 == 0) goto A888;
@@ -347,13 +344,16 @@ bool CB3SoundCrashManager::Prepare()
         strcat(field_4E2, D_004E1AC4);
         field_0 = 3;
     }
-    S3:
+    case 3:
     {
         if (func_00385FD0(field_888) == 0) goto GSP;
     L25F0:
         if (func_003865A0(field_888, field_4E2, 0, 0, 0, 4) != 0) goto OK3;
         return false;
     }
+    }
+RET1:
+    return true;
 LOADBANK:
     if (field_8E1 == 0) {
         if (func_00131E40(&D_004EE040) != 0) {
@@ -419,6 +419,5 @@ GSP:
 OK3:
     field_8E2 = 1;
     field_0 = 0x17;
-RET1:
-    return true;
+    goto RET1;
 }
