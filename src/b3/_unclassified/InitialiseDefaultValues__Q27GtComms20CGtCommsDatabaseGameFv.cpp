@@ -1,11 +1,11 @@
-// NONMATCHING: AddEntry__Q27GtComms16CGtCommsDatabaseFPiPCcPCcPCciiii -- retail 126 / ours 126 instructions, 9 in changed runs
+// NONMATCHING: InitialiseDefaultValues__Q27GtComms20CGtCommsDatabaseGameFv -- retail 73 / ours 73 instructions, 5 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21BD80). Registers an int (type 1): t2 -> +8, t3 -> +4, the 9th (stack) argument ->
-// +0x1C; flag bit 0 when t2 or t3 is non-zero.
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x24FE90). Points the two record tables into the blob at
+// +0xE530, then re-adds every live entry and frees those whose name check (slot 0x14) fails.
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::AddEntry(int*,const char*,const char*,const char*,int,int,int,int).
+// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabaseGame::InitialiseDefaultValues().
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -126,25 +126,26 @@ static inline UnkStruct_vdb_rec * func_0024FFC0_inl1(UnkStruct_vdb_rec * t, int 
     return 0;
 }
 
-// 0x0021BD80
-extern "C" void AddEntry__Q27GtComms16CGtCommsDatabaseFPiPCcPCcPCciiii(UnkStruct_vdb_db * db, void * var, const char * a, const char * b, const char * name,
-                               int flags, int t2, int t3, int last)
+// 0x0024FE90
+extern "C" void InitialiseDefaultValues__Q27GtComms20CGtCommsDatabaseGameFv(UnkStruct_vdb_game * db)
 {
-    int hash;
-    UnkStruct_vdb_entry * e = func_0021B9B0_inl1(db, a, b, name, &hash);
-    e->field_C = a;
-    e->field_10 = b;
-    e->field_14 = name;
-    e->field_18 = hash;
-    e->field_1D = (unsigned char)flags;
-    db->field_8++;
-    e->field_1E = 1;
-    e->field_0 = var;
-    e->field_1C = (unsigned char)last;
-    e->field_8 = t2;
-    e->field_4 = t3;
-    if (t3 != 0 || t2 != 0) {
-        e->field_1D |= 1;
+    UnkStruct_vdb_blob * b = (UnkStruct_vdb_blob *)db->field_E530;
+    db->field_E520 = b->field_4;
+    db->field_E524 = (UnkStruct_vdb_rec *)((unsigned char *)b + 0x14);
+    db->field_E528 = b->field_C;
+    db->field_E52C = (UnkStruct_vdb_rec *)((unsigned char *)b + b->field_10);
+    int n = db->field_8;
+    int i = 0;
+    int seen = 0;
+    for (; seen < n && i < db->field_10; i++) {
+        UnkStruct_vdb_entry * e = &db->field_C20[i];
+        if (e->field_1E == 0) {
+            continue;
+        }
+        db->vfunc_10(e);
+        if (db->vfunc_14(e->field_14) == 0) {
+            RemoveEntryCore__Q27GtComms16CGtCommsDatabaseFPQ27GtComms21CGtCommsDatabaseEntry(db, e);
+        }
+        seen++;
     }
-    func_0021B9B0_inl2(db, e, name);
 }

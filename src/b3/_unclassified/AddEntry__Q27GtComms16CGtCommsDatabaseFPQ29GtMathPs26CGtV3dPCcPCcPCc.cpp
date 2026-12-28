@@ -1,11 +1,10 @@
-// NONMATCHING: CheckFileValid__Q27GtComms20CGtCommsDatabaseGameFPCc -- retail 42 / ours 45 instructions, 25 in changed runs
+// NONMATCHING: AddEntry__Q27GtComms16CGtCommsDatabaseFPQ29GtMathPs26CGtV3dPCcPCcPCc -- retail 107 / ours 107 instructions, 9 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x24FDE0). 1 when the name's hash is not in the
-// second table, else its value != 0.
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21B9B0). Registers a vector tuning variable (type 5).
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabaseGame::CheckFileValid(const char*).
+// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::AddEntry(GtMathPs2::CGtV3d*,const char*,const char*,const char*).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -73,8 +72,8 @@ extern "C" void Construct__Q27GtComms16CGtCommsDatabaseFPQ27GtComms21CGtCommsDat
 static inline UnkStruct_vdb_entry * func_0021B9B0_inl1(UnkStruct_vdb_db * db, const char * a, const char * b,
                                                        const char * name, int * hash)
 {
-    char path[0x200];
     char tmp[0x10];
+    char path[0x200];
     strcpy(path, a);
     strcat(path, b);
     if (path[strlen(path) - 1] != '/') {
@@ -126,13 +125,18 @@ static inline UnkStruct_vdb_rec * func_0024FFC0_inl1(UnkStruct_vdb_rec * t, int 
     return 0;
 }
 
-// 0x0024FDE0
-extern "C" int CheckFileValid__Q27GtComms20CGtCommsDatabaseGameFPCc(UnkStruct_vdb_game * db, const char * name)
+// 0x0021B9B0
+extern "C" void AddEntry__Q27GtComms16CGtCommsDatabaseFPQ29GtMathPs26CGtV3dPCcPCcPCc(UnkStruct_vdb_db * db, void * var, const char * a, const char * b, const char * name)
 {
-    int key = CalculateHash__7CGtHashFPCc(name);
-    UnkStruct_vdb_rec * r = func_0024FFC0_inl1(db->field_E52C, db->field_E528, key);
-    if (r == 0) {
-        return 1;
-    }
-    return r->field_0 != 0;
+    int hash;
+    UnkStruct_vdb_entry * e = func_0021B9B0_inl1(db, a, b, name, &hash);
+    e->field_C = a;
+    e->field_10 = b;
+    e->field_14 = name;
+    e->field_18 = hash;
+    e->field_1D = 0;
+    db->field_8++;
+    e->field_1E = 5;
+    e->field_0 = var;
+    func_0021B9B0_inl2(db, e, name);
 }

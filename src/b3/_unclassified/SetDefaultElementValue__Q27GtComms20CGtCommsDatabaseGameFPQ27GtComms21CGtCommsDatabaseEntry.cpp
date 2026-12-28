@@ -1,10 +1,11 @@
-// NONMATCHING: RemoveEntry__Q27GtComms16CGtCommsDatabaseFPv -- retail 37 / ours 35 instructions, 17 in changed runs
+// NONMATCHING: SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry -- retail 80 / ours 87 instructions, 30 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21B910). Finds the live entry of ptr and removes it through slot 0xC.
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x24FFC0). Writes the entry's default from the first
+// record table (by hash): count >= 2 copies count words from the blob, else by type (1 / 2 word, 3 bool, 5 16 bytes).
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::RemoveEntry(void*).
+// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabaseGame::SetDefaultElementValue(GtComms::CGtCommsDatabaseEntry*).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -125,22 +126,47 @@ static inline UnkStruct_vdb_rec * func_0024FFC0_inl1(UnkStruct_vdb_rec * t, int 
     return 0;
 }
 
-// 0x0021B910
-extern "C" void RemoveEntry__Q27GtComms16CGtCommsDatabaseFPv(UnkStruct_vdb_db * db, void * ptr)
+typedef unsigned int u_long128 __attribute__((mode(TI)));
+
+static inline UnkStruct_vdb_rec * find_val_rec(UnkStruct_vdb_game * db, int key)
 {
-    UnkStruct_vdb_entry * e = 0;
-    int seen = 0;
-    for (int i = 0; seen < db->field_8 && i < db->field_10; i++) {
-        UnkStruct_vdb_entry * c = &db->field_C[i];
-        if (c->field_1E != 0) {
-            if (c->field_0 == ptr) {
-                e = c;
-                break;
-            }
-            seen++;
+    int lo = -1;
+    int hi = db->field_E520;
+    while (hi - lo >= 2) {
+        int mid = (hi + lo) / 2;
+        UnkStruct_vdb_rec * cur = &db->field_E524[mid];
+        if (cur->field_4 == key) {
+            return cur;
+        }
+        if (key < cur->field_4) {
+            hi = mid;
+        } else {
+            lo = mid;
         }
     }
-    if (e != 0) {
-        db->vfunc_C(e);
+    return 0;
+}
+
+// 0x0024FFC0
+extern "C" void SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry(UnkStruct_vdb_game * db, UnkStruct_vdb_entry * e)
+{
+    UnkStruct_vdb_rec * r = find_val_rec(db, e->field_18);
+    if (r != 0) {
+        if (e->field_1C >= 2) {
+            memcpy(e->field_0, (unsigned char *)db + r->field_0 + 0xE530, e->field_1C << 2);
+        } else {
+            switch (e->field_1E) {
+            case 1:
+            case 2:
+                *(unsigned int *)e->field_0 = r->field_0;
+                break;
+            case 3:
+                *(unsigned char *)e->field_0 = r->field_0 != 0;
+                break;
+            case 5:
+                *(u_long128 *)e->field_0 = *(u_long128 *)((unsigned char *)db + r->field_0 + 0xE530);
+                break;
+            }
+        }
     }
 }

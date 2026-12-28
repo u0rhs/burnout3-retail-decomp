@@ -1,11 +1,10 @@
-// NONMATCHING: AddEntry__Q27GtComms16CGtCommsDatabaseFPfPCcPCcPCciffi -- retail 133 / ours 133 instructions, 9 in changed runs
+// NONMATCHING: RemoveEntry__Q27GtComms16CGtCommsDatabaseFPv -- retail 37 / ours 35 instructions, 17 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21BB60). Registers a float (type 2): f12 -> +8, f13 -> +4, flag bit 0 when either
-// is non-zero.
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21B910). Finds the live entry of ptr and removes it through slot 0xC.
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::AddEntry(float*,const char*,const char*,const char*,int,float,float,int).
+// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::RemoveEntry(void*).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -126,25 +125,27 @@ static inline UnkStruct_vdb_rec * func_0024FFC0_inl1(UnkStruct_vdb_rec * t, int 
     return 0;
 }
 
-// 0x0021BB60
-extern "C" void AddEntry__Q27GtComms16CGtCommsDatabaseFPfPCcPCcPCciffi(UnkStruct_vdb_db * db, void * var, const char * a, const char * b, const char * name,
-                                 int flags, float f12, float f13, int last)
+static inline UnkStruct_vdb_entry * find_entry(UnkStruct_vdb_db * db, void * ptr)
 {
-    int hash;
-    UnkStruct_vdb_entry * e = func_0021B9B0_inl1(db, a, b, name, &hash);
-    e->field_C = a;
-    e->field_10 = b;
-    e->field_14 = name;
-    e->field_18 = hash;
-    e->field_1D = (unsigned char)flags;
-    db->field_8++;
-    e->field_1E = 2;
-    e->field_0 = var;
-    e->field_1C = (unsigned char)last;
-    *(float *)&e->field_8 = f12;
-    *(float *)&e->field_4 = f13;
-    if (f13 != 0.0f || f12 != 0.0f) {
-        e->field_1D |= 1;
+    int i = 0;
+    int seen = 0;
+    for (; seen < db->field_8 && i < db->field_10; i++) {
+        UnkStruct_vdb_entry * c = &db->field_C[i];
+        if (c->field_1E != 0) {
+            if (c->field_0 == ptr) {
+                return c;
+            }
+            seen++;
+        }
     }
-    func_0021B9B0_inl2(db, e, name);
+    return 0;
+}
+
+// 0x0021B910
+extern "C" void RemoveEntry__Q27GtComms16CGtCommsDatabaseFPv(UnkStruct_vdb_db * db, void * ptr)
+{
+    UnkStruct_vdb_entry * e = find_entry(db, ptr);
+    if (e != 0) {
+        db->vfunc_C(e);
+    }
 }

@@ -1,10 +1,11 @@
-// NONMATCHING: AddEntry__Q27GtComms16CGtCommsDatabaseFPQ29GtMathPs26CGtV3dPCcPCcPCc -- retail 107 / ours 107 instructions, 9 in changed runs
+// NONMATCHING: AddEntry__Q27GtComms16CGtCommsDatabaseFPfPCcPCcPCciffi -- retail 133 / ours 133 instructions, 9 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21B9B0). Registers a vector tuning variable (type 5).
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21BB60). Registers a float (type 2): f12 -> +8, f13 -> +4, flag bit 0 when either
+// is non-zero.
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::AddEntry(GtMathPs2::CGtV3d*,const char*,const char*,const char*).
+// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::AddEntry(float*,const char*,const char*,const char*,int,float,float,int).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -72,8 +73,8 @@ extern "C" void Construct__Q27GtComms16CGtCommsDatabaseFPQ27GtComms21CGtCommsDat
 static inline UnkStruct_vdb_entry * func_0021B9B0_inl1(UnkStruct_vdb_db * db, const char * a, const char * b,
                                                        const char * name, int * hash)
 {
-    char path[0x200];
     char tmp[0x10];
+    char path[0x200];
     strcpy(path, a);
     strcat(path, b);
     if (path[strlen(path) - 1] != '/') {
@@ -125,8 +126,9 @@ static inline UnkStruct_vdb_rec * func_0024FFC0_inl1(UnkStruct_vdb_rec * t, int 
     return 0;
 }
 
-// 0x0021B9B0
-extern "C" void AddEntry__Q27GtComms16CGtCommsDatabaseFPQ29GtMathPs26CGtV3dPCcPCcPCc(UnkStruct_vdb_db * db, void * var, const char * a, const char * b, const char * name)
+// 0x0021BB60
+extern "C" void AddEntry__Q27GtComms16CGtCommsDatabaseFPfPCcPCcPCciffi(UnkStruct_vdb_db * db, void * var, const char * a, const char * b, const char * name,
+                                 int flags, float f12, float f13, int last)
 {
     int hash;
     UnkStruct_vdb_entry * e = func_0021B9B0_inl1(db, a, b, name, &hash);
@@ -134,9 +136,15 @@ extern "C" void AddEntry__Q27GtComms16CGtCommsDatabaseFPQ29GtMathPs26CGtV3dPCcPC
     e->field_10 = b;
     e->field_14 = name;
     e->field_18 = hash;
-    e->field_1D = 0;
+    e->field_1D = (unsigned char)flags;
     db->field_8++;
-    e->field_1E = 5;
+    e->field_1E = 2;
     e->field_0 = var;
+    e->field_1C = (unsigned char)last;
+    *(float *)&e->field_8 = f12;
+    *(float *)&e->field_4 = f13;
+    if (f13 != 0.0f || f12 != 0.0f) {
+        e->field_1D |= 1;
+    }
     func_0021B9B0_inl2(db, e, name);
 }

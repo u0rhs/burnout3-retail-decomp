@@ -1,11 +1,11 @@
-// NONMATCHING: SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry -- retail 80 / ours 87 instructions, 30 in changed runs
+// NONMATCHING: AddEntry__Q27GtComms16CGtCommsDatabaseFPiPCcPCcPCciiii -- retail 126 / ours 126 instructions, 9 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x24FFC0). Writes the entry's default from the first
-// record table (by hash): count >= 2 copies count words from the blob, else by type (1 / 2 word, 3 bool, 5 16 bytes).
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x21BD80). Registers an int (type 1): t2 -> +8, t3 -> +4, the 9th (stack) argument ->
+// +0x1C; flag bit 0 when t2 or t3 is non-zero.
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabaseGame::SetDefaultElementValue(GtComms::CGtCommsDatabaseEntry*).
+// -- not evidence. [L] research/retail_names.csv (high): GtComms::CGtCommsDatabase::AddEntry(int*,const char*,const char*,const char*,int,int,int,int).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -73,8 +73,8 @@ extern "C" void Construct__Q27GtComms16CGtCommsDatabaseFPQ27GtComms21CGtCommsDat
 static inline UnkStruct_vdb_entry * func_0021B9B0_inl1(UnkStruct_vdb_db * db, const char * a, const char * b,
                                                        const char * name, int * hash)
 {
-    char path[0x200];
     char tmp[0x10];
+    char path[0x200];
     strcpy(path, a);
     strcat(path, b);
     if (path[strlen(path) - 1] != '/') {
@@ -126,29 +126,25 @@ static inline UnkStruct_vdb_rec * func_0024FFC0_inl1(UnkStruct_vdb_rec * t, int 
     return 0;
 }
 
-// 0x0024FFC0
-extern "C" void SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry(UnkStruct_vdb_game * db, UnkStruct_vdb_entry * e)
+// 0x0021BD80
+extern "C" void AddEntry__Q27GtComms16CGtCommsDatabaseFPiPCcPCcPCciiii(UnkStruct_vdb_db * db, void * var, const char * a, const char * b, const char * name,
+                               int flags, int t2, int t3, int last)
 {
-    UnkStruct_vdb_rec * r = func_0024FFC0_inl1(db->field_E524, db->field_E520, e->field_18);
-    if (r == 0) {
-        return;
+    int hash;
+    UnkStruct_vdb_entry * e = func_0021B9B0_inl1(db, a, b, name, &hash);
+    e->field_C = a;
+    e->field_10 = b;
+    e->field_14 = name;
+    e->field_18 = hash;
+    e->field_1D = (unsigned char)flags;
+    db->field_8++;
+    e->field_1E = 1;
+    e->field_0 = var;
+    e->field_1C = (unsigned char)last;
+    e->field_8 = t2;
+    e->field_4 = t3;
+    if (t3 != 0 || t2 != 0) {
+        e->field_1D |= 1;
     }
-    if (e->field_1C >= 2) {
-        memcpy(e->field_0, (unsigned char *)db + r->field_0 + 0xE530, e->field_1C << 2);
-        return;
-    }
-    switch (e->field_1E) {
-    case 1:
-    case 2:
-        *(unsigned int *)e->field_0 = r->field_0;
-        break;
-    case 3:
-        *(unsigned char *)e->field_0 = r->field_0 != 0;
-        break;
-    case 5: {
-        struct Q { unsigned int w[4]; };
-        *(Q *)e->field_0 = *(Q *)((unsigned char *)db + r->field_0 + 0xE530);
-        break;
-    }
-    }
+    func_0021B9B0_inl2(db, e, name);
 }

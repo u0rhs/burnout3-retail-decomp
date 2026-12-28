@@ -24,10 +24,11 @@ public:
     unsigned char field_2DA66;        // [C] the half-rate flag func_00132600 reads (UpdatePostRenderWait(2, 8))
 };
 
-extern unsigned char D_004EB1E0;      // [C] the CB3DebugManager object's first byte, read as a flag
-extern unsigned char D_0051BAD4;
-extern unsigned char D_00665E50;
-extern unsigned char D_00665E51;
+struct UnkStruct_B { unsigned char field_0; unsigned char pad_1[0xF]; };
+extern UnkStruct_B D_004EB1E0;      // [C] the CB3DebugManager object's first byte, read as a flag
+extern UnkStruct_B D_0051BAD4;
+extern UnkStruct_B D_00665E50;
+extern UnkStruct_B D_00665E51;
 extern unsigned char D_00522660[];    // [C] the world's CGtTimer (Start__8CGtTimerFv / Stop__8CGtTimerFv a0)
 extern unsigned char D_01E75640[];    // [C] the CB3SoundManager (Pause__15CB3SoundManagerFv a0)
 
@@ -38,19 +39,26 @@ extern "C" void Unpause__15CB3SoundManagerFv(void *);
 extern "C" void SetPause__15CB3InputManagerFb(void *, bool);
 extern "C" void func_001F4290(int);
 
+static inline bool is_paused()
+{
+    if (D_00665E51.field_0 != 0 || D_00665E50.field_0 != 0) return true;
+    return false;
+}
 // 0x00132090
 void CB3Game::UpdatePreSimulation()
 {
     if (field_2DA54 < 0) {
-        if (!(D_00665E51 != 0 || D_00665E50 != 0)) {
-            if (D_0051BAD4 != 0 && D_004EB1E0 != 0) {
+        if (!is_paused()) {
+            int ok = (D_0051BAD4.field_0 != 0);
+            if (ok) ok = (D_004EB1E0.field_0 != 0);
+            if ((ok ^ 1) == 0) {
                 Start__8CGtTimerFv(D_00522660);
             } else {
                 Stop__8CGtTimerFv(D_00522660);
             }
         }
     }
-    if (D_004EB1E0 == 0) {
+    if (D_004EB1E0.field_0 == 0) {
         return;
     }
     if (field_2DA66 != field_2DA65) {
@@ -69,15 +77,14 @@ void CB3Game::UpdatePreSimulation()
         field_2DA58 = -1;
         field_2DA5C = -1;
     }
-    if (field_2DA54 == -1 || field_2DA5C == -1) {
-        return;
+    if (field_2DA54 != -1 && field_2DA5C != -1) {
+        if (field_2DA54 == field_2DA5C) {
+            field_2DA54 = -1;
+            Unpause__15CB3SoundManagerFv(D_01E75640);
+            SetPause__15CB3InputManagerFb(field_7080, false);
+            Start__8CGtTimerFv(D_00522660);
+        }
+        field_2DA58 = -1;
+        field_2DA5C = -1;
     }
-    if (field_2DA54 == field_2DA5C) {
-        field_2DA54 = -1;
-        Unpause__15CB3SoundManagerFv(D_01E75640);
-        SetPause__15CB3InputManagerFb(field_7080, false);
-        Start__8CGtTimerFv(D_00522660);
-    }
-    field_2DA58 = -1;
-    field_2DA5C = -1;
 }
