@@ -4679,3 +4679,10 @@
 0x4DA470,0x8C,1,func_004DA470,src/b3/_unclassified/func_004DA470.cpp
 0x4D6B30,0x90,1,func_004D6B30,src/b3/_unclassified/func_004D6B30.cpp
 0x4D6080,0xA4,1,func_004D6080,src/b3/_unclassified/func_004D6080.cpp
+0x4D89C0,0x78,1,func_004D89C0,src/b3/_unclassified/func_004D89C0.cpp
+0x4D9660,0x9C,1,func_004D9660,src/b3/_unclassified/func_004D9660.cpp
+0x4D8710,0xD4,1,func_004D8710,src/b3/_unclassified/func_004D8710.cpp
+0x4DC6F0,0xF8,1,func_004DC6F0,src/b3/_unclassified/func_004DC6F0.cpp
+0x4DC7F0,0x148,1,func_004DC7F0,src/b3/_unclassified/func_004DC7F0.cpp
+0x4D87F0,0x154,1,func_004D87F0,src/b3/_unclassified/func_004D87F0.cpp
+0x4DB490,0x168,1,func_004DB490,src/b3/_unclassified/func_004DB490.cpp
