@@ -1,14 +1,10 @@
-// NONMATCHING: Construct__19CB3MemoryManagerPS2Fv -- retail 399 / ours 389 instructions, 56 in changed runs
 // gaps1b: hand-drafted from the asm
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
 // gaps1b (2026-11-02): hand-drafted from the retail asm (0x222650). The PS2 memory map [C every constant]: fixed blocks
 // (layout -1) from the arena D_0067D880, then three overlapping layouts 0 / 1 / 2 from arena + 0x3E3800 (the active one
 // is +0x984, set later). Block objects 16 bytes apart; arguments (block, base, layout, size).
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
 // -- not evidence. [L] research/retail_names.csv (high): CB3MemoryManagerPS2::Construct().
-// TRACK: clean
-// EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
 // [C] the PS2 memory manager (theMemMgr, a0 of Update__19CB3MemoryManagerPS2Fv in func_00132600): 16-byte CB3ManagedMemoryBlock objects
 // at +0x4 .. +0x9BC (a0 of their Construct / GetMemoryBlock / ReleaseMemoryBlock / Update), the active layout at
@@ -38,7 +34,7 @@ extern "C" void free(void *);
 // 0x00222650
 extern "C" void Construct__19CB3MemoryManagerPS2Fv(UnkStruct_mm * m)
 {
-    unsigned char * a = D_0067D880;
+    unsigned char * a = (unsigned char *)((unsigned int)D_0067D880);
     unsigned char * b = a + 0x3E3800;
     int i;
     m->field_984 = -1;
@@ -55,10 +51,10 @@ extern "C" void Construct__19CB3MemoryManagerPS2Fv(UnkStruct_mm * m)
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x64), a + 0x39D800, -1, 0x4000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0xF4), a + 0x3C3000, -1, 0x20800);
     for (i = 0; i < 8; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x74 + i * 16), a + i * 0x4300 + 0x3A1800, -1, 0x4300);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x74), a + i * 0x4300 + 0x3A1800, -1, 0x4300);
     // layout 0
     for (i = 0; i < 2; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x8E4 + i * 16), b + i * 0x72000, 0, 0x72000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x8E4), b + i * 0x72000, 0, 0x72000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x904), b + 0xE4000, 0, 0x20000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x914), b + 0x104000, 0, 0x8800);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x934), b + 0x10C800, 0, 0xE0000);
@@ -70,28 +66,28 @@ extern "C" void Construct__19CB3MemoryManagerPS2Fv(UnkStruct_mm * m)
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x9AC), b + 0x103BC80, 0, 0x221000);
     // layout 1
     for (i = 0; i < 6; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x104 + i * 16), b + i * 0x72000, 1, 0x72000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x104), b + i * 0x72000, 1, 0x72000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x164), b + 0x5AC000, 1, 0x8800);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x174), b + 0x5B4800, 1, 0x780000);
     for (i = 0; i < 10; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x184 + i * 16), b + i * 0x28000 + 0xD34800, 1, 0x28000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x184), b + i * 0x28000 + 0xD34800, 1, 0x28000);
     for (i = 0; i < 18; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x224 + i * 16), b + i * 0x18000 + 0xEC4800, 1, 0x18000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x224), b + i * 0x18000 + 0xEC4800, 1, 0x18000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x344), b + 0x1074800, 1, 0x180000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x354), b + 0x11F4800, 1, 0x18000);
     for (i = 0; i < 12; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x364 + i * 16), b + (i << 18) + 0x2AC000, 1, 0x40000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x364), b + (i << 18) + 0x2AC000, 1, 0x40000);
     // layout 2
     for (i = 0; i < 6; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x424 + i * 16), b + i * 0x72000, 2, 0x72000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x424), b + i * 0x72000, 2, 0x72000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x484), b + 0x5AC000, 2, 0x8800);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x494), b + 0x5B4800, 2, 0x580000);
     for (i = 0; i < 19; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x4A4 + i * 16), b + i * 0x28000 + 0xB34800, 2, 0x28000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x4A4), b + i * 0x28000 + 0xB34800, 2, 0x28000);
     for (i = 0; i < 35; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x5D4 + i * 16), b + i * 0x18000 + 0xE2C800, 2, 0x18000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x5D4), b + i * 0x18000 + 0xE2C800, 2, 0x18000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x804), b + 0x1174800, 2, 0x180000);
     Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x814), b + 0x12F4800, 2, 0x18000);
     for (i = 0; i < 12; i++)
-        Construct__21CB3ManagedMemoryBlockFPvii(func_00222300_inl1(m, 0x824 + i * 16), b + (i << 18) + 0x2AC000, 2, 0x40000);
+        Construct__21CB3ManagedMemoryBlockFPvii(((unsigned char *)m + i * 16 + 0x824), b + (i << 18) + 0x2AC000, 2, 0x40000);
 }

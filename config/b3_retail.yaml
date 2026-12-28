@@ -1153,7 +1153,7 @@ segments:
       - [0x1224C0, asm, game/unit_002224C0]
       - [0x1225C0, asm, b3/_unclassified/B3MemoryManagerPS2_002225C0]
       - [0x122620, asm, b3/_unclassified/B3MemoryManagerPS2_00222620]
-      - [0x122650, asm, game/unit_00222650]
+      - [0x122650, asm, b3/_unclassified/func_00222650]
       - [0x122C90, asm, b3/_unclassified/func_00222C90]
       - [0x122CA0, asm, game/unit_00222CA0]
       - [0x1253C0, asm, b3/_unclassified/B3GraphicsManagerPS2_002253C0]
