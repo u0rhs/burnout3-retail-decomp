@@ -4700,3 +4700,5 @@
 0x133BB0,0x6B0,1,func_00133BB0,src/b3/_unclassified/func_00133BB0.cpp
 0x222650,0x640,1,func_00222650,src/b3/_unclassified/func_00222650.cpp
 0x4D3E60,0x490,1,func_004D3E60,src/b3/_unclassified/func_004D3E60.cpp
+0x12EB30,0x3C0,1,func_0012EB30,src/b3/_unclassified/func_0012EB30.cpp
+0x132600,0xB78,1,func_00132600,src/b3/_unclassified/func_00132600.cpp

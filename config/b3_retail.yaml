@@ -70,7 +70,7 @@ segments:
       - [0x01E3A0, asm, sce/libcdvd]
       - [0x01FD00, asm, runtime/libc]           # newlib libc
       - [0x02BFA0, asm, runtime/libgcc]         # __muldi3, __divdi3 family (each with its __clz_tab), fp-bit
-      - [0x02EB30, asm, game/unit_0012EB30]
+      - [0x02EB30, asm, b3/_unclassified/func_0012EB30]
       - [0x02EEF0, asm, b3/_unclassified/ResetControllerDeadTime__20CB3ControllerMappingFv]
       - [0x02EF00, asm, b3/_unclassified/GetControllerDeadTime__20CB3ControllerMappingFv]
       - [0x02EF20, asm, b3/_unclassified/func_0012EF20]
@@ -136,7 +136,7 @@ segments:
       - [0x0322B0, asm, b3/_unclassified/func_001322B0]
       - [0x032420, asm, b3/_unclassified/func_00132420]
       - [0x032560, asm, b3/_unclassified/func_00132560]
-      - [0x032600, asm, game/unit_00132600]
+      - [0x032600, asm, b3/_unclassified/func_00132600]
       - [0x033180, asm, b3/_unclassified/func_00133180]
       - [0x033190, asm, game/unit_00133190]
       - [0x033BB0, asm, b3/_unclassified/func_00133BB0]
