@@ -93,9 +93,9 @@ static inline void func_00457B20_inl5(UnkStruct_00457B20 * self)
     for (int i = 0; i < 2; i++)
         func_00457B20_inl3(self, self->field_18[i]);
 }
-static inline void func_00457B20_inl6(UnkStruct_00457B20 * self, const unsigned short * text, int n)
+static inline void func_00457B20_inl6(UnkStruct_00457B20 * self, const unsigned short * text, int n, const CGtV4d &col = D_004D3580)
 {
-    func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), D_004D3580, n, 0, 0, D_00665ED0.pFont, 52.0f,
+    func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), col, n, 0, 0, D_00665ED0.pFont, 52.0f,
                   3.402823466e+38f, text, 0);
 }
 static inline void func_00457B20_inl7(UnkStruct_00457B20 * self, CGt2dObject *& slot, const unsigned short * text, float x,
@@ -115,9 +115,14 @@ static inline void func_00457B20_inl8(UnkStruct_00457B20 * self, CGt2dObject *& 
     func_00457B20_inl2(slot, 2);
 }
 
+static inline void func_00457B20_inl10(UnkStruct_00457B20 * self, const unsigned short * p3, const CGtV4d &col)
+{
+    func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), col, 5, 0, 0, D_00665ED0.pFont, 52.0f,
+                  3.402823466e+38f, p3, 0);
+}
 // 0x00457B20
 extern "C" void func_00457B20(UnkStruct_00457B20 * self, CGt2dFrame * frame, const unsigned short * p3, const unsigned short * p4,
-                              int mode, int p6, int p7)
+                              int mode, void * p6, int p7)
 {
     UnkStruct_D_0066A4C0 * const cols = &D_0066A4C0;
     self->field_48 = frame;
@@ -127,26 +132,26 @@ extern "C" void func_00457B20(UnkStruct_00457B20 * self, CGt2dFrame * frame, con
     case 0:
         func_00457B20_inl5(self);
         func_00457B20_inl4(self);
-        func_00457B20_inl6(self, p3, 1);
+        func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), D_004D3580, 1, 0, 0, D_00665ED0.pFont, 52.0f, 3.402823466e+38f, p3, 0);
         break;
     case 1:
         func_00457B20_inl4(self);
-        func_00457B20_inl6(self, p3, 4);
+        func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), D_004D3580, 4, 0, 0, D_00665ED0.pFont, 52.0f, 3.402823466e+38f, p3, 0);
         break;
     case 2:
         func_00457B20_inl5(self);
         func_00457B20_inl4(self);
-        func_00457B20_inl6(self, p3, 1);
+        func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), D_004D3580, 1, 0, 0, D_00665ED0.pFont, 52.0f, 3.402823466e+38f, p3, 0);
         break;
     case 3:
         func_00457B20_inl5(self);
         func_00457B20_inl4(self);
-        func_00457B20_inl6(self, p3, 2);
+        func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), D_004D3580, 2, 0, 0, D_00665ED0.pFont, 52.0f, 3.402823466e+38f, p3, 0);
         break;
     case 4:
         func_00457B20_inl5(self);
         func_00457B20_inl4(self);
-        func_00457B20_inl6(self, p3, 3);
+        func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), D_004D3580, 3, 0, 0, D_00665ED0.pFont, 52.0f, 3.402823466e+38f, p3, 0);
         break;
     case 5:
         if (self->field_10[0] == 0)
@@ -188,12 +193,12 @@ extern "C" void func_00457B20(UnkStruct_00457B20 * self, CGt2dFrame * frame, con
         break;
     case 7:
         func_00457B20_inl4(self);
-        func_00457B20_inl8(self, self->field_18[0], 0.0f, p6, frame);
+        func_00457B20_inl8(self, self->field_18[0], 0.0f, (int)p6, frame);
         break;
     case 8:
         func_00457B20_inl4(self);
         if (p6)
-            func_00457B20_inl8(self, self->field_18[0], -120.0f, p6, frame);
+            func_00457B20_inl8(self, self->field_18[0], -120.0f, (int)p6, frame);
         if (p7)
             func_00457B20_inl8(self, self->field_18[1], 120.0f, p7, frame);
         break;
@@ -206,9 +211,8 @@ extern "C" void func_00457B20(UnkStruct_00457B20 * self, CGt2dFrame * frame, con
     case 12:
         func_00457B20_inl4(self);
         func_00457B20_inl5(self);
-        func_00457B20_inl8(self, self->field_18[0], 0.0f, p6, frame);
-        func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), cols->field_40, 5, 0, 0, D_00665ED0.pFont, 52.0f,
-                      3.402823466e+38f, p3, 0);
+        func_00457B20_inl8(self, self->field_18[0], 0.0f, (int)p6, frame);
+        func_003D0710(self->field_C, CGtV2d(0.0f, 0.0f), CGtV2d(0.5f, 0.0f), cols->field_40, 5, 0, 0, D_00665ED0.pFont, 52.0f, 3.402823466e+38f, p3, 0);
         break;
     case 13:
         self->field_58 = 1;
@@ -216,8 +220,13 @@ extern "C" void func_00457B20(UnkStruct_00457B20 * self, CGt2dFrame * frame, con
     case 10:
         self->field_57 = 1;
         break;
-    case 11:
-        if (p6 == 0 || p6 == 0) {
+    case 11: {
+        if (p6 && p6) {
+            for (int i = 0; i < 2; i++) {
+                if (self->field_18[i])
+                    func_00457B20_inl2(self->field_18[i], 1);
+            }
+        } else {
             for (int i = 0; i < 2; i++) {
                 CGt2dObject * o = self->field_18[i];
                 if (o) {
@@ -227,13 +236,9 @@ extern "C" void func_00457B20(UnkStruct_00457B20 * self, CGt2dFrame * frame, con
                     d->field_8 = 0;
                 }
             }
-        } else {
-            for (int i = 0; i < 2; i++) {
-                if (self->field_18[i])
-                    func_00457B20_inl2(self->field_18[i], 1);
-            }
         }
         break;
+    }
     }
 }
 

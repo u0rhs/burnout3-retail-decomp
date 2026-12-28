@@ -4634,3 +4634,4 @@ cp build/mw/Update__21CB3OnlineNewsMenuPageFv.o build/assembly/asm/b3/_unclassif
 cp build/mw/Prepare__20CB3SoundCrashManagerFv.o build/assembly/asm/b3/_unclassified/Prepare__20CB3SoundCrashManagerFv.o
 cp build/mw/func_0036FF10.o build/assembly/asm/b3/_unclassified/func_0036FF10.o
 cp build/mw/OnTakedown__13CB3ScoreBonusFP10CB3RaceCarPC17CB3CrashStartInfobb.o build/assembly/asm/b3/_unclassified/OnTakedown__13CB3ScoreBonusFP10CB3RaceCarPC17CB3CrashStartInfobb.o
+cp build/mw/func_00457B20.o build/assembly/asm/b3/_unclassified/func_00457B20.o
