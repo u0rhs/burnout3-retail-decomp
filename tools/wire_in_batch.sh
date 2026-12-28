@@ -4597,3 +4597,4 @@ cp build/mw/func_00131990.o build/assembly/asm/b3/_unclassified/func_00131990.o
 cp build/mw/func_00135740.o build/assembly/asm/b3/_unclassified/func_00135740.o
 cp build/mw/func_00131100.o build/assembly/asm/b3/_unclassified/func_00131100.o
 cp build/mw/func_00131480.o build/assembly/asm/b3/_unclassified/func_00131480.o
+cp build/mw/B3TrafficVehicle_00186850.o build/assembly/asm/b3/_unclassified/B3TrafficVehicle_00186850.o

@@ -1,9 +1,5 @@
-// NONMATCHING: Update__17CB3TrafficVehicleFP21CB3TrafficRaceCarInfoi -- retail 19357 / ours 19356 instructions, 1 in changed runs
-// traffic1: Update-only diff (build/vt/traffic1/d.sh) 19357/19356, 1 changed: tree-1 exit lacks retail's 'b epilogue' (ours falls into the logic-exit stub). Source order if(field_46){ if(lane end && !field_118) Remove(); else {logic; if(full){...} else {matrix}} } else Remove(); (N151 trees 2x255 bodies identical). [G] stand-ins: local GetSquaredLength without .set noreorder (the region moves the loop-1 body out of line [C]), compiler-chosen vsub + written-out SetY(0) (loop-2 VU numbering), in-place operator+ on the by-value operand (matrix branch), GetLength one=result GPR, N140 pad (frame 0xD0). try.py's count is whole-object (Remove/RemoveFromLanes defined here). Negative for the last instr: return/goto end after tree 1, pad scoped in logic, inverted inner if, logic as inline helper.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed
-
+// Update__17CB3TrafficVehicleFP21CB3TrafficRaceCarInfoi (0x00186850, 0x12E74 B / 19,357 instrs) -- proven byte-matched under b119p + wibo.
+// Wrapping the body in `if (p != 0)` with an explicit `return;` after the first inlined Remove() emits retail's `b epilogue` at 0x18F75C.
 // Update__17CB3TrafficVehicleFP21CB3TrafficRaceCarInfoi -- traffic1 draft. N151: func_00173D30 ([L] CB3TrafficVehicle::Remove())
 // auto-inlined twice (2 x 255 bodies); the rest is Update's own logic (~500 instrs).
 #pragma auto_inline on
@@ -231,7 +227,7 @@ void CB3TrafficVehicle::Update(CB3TrafficRaceCarInfo *info, int n)
         }
     }
     CB3TrafficParam *p = field_114;
-    if (p == 0) return;
+    if (p != 0) {
     int pos = (int)p->field_30;
     if (p->field_46 != 0) {
         UnkStruct_00186850_lane *lane;
@@ -242,6 +238,7 @@ void CB3TrafficVehicle::Update(CB3TrafficRaceCarInfo *info, int n)
         }
         if (pos >= lane->field_0->field_10 - 1 && field_118 == 0) {
             func_00173D30(this);
+            return;
         } else {
             field_C4 = p->field_2C;
             CheckForChangeLane();
@@ -304,6 +301,7 @@ void CB3TrafficVehicle::Update(CB3TrafficRaceCarInfo *info, int n)
         }
     } else {
         func_00173D30(this);
+    }
     }
 }
 

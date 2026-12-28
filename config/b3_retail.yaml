@@ -650,7 +650,7 @@ segments:
       - [0x073D30, asm, b3/_unclassified/B3TrafficVehicle_00173D30]
       - [0x0864F0, asm, game/unit_001864F0]
       - [0x086810, asm, b3/_unclassified/B3TrafficVehicle_00186810]
-      - [0x086850, asm, game/unit_00186850]
+      - [0x086850, asm, b3/_unclassified/B3TrafficVehicle_00186850]
       - [0x0996D0, asm, b3/_unclassified/B3TrafficVehicle_001996D0]
       - [0x099710, asm, b3/_unclassified/B3TrafficVehicle_00199710]
       - [0x099750, asm, b3/_unclassified/func_00199750]
