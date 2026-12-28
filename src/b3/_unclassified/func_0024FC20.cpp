@@ -10,7 +10,9 @@
 // TRACK: clean
 // EQUIV: [L] written from the asm: every branch, store and call accounted for
 
-struct UnkStruct_0024FC20_q { float x, y, z, w; };
+#include "b3/GtMathPs2.h"
+using namespace GtMathPs2;
+
 struct UnkStruct_0024FC20 {
     unsigned char pad_0[0x200];
     float field_200;
@@ -34,17 +36,18 @@ struct UnkStruct_0024FC20 {
     int field_230;
     int field_234;
     unsigned char pad_238[0x8];
-    UnkStruct_0024FC20_q field_240;
-    UnkStruct_0024FC20_q field_250;
-    UnkStruct_0024FC20_q field_260;
+    CGtV3d field_240;
+    CGtV3d field_250;
+    CGtV3d field_260;
     int field_270;
     int field_274;
     unsigned char pad_278[0x88];
     int field_300[6];
 };
 
-extern unsigned char D_00516E10;
-extern unsigned char D_00516E34;
+struct UnkStruct_B { unsigned char field_0; unsigned char pad_1[0xF]; };
+extern UnkStruct_B D_00516E10;
+extern UnkStruct_B D_00516E34;
 extern int D_004E29C8;                        // [C] gp-relative
 extern int D_004E197C;                        // [C] gp-relative
 extern unsigned char theMemMgr[];
@@ -55,17 +58,15 @@ extern "C" int func_001346C0(void *);
 // 0x0024FC20
 extern "C" int func_0024FC20(UnkStruct_0024FC20 * self)
 {
-    if (self->field_224 != 2) {
-        if (self->field_224 != 0x18 && self->field_224 != 1) {
-            D_004E197C = 1;
-            return 1;
-        }
+    switch (self->field_224) {
+    case 1:
+    case 0x18:
         if (AcquireMemoryLayout__16CB3MemoryManagerF15EB3MemoryLayout(theMemMgr, 1) == 0) {
             return 0;
         }
         self->field_224 = 2;
-        D_00516E34 = 0;
-        D_00516E10 = 0;
+        D_00516E10.field_0 = 0;
+        D_00516E34.field_0 = 0;
         if (D_004E29C8 == 0) {
             self->field_200 = 20.0f;
             self->field_204 = -135.0f;
@@ -76,15 +77,9 @@ extern "C" int func_0024FC20(UnkStruct_0024FC20 * self)
         self->field_21C = 1;
         self->field_220 = 1.0f;
         self->field_228 = 2;
-        self->field_240.x = 1.0f;
-        self->field_240.y = 0.0f;
-        self->field_240.z = 0.0f;
-        self->field_250.x = 0.0f;
-        self->field_250.y = 1.0f;
-        self->field_250.z = 0.0f;
-        self->field_260.x = 0.0f;
-        self->field_260.y = 0.0f;
-        self->field_260.z = 1.0f;
+        self->field_240.Set(1.0f, 0.0f, 0.0f);
+        self->field_250.Set(0.0f, 1.0f, 0.0f);
+        self->field_260.Set(0.0f, 0.0f, 1.0f);
         self->field_234 = 0;
         self->field_230 = 0;
         self->field_274 = 0;
@@ -92,15 +87,17 @@ extern "C" int func_0024FC20(UnkStruct_0024FC20 * self)
         self->field_22D = 0;
         self->field_22C = 0;
         self->field_214 = 0;
-    }
-    func_001346C0(self);
-    self->field_210 = 0;
-    self->field_211 = 0;
-    self->field_212 = 0;
-    self->field_213 = 0;
-    self->field_214 = 0;
-    for (int i = 0; i < 6; i++) {
-        self->field_300[i] = 0;
+    case 2:
+        func_001346C0(self);
+        self->field_210 = 0;
+        self->field_211 = 0;
+        self->field_212 = 0;
+        self->field_213 = 0;
+        self->field_214 = 0;
+        for (int i = 0; i < 6; i++) {
+            self->field_300[i] = 0;
+        }
+        break;
     }
     D_004E197C = 1;
     return 1;

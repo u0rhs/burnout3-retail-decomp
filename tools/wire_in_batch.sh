@@ -4643,3 +4643,7 @@ cp build/mw/InitialiseDefaultValues__Q27GtComms20CGtCommsDatabaseGameFv.o build/
 cp build/mw/SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry.o build/assembly/asm/b3/_unclassified/SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry.o
 cp build/mw/CheckFileValid__Q27GtComms20CGtCommsDatabaseGameFPCc.o build/assembly/asm/b3/_unclassified/CheckFileValid__Q27GtComms20CGtCommsDatabaseGameFPCc.o
 cp build/mw/UpdatePreSimulation__7CB3GameFv.o build/assembly/asm/b3/_unclassified/UpdatePreSimulation__7CB3GameFv.o
+cp build/mw/func_00130D50.o build/assembly/asm/b3/_unclassified/func_00130D50.o
+cp build/mw/func_00130EE0.o build/assembly/asm/b3/_unclassified/func_00130EE0.o
+cp build/mw/func_0013CA10.o build/assembly/asm/b3/_unclassified/func_0013CA10.o
+cp build/mw/func_0024FC20.o build/assembly/asm/b3/_unclassified/func_0024FC20.o

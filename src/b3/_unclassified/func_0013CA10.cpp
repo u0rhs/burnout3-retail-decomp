@@ -21,9 +21,12 @@ extern unsigned char D_0064FB80[];
 extern unsigned char D_004EE040[];            // [C] gGame
 extern unsigned char D_00522660[];            // [C] the CB3World
 extern unsigned char D_0066A3D0[];            // [C] the CB3HUDManager
-extern UnkStruct_0013CA10_st * D_0051BA88;    // [C] gGame + 0x2DA48: the current stage
-extern int D_01E90430;
-extern UnkStruct_0013CA10_fs * D_01EA2974;    // [C] the menu-flow FSM's current state
+struct UnkStruct_0013CA10_stP { UnkStruct_0013CA10_st * field_0; unsigned char pad_4[0xC]; };
+struct UnkStruct_0013CA10_I { int field_0; unsigned char pad_4[0xC]; };
+struct UnkStruct_0013CA10_fsP { UnkStruct_0013CA10_fs * field_0; unsigned char pad_4[0xC]; };
+extern UnkStruct_0013CA10_stP D_0051BA88;    // [C] gGame + 0x2DA48: the current stage
+extern UnkStruct_0013CA10_I D_01E90430;
+extern UnkStruct_0013CA10_fsP D_01EA2974;    // [C] the menu-flow FSM's current state
 
 extern "C" void UpdateViewport__22CB3GraphicsManagerBaseF20EB3ViewportSelection(void *, int);
 extern "C" void * func_0019E9E0(void *, int);
@@ -42,28 +45,22 @@ extern "C" void CloseViewport__22CB3GraphicsManagerBaseFv(void *);
 // 0x0013CA10
 extern "C" void func_0013CA10()
 {
+    void * p = D_0064D3B0;
     UpdateViewport__22CB3GraphicsManagerBaseF20EB3ViewportSelection(D_00665EC0, 1);
     UpdateViewport__22CB3GraphicsManagerBaseF20EB3ViewportSelection(D_00665EC0, 2);
-    func_0030A9D0(D_00666090, func_0019E9E0(D_00665EC0, 1), D_0064D3B0);
+    func_0030A9D0(D_00666090, func_0019E9E0(D_00665EC0, 1), p);
     func_0030A9D0(D_00666130, func_0019E9E0(D_00665EC0, 2), D_0064FB80);
-    if (func_00131E40(D_004EE040) != 0 && D_0051BA88->field_1B4->vfunc_AC() != 0) {
+    if (func_00131E40(D_004EE040) != 0 && D_0051BA88.field_0->field_1B4->vfunc_AC() != 0) {
         func_002768F0(D_00522660);
     } else {
         RenderTwoPlayer__8CB3WorldFv(D_00522660);
     }
     OpenViewport__18CB3GraphicsManagerF20EB3ViewportSelection(D_00665EC0, 0);
-    bool hud = true;
-    if (D_01E90430 != 0) {
-        unsigned long id = D_01EA2974 != 0 ? D_01EA2974->field_0 : 0x6D6123044330FCCFUL;
-        if (id != 0x94413EA3518C496CUL) {
-            hud = false;
-        }
-    }
-    if (hud) {
+    if (D_01E90430.field_0 == 0 || (D_01EA2974.field_0 != 0 ? D_01EA2974.field_0->field_0 : 0x6D6123044330FCCFUL) == 0x94413EA3518C496CUL) {
         Render__13CB3HUDManagerFv(D_0066A3D0);
         Begin__12Gt2dRendererFv();
         func_00217E70(0);
-        func_00134DF0(D_0064D3B0);
+        func_00134DF0(p);
         End__12Gt2dRendererFv();
     }
     CloseViewport__22CB3GraphicsManagerBaseFv(D_00665EC0);

@@ -24,8 +24,9 @@ extern int D_004B5750[];
 extern char * D_004E1400;                     // [C] gp-relative words passed as a1 ([G] file names)
 extern char * D_004E1404;
 extern float D_004E1408;
-extern signed char D_004F5074;                // [C] lb: gGame + 0x7034 / 0x7035 ([G] the two volume settings)
-extern signed char D_004F5075;
+struct UnkStruct_SC { signed char field_0; unsigned char pad_1[0xF]; };
+extern UnkStruct_SC D_004F5074;                // [C] lb: gGame + 0x7034 / 0x7035 ([G] the two volume settings)
+extern UnkStruct_SC D_004F5075;
 extern unsigned char D_01E7A888[];
 extern unsigned char D_01E774E0[];            // [C] the CGtSoundStreamManager
 
@@ -44,31 +45,33 @@ extern "C" int func_00130EE0(UnkStruct_00130EE0 * self)
     if (self->field_30C != 0 && func_00386010(self->field_30C) != 0) {
         return 1;
     }
-    if (D_004B5540[self->field_2FC] == 0x24) {
+    if (D_004B5540[self->field_2FC] != 0x24) {
+        if (self->field_30C == 0) {
+            self->field_30C = AllocStream__21CGtSoundStreamManagerFb(D_01E774E0, false);
+        }
+        int i = self->field_2FC;
+        if (D_004B5750[i] & 2) {
+            if (func_003865A0(self->field_30C, D_004E1400, self->field_1C8, 0, D_004B5540[i], 4) == 0) {
+                return 0;
+            }
+        } else if (D_004B5540[i] == 0x22) {
+            if (func_003865A0(self->field_30C, D_004E1404, 0, 0, 0, 4) == 0) {
+                return 0;
+            }
+        } else {
+            if (func_003865A0(self->field_30C, D_004E1400, 0, 0, D_004B5540[i], 4) == 0) {
+                return 0;
+            }
+        }
+        float a = (float)D_004F5075.field_0 / 100.0f;
+        float b = (float)D_004F5074.field_0 / 100.0f;
+        if (a > b) {
+            SetVolume__14CGtSoundStreamFfi(self->field_30C, a * D_004E1408, 0);
+        } else {
+            SetVolume__14CGtSoundStreamFfi(self->field_30C, b * D_004E1408, 0);
+        }
+    } else {
         self->field_30C = 0;
-        return 1;
-    }
-    if (self->field_30C == 0) {
-        self->field_30C = AllocStream__21CGtSoundStreamManagerFb(D_01E774E0, false);
-    }
-    int i = self->field_2FC;
-    int ok;
-    if (D_004B5750[i] & 2) {
-        ok = func_003865A0(self->field_30C, D_004E1400, self->field_1C8, 0, D_004B5540[i], 4);
-    } else if (D_004B5540[i] == 0x22) {
-        ok = func_003865A0(self->field_30C, D_004E1404, 0, 0, 0, 4);
-    } else {
-        ok = func_003865A0(self->field_30C, D_004E1400, 0, 0, D_004B5540[i], 4);
-    }
-    if (ok == 0) {
-        return 0;
-    }
-    float a = (float)D_004F5075 / 100.0f;
-    float b = (float)D_004F5074 / 100.0f;
-    if (a <= b) {
-        SetVolume__14CGtSoundStreamFfi(self->field_30C, b * D_004E1408, 0);
-    } else {
-        SetVolume__14CGtSoundStreamFfi(self->field_30C, a * D_004E1408, 0);
     }
     return 1;
 }

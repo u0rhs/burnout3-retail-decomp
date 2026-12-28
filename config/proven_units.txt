@@ -4715,3 +4715,7 @@
 0x24FFC0,0x140,1,SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry,src/b3/_unclassified/SetDefaultElementValue__Q27GtComms20CGtCommsDatabaseGameFPQ27GtComms21CGtCommsDatabaseEntry.cpp
 0x24FDE0,0xA8,1,CheckFileValid__Q27GtComms20CGtCommsDatabaseGameFPCc,src/b3/_unclassified/CheckFileValid__Q27GtComms20CGtCommsDatabaseGameFPCc.cpp
 0x132090,0x220,1,UpdatePreSimulation__7CB3GameFv,src/b3/_unclassified/UpdatePreSimulation__7CB3GameFv.cpp
+0x130D50,0x188,1,func_00130D50,src/b3/_unclassified/func_00130D50.cpp
+0x130EE0,0x218,1,func_00130EE0,src/b3/_unclassified/func_00130EE0.cpp
+0x13CA10,0x194,1,func_0013CA10,src/b3/_unclassified/func_0013CA10.cpp
+0x24FC20,0x174,1,func_0024FC20,src/b3/_unclassified/func_0024FC20.cpp

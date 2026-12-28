@@ -41,37 +41,41 @@ extern "C" int Prepare__15CGtVideoDecoderFP15CGtLinearMallociiPCcfUi(void *, voi
 // 0x00130D50
 extern "C" int func_00130D50(UnkStruct_00130D50 * self)
 {
-    if (self->field_2F8 != 2) {
-        if (self->field_2F8 != 0x18) {
-            return 1;
-        }
+    switch (self->field_2F8) {
+    case 0x18:
         memset(self->field_310, 0, GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock(theMemMgr, 0x11));
         Create__15CGtLinearMallocFPvUi(self->field_318, self->field_310, GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock(theMemMgr, 0x11));
         self->field_2F8 = 2;
+    case 2: {
+        float rate, rate2;
+        int fps;
+        if (D_004E2910 != 0) {
+            rate = D_004E06E4;
+            rate2 = D_004E06E0;
+            fps = 30;
+        } else {
+            rate = D_004E06E4;
+            rate2 = rate;
+            fps = 30;
+        }
+        int i = self->field_2FC;
+        int w, h;
+        if (i < 0x52) {
+            w = 0x280;
+            h = D_004B5960[i];
+        } else {
+            w = 0xC0;
+            h = 0x90;
+        }
+        sprintf(D_004EDFF0, D_004B5300[i], fps);   // [C] retail sets a2 = 30 (0x130DF0 / 0x130DF8): the format takes a number [G] the frame rate
+        if (Prepare__15CGtVideoDecoderFP15CGtLinearMallociiPCcfUi(self->field_1C8, self->field_318, w, h, D_004EDFF0, rate,
+                                                                  D_004B5750[self->field_2FC]) == 0) {
+            return 0;
+        }
+        self->field_20C = rate2;
+        self->field_2F8 = 0x17;
     }
-    float rate, rate2;
-    if (D_004E2910 != 0) {
-        rate = D_004E06E4;
-        rate2 = D_004E06E0;
-    } else {
-        rate = D_004E06E4;
-        rate2 = rate;
+    default:
+        return 1;
     }
-    int i = self->field_2FC;
-    int w, h;
-    if (i < 0x52) {
-        w = 0x280;
-        h = D_004B5960[i];
-    } else {
-        w = 0xC0;
-        h = 0x90;
-    }
-    sprintf(D_004EDFF0, D_004B5300[i], 30);   // [C] retail sets a2 = 30 (0x130DF0 / 0x130DF8): the format takes a number [G] the frame rate
-    if (Prepare__15CGtVideoDecoderFP15CGtLinearMallociiPCcfUi(self->field_1C8, self->field_318, w, h, D_004EDFF0, rate,
-                                                              D_004B5750[self->field_2FC]) == 0) {
-        return 0;
-    }
-    self->field_20C = rate2;
-    self->field_2F8 = 0x17;
-    return 1;
 }
