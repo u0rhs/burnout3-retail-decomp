@@ -4561,3 +4561,5 @@ cp build/mw/ezNetCnf_release_lib_libezcnf_00345340.o build/assembly/asm/b3/_uncl
 cp build/mw/func_0022B120.o build/assembly/asm/b3/_unclassified/func_0022B120.o
 cp build/mw/GtID_0021AC70.o build/assembly/asm/b3/_unclassified/GtID_0021AC70.o
 cp build/mw/GtFramerateManager_00376570.o build/assembly/asm/b3/_unclassified/GtFramerateManager_00376570.o
+cp build/mw/B3SFIOCallbacksPS2_003615F0.o build/assembly/asm/b3/_unclassified/B3SFIOCallbacksPS2_003615F0.o
+cp build/mw/func_004DCB70.o build/assembly/asm/b3/_unclassified/func_004DCB70.o

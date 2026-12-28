@@ -4633,3 +4633,5 @@
 0x22B120,0x420,1,func_0022B120,src/b3/_unclassified/func_0022B120.cpp
 0x21AC70,0xF0,1,GtID_0021AC70,src/b3/GameShared/GameClasses/Core/GtID.cpp
 0x376570,0x23C,1,GtFramerateManager_00376570,src/b3/_unclassified/GtFramerateManager_00376570.cpp
+0x3615F0,0x310,3,B3SFIOCallbacksPS2_003615F0,src/b3/_unclassified/B3SFIOCallbacksPS2_003615F0.cpp
+0x4DCB70,0x74,1,func_004DCB70,src/b3/_unclassified/func_004DCB70.cpp

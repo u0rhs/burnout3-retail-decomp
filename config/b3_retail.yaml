@@ -3051,7 +3051,7 @@ segments:
       - [0x2615A0, asm, b3/_unclassified/B3SFIOCallbacksPS2_003615A0]
       - [0x2615B0, asm, b3/_unclassified/func_003615B0]
       - [0x2615E0, asm, b3/_unclassified/B3SFIOCallbacksPS2_003615E0]
-      - [0x2615F0, asm, game/unit_003615F0]
+      - [0x2615F0, asm, b3/_unclassified/B3SFIOCallbacksPS2_003615F0]
       - [0x261900, asm, b3/_unclassified/B3CrashCombo_00361900]
       - [0x261E60, asm, b3/_unclassified/B3CrashCombo_00361E60]
       - [0x261F70, asm, b3/_unclassified/B3CrashCombo_00361F70]
@@ -5671,7 +5671,7 @@ segments:
       - { start: 0x3DC980, type: asm, name: game/unit_004DC980, linker_section_order: .ctor }
       - { start: 0x3DCB10, type: asm, name: b3/_unclassified/func_004DCB10, linker_section_order: .ctor }
       - { start: 0x3DCB30, type: asm, name: b3/_unclassified/func_004DCB30, linker_section_order: .ctor }
-      - { start: 0x3DCB70, type: asm, name: game/unit_004DCB70, linker_section_order: .ctor }
+      - { start: 0x3DCB70, type: asm, name: b3/_unclassified/func_004DCB70, linker_section_order: .ctor }
       - { start: 0x3DCBF0, type: asm, name: b3/_unclassified/func_004DCBF0, linker_section_order: .ctor }
       - { start: 0x3DCC30, type: asm, name: game/unit_004DCC30, linker_section_order: .ctor }
       - { start: 0x3DCC60, type: asm, name: b3/_unclassified/func_004DCC60, linker_section_order: .ctor }
