@@ -5599,7 +5599,8 @@ segments:
       - [0x3D3D60, rodata, game/unit_004697C0]
       # init, ctor and vtables share the .ctor ordering bucket so the linker keeps them in this order.
       - { start: 0x3D3E00, type: asm, name: b3/_unclassified/func_004D3E00, linker_section_order: .ctor }
-      - { start: 0x3D3E60, type: asm, name: game/unit_004D3E60, linker_section_order: .ctor }
+      - { start: 0x3D3E60, type: asm, name: b3/_unclassified/func_004D3E60, linker_section_order: .ctor }
+      - { start: 0x3D42F0, type: asm, name: game/unit_004D42F0, linker_section_order: .ctor }
       - { start: 0x3D4410, type: asm, name: b3/_unclassified/func_004D4410, linker_section_order: .ctor }
       - { start: 0x3D44C0, type: asm, name: game/unit_004D44C0, linker_section_order: .ctor }
       - { start: 0x3D5320, type: asm, name: b3/_unclassified/func_004D5320, linker_section_order: .ctor }

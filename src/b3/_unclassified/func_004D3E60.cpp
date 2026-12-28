@@ -1,6 +1,4 @@
-// NONMATCHING: func_004D3E60 -- retail 291 / ours 292 instructions, 52 in changed runs
 // gaps1e: hand-drafted from the asm (gGame's static initialiser)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
 // gaps1e (2026-11-02): hand-drafted from the retail asm (0x4D3E60..0x4D42E8). A C++ static initialiser (.init; called
 // through the .ctor table), kept as its asm label: the inlined default constructor of the game object D_004EE040
@@ -9,8 +7,6 @@
 // the vdb database (+0x8870), 2 player-camera managers (stride 0xBB0 from +0x28E00, each with its camera states and
 // behaviours and 4 CGtCamera at +0x8D0, stride 0x40), the front end (+0x2C818) and its CGtLinearMalloc (+0x2C980,
 // constructed), the stages and the game-mode logic objects. Offsets [C] from the asm; member meanings [L] from the vtables.
-// TRACK: clean
-// EQUIV: [L] written from the asm: every store, loop bound and call accounted for (store order within an object kept;
 // bottom-tested loops as retail)
 
 extern unsigned char D_004EE040[];    // [L] gGame (CB3Game)
@@ -86,50 +82,51 @@ extern "C" void func_004D3E60()
         p += 0x208;
     } while (p != g + 0x7DC8);
     *(void **)(g + 0x8870) = __vt__Q27GtComms20CGtCommsDatabaseGame;
-    p = g + 0x28E00;
+    unsigned char * p3 = g + 0x28E00;
     do {
-        *(void **)(p + 0x0) = __vt__22CB3PlayerCameraManager;
-        *(void **)(p + 0x70) = __vt__21CB3BehaviourFlyAround;
-        *(void **)(p + 0x10C) = __vt__28CB3PlayerCameraStateInactive;
-        *(void **)(p + 0x124) = D_004DE300;
-        *(void **)(p + 0x134) = D_004E0400;
-        *(void **)(p + 0x14C) = __vt__25CB3PlayerCameraStateIntro;
-        *(void **)(p + 0x17C) = __vt__26CB3PlayerCameraStateInGame;
-        *(void **)(p + 0x18C) = __vt__25CB3PlayerCameraStateDebug;
-        *(void **)(p + 0x1A4) = __vt__25CB3PlayerCameraStateCrash;
-        *(void **)(p + 0x1B4) = __vt__26CB3PlayerCameraStateReplay;
-        *(void **)(p + 0x1CC) = __vt__29CB3PlayerCameraStateCrashMode;
-        *(void **)(p + 0x1DC) = __vt__26CB3PlayerCameraStateEditor;
-        *(void **)(p + 0x1F4) = __vt__26CB3PlayerCameraStatePlayer;
-        *(void **)(p + 0x200) = __vt__9CGtCamera;
-        *(void **)(p + 0x290) = __vt__18CB3BehaviourRotate;
-        *(void **)(p + 0x310) = __vt__25CB3BehaviourRaceCarFollow;
-        *(void **)(p + 0x338) = __vt__25CB3BehaviourRaceCarFollow;
-        *(void **)(p + 0x360) = __vt__18CB3BehaviourOffset;
-        *(void **)(p + 0x3A0) = __vt__18CB3BehaviourOffset;
-        *(void **)(p + 0x3E0) = __vt__18CB3BehaviourOffset;
-        *(void **)(p + 0x420) = __vt__18CB3BehaviourOffset;
-        *(void **)(p + 0x460) = __vt__18CB3BehaviourOffset;
-        *(void **)(p + 0x4A0) = __vt__18CB3BehaviourEffect;
-        *(void **)(p + 0x4C0) = __vt__18CB3BehaviourEffect;
-        *(void **)(p + 0x4E0) = __vt__19CB3BehaviourCluster;
-        *(void **)(p + 0x6D0) = __vt__19CB3BehaviourCluster;
-        *(void **)(p + 0x8C0) = __vt__23CB3BehaviourInterpolate;
-        unsigned char * q = p + 0x8D0;
+        *(void **)(p3 + 0x0) = __vt__22CB3PlayerCameraManager;
+        *(void **)(p3 + 0x70) = __vt__21CB3BehaviourFlyAround;
+        *(void **)(p3 + 0x10C) = __vt__28CB3PlayerCameraStateInactive;
+        *(void **)(p3 + 0x124) = D_004DE300;
+        *(void **)(p3 + 0x134) = D_004E0400;
+        *(void **)(p3 + 0x14C) = __vt__25CB3PlayerCameraStateIntro;
+        *(void **)(p3 + 0x17C) = __vt__26CB3PlayerCameraStateInGame;
+        *(void **)(p3 + 0x18C) = __vt__25CB3PlayerCameraStateDebug;
+        *(void **)(p3 + 0x1A4) = __vt__25CB3PlayerCameraStateCrash;
+        *(void **)(p3 + 0x1B4) = __vt__26CB3PlayerCameraStateReplay;
+        *(void **)(p3 + 0x1CC) = __vt__29CB3PlayerCameraStateCrashMode;
+        *(void **)(p3 + 0x1DC) = __vt__26CB3PlayerCameraStateEditor;
+        *(void **)(p3 + 0x1F4) = __vt__26CB3PlayerCameraStatePlayer;
+        *(void **)(p3 + 0x200) = __vt__9CGtCamera;
+        *(void **)(p3 + 0x290) = __vt__18CB3BehaviourRotate;
+        *(void **)(p3 + 0x310) = __vt__25CB3BehaviourRaceCarFollow;
+        *(void **)(p3 + 0x338) = __vt__25CB3BehaviourRaceCarFollow;
+        *(void **)(p3 + 0x360) = __vt__18CB3BehaviourOffset;
+        *(void **)(p3 + 0x3A0) = __vt__18CB3BehaviourOffset;
+        *(void **)(p3 + 0x3E0) = __vt__18CB3BehaviourOffset;
+        *(void **)(p3 + 0x420) = __vt__18CB3BehaviourOffset;
+        *(void **)(p3 + 0x460) = __vt__18CB3BehaviourOffset;
+        *(void **)(p3 + 0x4A0) = __vt__18CB3BehaviourEffect;
+        *(void **)(p3 + 0x4C0) = __vt__18CB3BehaviourEffect;
+        *(void **)(p3 + 0x4E0) = __vt__19CB3BehaviourCluster;
+        *(void **)(p3 + 0x6D0) = __vt__19CB3BehaviourCluster;
+        *(void **)(p3 + 0x8C0) = __vt__23CB3BehaviourInterpolate;
+        unsigned char * q = p3 + 0x8D0;
         do {
             *(void **)q = __vt__9CGtCamera;
             q += 0x40;
-        } while (q != p + 0x9D0);
-        *(void **)(p + 0xA10) = __vt__20CB3BehaviourKeyFrame;
-        *(void **)(p + 0xA1C) = __vt__20CB3BehaviourKeyFrame;
-        *(void **)(p + 0xA30) = __vt__21CB3BehaviourFlyAround;
-        *(void **)(p + 0xAC0) = __vt__21CB3BehaviourTrackSide;
-        *(void **)(p + 0xAF0) = __vt__18CB3BehaviourOffset;
-        *(void **)(p + 0xB30) = D_004E0470;
-        p += 0xBB0;
-    } while (p != g + 0x2A560);
-    *(void **)(g + 0x2C818) = __vt__11CB3FrontEnd;
-    __ct__15CGtLinearMallocFv(g + 0x2C980);
+        } while (q != p3 + 0x9D0);
+        *(void **)(p3 + 0xA10) = __vt__20CB3BehaviourKeyFrame;
+        *(void **)(p3 + 0xA1C) = __vt__20CB3BehaviourKeyFrame;
+        *(void **)(p3 + 0xA30) = __vt__21CB3BehaviourFlyAround;
+        *(void **)(p3 + 0xAC0) = __vt__21CB3BehaviourTrackSide;
+        *(void **)(p3 + 0xAF0) = __vt__18CB3BehaviourOffset;
+        *(void **)(p3 + 0xB30) = D_004E0470;
+        p3 += 0xBB0;
+    } while (p3 != g + 0x2A560);
+    unsigned char * fe = g + 0x2C668;
+    *(void **)(fe + 0x1B0) = __vt__11CB3FrontEnd;
+    __ct__15CGtLinearMallocFv(fe + 0x318);
     *(void **)(g + 0x2CB50) = __vt__20CB3CarViewerGameMode;
     *(void **)(g + 0x2CB60) = __vt__9CGtCamera;
     *(void **)(g + 0x2CE70) = __vt__17CB3OnePlayerStage;
