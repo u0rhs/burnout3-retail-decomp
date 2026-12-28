@@ -4652,3 +4652,9 @@
 0x4D5E50,0x90,1,func_004D5E50,src/b3/_unclassified/func_004D5E50.cpp
 0x4D4410,0xAC,1,func_004D4410,src/b3/_unclassified/func_004D4410.cpp
 0x212670,0x14,1,GtFileSystem_00212670,src/b3/_unclassified/GtFileSystem_00212670.cpp
+0x212B80,0x48,1,GtFileSystem_00212B80,src/b3/_unclassified/GtFileSystem_00212B80.cpp
+0x212BD0,0xD4,1,GtFileSystem_00212BD0,src/b3/_unclassified/GtFileSystem_00212BD0.cpp
+0x2129A0,0xC8,1,GtFileSystem_002129A0,src/b3/_unclassified/GtFileSystem_002129A0.cpp
+0x2125F0,0x7C,1,GtFileSystem_002125F0,src/b3/_unclassified/GtFileSystem_002125F0.cpp
+0x130BF0,0x24,1,B3DebugManager_00130BF0,src/b3/_unclassified/B3DebugManager_00130BF0.cpp
+0x13B670,0x30,1,func_0013B670,src/b3/_unclassified/func_0013B670.cpp
