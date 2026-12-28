@@ -4729,3 +4729,4 @@
 0x212A80,0xF8,1,BuildFileName__13CGTFileSystemFPciPCcPCcc,src/b3/_unclassified/BuildFileName__13CGTFileSystemFPciPCcPCcc.cpp
 0x213BE0,0xC8,1,ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi,src/b3/_unclassified/ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi.cpp
 0x43CCE0,0xD8C,1,func_0043CCE0,src/b3/_unclassified/func_0043CCE0.cpp
+0x252C20,0x145C,1,Register__24CB3RaceCarPhysicsAttribsFP17CB3VehiclePhysics,src/b3/_unclassified/Register__24CB3RaceCarPhysicsAttribsFP17CB3VehiclePhysics.cpp

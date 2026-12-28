@@ -1472,7 +1472,7 @@ segments:
       - [0x152530, asm, b3/_unclassified/B3RaceCarPhysicsAttribs_00252530]
       - [0x1527F0, asm, b3/_unclassified/func_002527F0]
       - [0x152800, asm, b3/_unclassified/B3RaceCarPhysicsAttribs_00252800]
-      - [0x152C20, asm, game/unit_00252C20]
+      - [0x152C20, asm, b3/_unclassified/Register__24CB3RaceCarPhysicsAttribsFP17CB3VehiclePhysics]
       - [0x154080, asm, b3/gamesource/Physics/B3RaceCarPhysicsAttribs]
       - [0x1540E0, asm, b3/_unclassified/B3RaceCarPhysicsAttribs_002540E0]
       - [0x154340, asm, game/unit_00254340]
