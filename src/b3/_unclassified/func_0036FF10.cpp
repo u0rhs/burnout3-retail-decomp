@@ -241,13 +241,13 @@ extern "C" void func_0036FF10(UnkStruct_0036FF10 *self)
         } else if ((GetMenuUp__15CB3InputManagerFSc(&D_004F50C0, 0) && func_00319360(&self->field_60))
                    || (GetMenuDown__15CB3InputManagerFSc(&D_004F50C0, 0) && func_00319330(&self->field_60))) {
         }
-        break;
+        return;
     case 4:
         if (func_0032B2C0(&D_01E898E8, 0, 1) == 0) {
             ((UnkStruct_D_vt *)&D_01E898E8)->vfunc_C();
             func_0036FF10_inl1(self);
         }
-        break;
+        return;
     case 7:
         func_0036E820(self);
         return;
@@ -257,19 +257,19 @@ extern "C" void func_0036FF10(UnkStruct_0036FF10 *self)
             func_0036FF10_inl1(self);
             FESelect__18CB3HUDSoundManagerFv(&D_01E7A800);
         }
-        break;
+        return;
     case 9:
     case 10:
         UpdateSearch__24CB3OnlineBuddiesMenuPageFv(self);
+        return;
+    case 0xB:
+        UpdateRemove__24CB3OnlineBuddiesMenuPageFv(self);
         return;
     case 0x13:
         if (func_0032B2C0(&D_01E898E8, 0, 1) == 0) {
             ((UnkStruct_D_vt *)&D_01E898E8)->vfunc_C();
             func_0036FF10_inl1(self);
         }
-        break;
-    case 0xB:
-        UpdateRemove__24CB3OnlineBuddiesMenuPageFv(self);
         return;
     case 0xC:
         func_0036D620(self);

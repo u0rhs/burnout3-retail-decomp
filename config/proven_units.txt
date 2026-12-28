@@ -4704,3 +4704,4 @@
 0x132600,0xB78,1,func_00132600,src/b3/_unclassified/func_00132600.cpp
 0x3799E0,0x7D0,1,Update__21CB3OnlineNewsMenuPageFv,src/b3/_unclassified/Update__21CB3OnlineNewsMenuPageFv.cpp
 0x281C30,0xCF8,1,Prepare__20CB3SoundCrashManagerFv,src/b3/_unclassified/Prepare__20CB3SoundCrashManagerFv.cpp
+0x36FF10,0x101C,1,func_0036FF10,src/b3/_unclassified/func_0036FF10.cpp

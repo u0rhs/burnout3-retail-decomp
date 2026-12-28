@@ -3184,7 +3184,7 @@ segments:
       - [0x26F3E0, asm, b3/_unclassified/func_0036F3E0]
       - [0x26F650, asm, b3/_unclassified/func_0036F650]
       - [0x26FF00, asm, b3/_unclassified/func_0036FF00]
-      - [0x26FF10, asm, game/unit_0036FF10]
+      - [0x26FF10, asm, b3/_unclassified/func_0036FF10]
       - [0x270F30, asm, b3/_unclassified/func_00370F30]
       - [0x271130, asm, b3/_unclassified/func_00371130]
       - [0x271140, asm, b3/_unclassified/func_00371140]
