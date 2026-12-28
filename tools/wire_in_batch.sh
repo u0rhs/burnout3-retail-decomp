@@ -4647,3 +4647,7 @@ cp build/mw/func_00130D50.o build/assembly/asm/b3/_unclassified/func_00130D50.o
 cp build/mw/func_00130EE0.o build/assembly/asm/b3/_unclassified/func_00130EE0.o
 cp build/mw/func_0013CA10.o build/assembly/asm/b3/_unclassified/func_0013CA10.o
 cp build/mw/func_0024FC20.o build/assembly/asm/b3/_unclassified/func_0024FC20.o
+cp build/mw/ConvertUTF16toUTF8Fast__10CGtUnicodeFPCUsPUci.o build/assembly/asm/b3/_unclassified/ConvertUTF16toUTF8Fast__10CGtUnicodeFPCUsPUci.o
+cp build/mw/ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi.o build/assembly/asm/b3/_unclassified/ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi.o
+cp build/mw/_FormatString__10CGtUnicodeFPUsPCUsPCUsPCUsPCUsPCUs.o build/assembly/asm/b3/_unclassified/_FormatString__10CGtUnicodeFPUsPCUsPCUsPCUsPCUsPCUs.o
+cp build/mw/func_001346C0.o build/assembly/asm/b3/_unclassified/func_001346C0.o

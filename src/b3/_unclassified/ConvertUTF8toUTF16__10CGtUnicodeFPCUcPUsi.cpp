@@ -1,11 +1,12 @@
-// NONMATCHING: ConvertUTF16toUTF8Fast__10CGtUnicodeFPCUsPUci -- retail 87 / ours 88 instructions, 24 in changed runs
+// NONMATCHING: ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi -- retail 94 / ours 94 instructions, 49 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x213CB0). UTF-16 -> UTF-8: stops (terminated)
-// at the end or when max < 2; a character that does not fit (n >= max) returns without a terminator [C 0x213D48].
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x213A60). UTF-8 -> UTF-16 with checks
+// (ConvertUTF-style tables): 0 ok, 1 source truncated, 2 target full (max < 2), 3 above 0xFFFF or a surrogate. A lead byte
+// with 4 or 5 trailing bytes is not consumed (retail's switch has no case for them) [C 0x213AF0].
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): CGtUnicode::ConvertUTF16toUTF8Fast(const unsigned short*,unsigned char*,int).
+// -- not evidence. [L] research/retail_names.csv (high): CGtUnicode::ConvertUTF8toUTF16(const unsigned char*,unsigned short*,int).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -89,36 +90,43 @@ static inline UnkUChar * func_00213100_inl1(UnkUChar * d, float f, int decimals,
     return func_002135C0_inl1(d, frac, decimals, 0);
 }
 
-// 0x00213CB0
-extern "C" void ConvertUTF16toUTF8Fast__10CGtUnicodeFPCUsPUci(const UnkUChar * src, unsigned char * dst, int max)
+// 0x00213A60
+extern "C" int ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi(const unsigned char * src, UnkUChar * dst, int max)
 {
-    for (;;) {
-        unsigned int ch = *src;
-        if (ch == 0 || max < 2) {
-            *dst = 0;
-            return;
-        }
-        src++;
-        unsigned char n = 0;
-        if (ch < 0x80) n = 1;
-        else if (ch < 0x800) n = 2;
-        else if (ch < 0x10000) n = 3;
-        else if (ch < 0x200000) n = 4;
-        if (!(n < max)) {
-            return;
-        }
-        dst += n;
-        switch (n) {
-        case 4: *--dst = (unsigned char)((ch | 0x80) & 0xBF); ch >>= 6;
-        case 3: *--dst = (unsigned char)((ch | 0x80) & 0xBF); ch >>= 6;
-        case 2: *--dst = (unsigned char)((ch | 0x80) & 0xBF); ch >>= 6;
-        case 1: *--dst = (unsigned char)(ch | _ganFirstByteMark[n]);
-            dst += n;
-            break;
-        default:
-            dst += n;
+    int result = 0;
+    const unsigned char * end = src + strlen((const char *)src);
+    while (*src != 0) {
+        unsigned char c = *src;
+        unsigned int extra = _gan8NumTrailingBytesForUTF8[c];
+        unsigned int ch = 0;
+        if (!(src + extra < end)) {
+            result = 1;
             break;
         }
-        max -= n;
+        switch (extra) {
+        case 3: ch += *src++; ch <<= 6;
+        case 2: ch += *src++; ch <<= 6;
+        case 1: ch += *src++; ch <<= 6;
+        case 0: ch += *src++;
+        default: break;
+        }
+        ch -= _ganOffsetsFromUTF8[extra];
+        if (max <= 1) {
+            result = 2;
+            break;
+        }
+        if (ch < 0x10000) {
+            if (ch >= 0xD800 && ch < 0xE000) {
+                result = 3;
+                break;
+            }
+            *dst++ = (UnkUChar)ch;
+            max--;
+        } else {
+            result = 3;
+            break;
+        }
     }
+    *dst = 0;
+    return result;
 }

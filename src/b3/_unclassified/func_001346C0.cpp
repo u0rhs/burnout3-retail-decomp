@@ -31,7 +31,16 @@ struct UnkStruct_001346C0 {
     unsigned char field_1BC;
 };
 
-extern unsigned char D_00522660[];            // [C] the CB3World
+struct UnkStruct_001346C0_c1 { unsigned char pad_0[0x59]; unsigned char field_59; unsigned char pad_5A[0x27D0 - 0x5A]; };
+struct UnkStruct_001346C0_c2 { unsigned char pad_0[0x59]; unsigned char field_59; unsigned char pad_5A[0x2460 - 0x5A]; };
+struct UnkStruct_001346C0_c3 { unsigned char pad_0[0x59]; unsigned char field_59; unsigned char pad_5A[0x1AA0 - 0x5A]; };
+struct UnkStruct_001346C0_world {
+    unsigned char pad_0[0x12AD50];
+    UnkStruct_001346C0_c1 field_12AD50[2];
+    UnkStruct_001346C0_c2 field_12FCF0[5];
+    UnkStruct_001346C0_c3 field_13B2D0[5];
+};
+extern UnkStruct_001346C0_world D_00522660;            // [C] the CB3World
 extern unsigned char D_006481A0[];            // [C] the CB3GameData
 extern unsigned char D_00665EC0[];            // [C] the CB3GraphicsManager
 
@@ -46,18 +55,18 @@ extern "C" void SetDefaultLODSwitchDistances__22CB3GraphicsManagerBaseFv(void *)
 extern "C" int func_001346C0(UnkStruct_001346C0 * self)
 {
     if (self->field_1BC != 0) {
-        SetCarNumbers__8CB3WorldFiii(D_00522660, self->field_A0, self->field_A4, self->field_A8);
+        SetCarNumbers__8CB3WorldFiii(&D_00522660, self->field_A0, self->field_A4, self->field_A8);
         for (int i = 0; i < self->field_A0; i++) {
-            SetCarID__10CB3RaceCarFUl(D_00522660 + 0x12AD50 + i * 0x27D0, self->field_8[i]);
-            D_00522660[0x12ADA9 + i * 0x27D0] = (unsigned char)self->field_70[i];
+            SetCarID__10CB3RaceCarFUl(&D_00522660.field_12AD50[i], self->field_8[i]);
+            D_00522660.field_12AD50[(unsigned int)i].field_59 = (unsigned char)self->field_70[i];
         }
         for (int i = 0; i < self->field_A4; i++) {
-            SetCarID__10CB3RaceCarFUl(D_00522660 + 0x12FCF0 + i * 0x2460, self->field_18[i]);
-            D_00522660[0x12FD49 + i * 0x2460] = (unsigned char)self->field_78[i];
+            SetCarID__10CB3RaceCarFUl(&D_00522660.field_12FCF0[i], self->field_18[i]);
+            D_00522660.field_12FCF0[(unsigned int)i].field_59 = (unsigned char)self->field_78[i];
         }
         for (int i = 0; i < self->field_A8; i++) {
-            SetCarID__10CB3RaceCarFUl(D_00522660 + 0x13B2D0 + i * 0x1AA0, self->field_40[i]);
-            D_00522660[0x13B329 + i * 0x1AA0] = (unsigned char)self->field_8C[i];
+            SetCarID__10CB3RaceCarFUl(&D_00522660.field_13B2D0[i], self->field_40[i]);
+            D_00522660.field_13B2D0[(unsigned int)i].field_59 = (unsigned char)self->field_8C[i];
         }
         if (self->field_0 != 0) {
             SetGameDataFileName__11CB3GameDataFPc(D_006481A0, self->field_AC);
@@ -65,7 +74,7 @@ extern "C" int func_001346C0(UnkStruct_001346C0 * self)
         if (self->field_68 != 0) {
             SetStageID__11CB3GameDataFUl(D_006481A0, self->field_68);
         }
-        SetTrackID__8CB3WorldFUl(D_00522660, self->field_0);
+        SetTrackID__8CB3WorldFUl(&D_00522660, self->field_0);
         SetDefaultLODSwitchDistances__22CB3GraphicsManagerBaseFv(D_00665EC0);
         self->field_1BC = 0;
     }

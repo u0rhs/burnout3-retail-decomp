@@ -4719,3 +4719,7 @@
 0x130EE0,0x218,1,func_00130EE0,src/b3/_unclassified/func_00130EE0.cpp
 0x13CA10,0x194,1,func_0013CA10,src/b3/_unclassified/func_0013CA10.cpp
 0x24FC20,0x174,1,func_0024FC20,src/b3/_unclassified/func_0024FC20.cpp
+0x213CB0,0x15C,1,ConvertUTF16toUTF8Fast__10CGtUnicodeFPCUsPUci,src/b3/_unclassified/ConvertUTF16toUTF8Fast__10CGtUnicodeFPCUsPUci.cpp
+0x213A60,0x178,1,ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi,src/b3/_unclassified/ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi.cpp
+0x212E30,0x218,1,_FormatString__10CGtUnicodeFPUsPCUsPCUsPCUsPCUsPCUs,src/b3/_unclassified/_FormatString__10CGtUnicodeFPUsPCUsPCUsPCUsPCUsPCUs.cpp
+0x1346C0,0x250,1,func_001346C0,src/b3/_unclassified/func_001346C0.cpp
