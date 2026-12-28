@@ -144,16 +144,3 @@ endlabel func_004DB490
     /* 3DB5F8 004DB5F8 00000000 */  nop
     /* 3DB5FC 004DB5FC 00000000 */  nop
 
-nonmatching func_004DB600, 0x1C
-
-glabel func_004DB600
-    /* 3DB600 004DB600 6C8381C7 */  lwc1       $f1, %gp_rel(D_004E09DC)($gp)
-    /* 3DB604 004DB604 4D00043C */  lui        $a0, %hi(D_004CA920)
-    /* 3DB608 004DB608 708080C7 */  lwc1       $f0, %gp_rel(D_004E06E0)($gp)
-    /* 3DB60C 004DB60C 4D00033C */  lui        $v1, %hi(D_004CA924)
-    /* 3DB610 004DB610 20A981E4 */  swc1       $f1, %lo(D_004CA920)($a0)
-    /* 3DB614 004DB614 0800E003 */  jr         $ra
-    /* 3DB618 004DB618 24A960E4 */   swc1      $f0, %lo(D_004CA924)($v1)
-endlabel func_004DB600
-    /* 3DB61C 004DB61C 00000000 */  nop
-
