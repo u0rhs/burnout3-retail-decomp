@@ -267,3 +267,4 @@ src/b3/gamesource/World/B3WrongWayWall.cpp Destruct__15CB3WrongWayWallFv=B3Wrong
 src/b3/gamesource/World/Ps2/B3WorldPS2.cpp RenderTwoPlayer__8CB3WorldFv=func_00276870 func_002768F0=func_002768F0
 src/b3/_unclassified/B3TrafficVehicle_00186850.cpp Update__17CB3TrafficVehicleFP21CB3TrafficRaceCarInfoi=B3TrafficVehicle_00186850
 src/b3/_unclassified/func_0044D6D0.cpp func_0044D6D0=func_0044D6D0
+src/b3/_unclassified/func_003AEFC0.cpp Prepare__18CB3SatNavComponentF12ESatMapLevel14EB3TrackRegion21ESatMapEnterDirection=func_003AEFC0

@@ -1,8 +1,4 @@
-// NONMATCHING: Prepare__18CB3SatNavComponentF12ESatMapLevel14EB3TrackRegion21ESatMapEnterDirection -- retail 839 / ours 839 instructions, 5 in changed runs
 // big2: 839/839, frame equal, 5 changed. Left: two 8-byte stack temporaries swapped -- the field_10 = (0.4167, 0.40625) copy temp (retail 0x1B8, ours 0x1B0) and the zoom block's (656, 0) backdrop temp (retail 0x1B0, ours 0x1B8); the 0x298 copy and every other slot match. Tried: helper returning CGtV2d (named r / ctor / member stores / V struct), x*1.0f, operator+, named sc local, backdrop store in an inline (with/without named local), whole zoom block as an inline -- no change; robust.py: 5 at every pad (not a layout flip). Found: bool return (retail's li v0,1 is the return value reused for field_290 = 1); int i declared after the scene pointer; separate counter k for the cross-hair loop; 'float x = (s = -s) * func_003F5A20(..).X()' for retail's in-place neg + early mul; race = true after the field_57C store; *(const EB3TrackRegion *)&field_254 [G] pun for retail's reload in the race arm of the stage-state loop; the zoomed branch is ZoomIn's work written out (not ZoomIn inlined: different neg/mul schedule); find-index loop as a static inline; switches written case 2, 0, 1.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
 // w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
 
 // CB3SatNavComponent::Prepare(ESatMapLevel, EB3TrackRegion, ESatMapEnterDirection) -- hand-written from retail
@@ -201,6 +197,9 @@ static inline CGtV2d func_003AEFC0_inl2(float x, float y)
 }
 
 // 0x003AEFC0
+static inline void sn_set_v_inner(UnkStruct_Prepare_SN_V *p) { *p = UnkStruct_Prepare_SN_V(656.0f, 0.0f); }
+static inline void sn_set_v2(UnkStruct_Prepare_SN_V *p) { sn_set_v_inner(p); }
+
 bool CB3SatNavComponent::Prepare(ESatMapLevel level, EB3TrackRegion region, ESatMapEnterDirection dir)
 {
     Prepare__20CB3MenuComponentBaseFv(this);
@@ -402,7 +401,7 @@ bool CB3SatNavComponent::Prepare(ESatMapLevel level, EB3TrackRegion region, ESat
             func_003A7F20(this, 1, 0.0f);
             break;
         case 1:
-            func_003A7F20(this, 0, 2.1f);
+            func_003A7F20(this, 0, 2.1000001f);
             break;
         }
     } else {
@@ -423,19 +422,19 @@ bool CB3SatNavComponent::Prepare(ESatMapLevel level, EB3TrackRegion region, ESat
         func_003AB850(this);
         UnkStruct_Prepare_SN_3 * t2 = field_24C;
         if (t2 != 0) {
-            *(UnkStruct_Prepare_SN_V *)t2 = UnkStruct_Prepare_SN_V(656.0f, 0.0f);
+            sn_set_v2((UnkStruct_Prepare_SN_V *)t2);
         }
         func_00284F50(&D_01E7A800);
         field_8E4 = 3;
         switch (dir) {
         case 2:
-            func_003A7F20(this, 0, 2.1f);
+            func_003A7F20(this, 0, 2.1000001f);
             break;
         case 0:
             func_003A7F20(this, 1, 0.0f);
             break;
         case 1:
-            func_003A7F20(this, 0, 2.1f);
+            func_003A7F20(this, 0, 2.1000001f);
             break;
         }
     }

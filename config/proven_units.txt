@@ -4696,3 +4696,4 @@
 0x4DCF30,0x50,1,func_004DCF30,src/b3/_unclassified/func_004DCF30.cpp
 0x44D6D0,0xD30,1,func_0044D6D0,src/b3/_unclassified/func_0044D6D0.cpp
 0x44E400,0x1A00,1,func_0044E400,src/b3/_unclassified/func_0044E400.cpp
+0x3AEFC0,0xD20,1,func_003AEFC0,src/b3/_unclassified/func_003AEFC0.cpp

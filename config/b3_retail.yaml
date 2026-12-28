@@ -3958,6 +3958,7 @@ segments:
       - [0x2ADD80, asm, game/unit_003ADD80]
       - [0x2AE920, asm, b3/_unclassified/func_003AE920]
       - [0x2AEC70, asm, game/unit_003AEC70]
+      - [0x2AEFC0, asm, b3/_unclassified/func_003AEFC0]
       - [0x2AFCE0, asm, b3/_unclassified/func_003AFCE0]
       - [0x2AFFD0, asm, b3/_unclassified/func_003AFFD0]
       - [0x2B0160, asm, game/unit_003B0160]
