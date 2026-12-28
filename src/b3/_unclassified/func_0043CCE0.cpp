@@ -103,13 +103,15 @@ static inline void func_0043CCE0_inl2(int k)
 
 extern "C" void func_0043CCE0(UnkStruct_0043CCE0 * self, unsigned int ev, int a, int b)
 {
-    unsigned char flip = D_0064D33B.field_0;
+    int flip = D_0064D33B.field_0;
     int i;
+    int id;
     int s;
     int s2;
-    int id;
-    self->field_D4 = D_004F50A0.field_0;
-    self->field_D8 = D_004D1E50[ev];
+    float t = *(volatile float *)&D_004F50A0.field_0;
+    float d = *(volatile float *)&D_004D1E50[ev];
+    self->field_D4 = t;
+    self->field_D8 = d;
     switch (ev) {
     case 0:
         func_00457B20(self->field_10, (void *)(self->field_70), (void *)(func_00271A00(D_0051BA44, 0x8BC)), (void *)(0), 0, 0, 0);
@@ -122,54 +124,72 @@ extern "C" void func_0043CCE0(UnkStruct_0043CCE0 * self, unsigned int ev, int a,
     case 3:
         func_0043C960(self, a, b);
         break;
-    case 4:
-        s = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+    case 4: {
+        int str = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
         func_0043CCE0_inl1(&self->field_CC[0], a);
-        func_003B8840((void *)(s), self->field_CC[0]);
-        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(s), (void *)(0), 5, 0, 0);
+        func_003B8840((void *)(str), self->field_CC[0]);
+        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(str), (void *)(0), 5, 0, 0);
         self->field_DC++;
         func_00458900(&self->field_7C[0].field_0[self->field_DC], 0x18);
         func_00284BD0(&D_01E7A800);
         break;
-    case 5:
-        s = 0;
+    }
+    case 5: {
+        int str2;
         if (a != 0 || self->field_CC[0] > 0) {
-            s = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+            int tmp = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+            s = tmp;
             func_0043CCE0_inl1(&self->field_CC[0], a);
-            func_003B8840((void *)(s), self->field_CC[0]);
+            func_003B8840((void *)(tmp), self->field_CC[0]);
+        } else {
+            s = 0;
         }
-        s2 = 0;
         if (b != 0 || self->field_CC[1] > 0) {
-            s2 = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+            int tmp = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+            str2 = tmp;
             func_0043CCE0_inl1(&self->field_CC[1], b);
-            func_003B8840((void *)(s2), self->field_CC[1]);
+            func_003B8840((void *)(tmp), self->field_CC[1]);
+        } else {
+            str2 = 0;
         }
-        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(s), (void *)(s2), 6, 0, 0);
+        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(s), (void *)(str2), 6, 0, 0);
         self->field_DC++;
-        for (i = 0; i < 2; i++) {
-            if (func_00458960(&self->field_7C[i].field_0[self->field_DC])) {
-                func_00458900(&self->field_7C[i].field_0[self->field_DC], 0x18);
-            }
+        i = 0;
+        goto l5_t;
+    l5_b:
+        if (func_00458960(&self->field_7C[i].field_0[self->field_DC])) {
+            func_00458900(&self->field_7C[i].field_0[self->field_DC], 0x18);
         }
+        i++;
+    l5_t:
+        if (i < 2) goto l5_b;
         func_00284BD0(&D_01E7A800);
         break;
+    }
     case 6:
-        for (i = 0; i < 2; i++) {
+        i = 0;
+        goto l6_t;
+    l6_b:
+        {
             int k;
             if (flip != 0) {
-                if (i != 0) {
-                    k = 0;
-                } else {
+                if (i == 0) {
                     k = 1;
+                } else {
+                    k = 0;
                 }
             } else {
                 k = i;
             }
             int v = self->field_CC[k];
             if (v > 0) {
-                func_0031BD60(&D_01E89788, ((UnkStruct_D_00522660 *)(D_00522660 + i * 0x27D0))->field_12C494 + v, k == 1);
+                int car = ((UnkStruct_D_00522660 *)(D_00522660 + i * 0x27D0))->field_12C494;
+                func_0031BD60(&D_01E89788, car + v, k == 1);
             }
         }
+        i++;
+    l6_t:
+        if (i < 2) goto l6_b;
         if (func_00131CA0(&D_004EE040)) {
             func_00457B20(self->field_10, (void *)(self->field_70), (void *)(0), (void *)(0), 6, 0, 0);
         } else {
@@ -226,11 +246,15 @@ extern "C" void func_0043CCE0(UnkStruct_0043CCE0 * self, unsigned int ev, int a,
         }
         func_00457B20(self->field_10, (void *)(self->field_70), (void *)(0), (void *)(0), 9, 0, 0);
         self->field_DC++;
-        for (i = 0; i < 2; i++) {
-            if (func_00458960(&self->field_7C[i].field_0[self->field_DC])) {
-                func_00458900(&self->field_7C[i].field_0[self->field_DC], 0x18);
-            }
+        i = 0;
+        goto l13_t;
+    l13_b:
+        if (func_00458960(&self->field_7C[i].field_0[self->field_DC])) {
+            func_00458900(&self->field_7C[i].field_0[self->field_DC], 0x18);
         }
+        i++;
+    l13_t:
+        if (i < 2) goto l13_b;
         break;
     case 14:
         func_00457B20(self->field_10, (void *)(self->field_70), (void *)(func_00271A00(D_0051BA44, 0x99C)), (void *)(0), 0xC, self->field_C0, 0);
@@ -249,52 +273,56 @@ extern "C" void func_0043CCE0(UnkStruct_0043CCE0 * self, unsigned int ev, int a,
         switch (a) {
         case 0xB:
             s = func_00271A00(D_0051BA44, 0x27A);
-            func_00285560(&D_01E7A800, 2, 0);
             id = 4;
+            func_00285560(&D_01E7A800, 2, 0);
             break;
         case 0xC:
             s = func_00271A00(D_0051BA44, 0x27B);
-            func_00285560(&D_01E7A800, 1, 0);
             id = 3;
+            func_00285560(&D_01E7A800, 1, 0);
             break;
         case 0xD:
             s = func_00271A00(D_0051BA44, 0x27C);
-            func_00285560(&D_01E7A800, 0, 0);
             id = 2;
+            func_00285560(&D_01E7A800, 0, 0);
             break;
         }
         func_00457B20(self->field_10, (void *)(self->field_70), (void *)(s), (void *)(0), id, 0, 0);
         break;
-    case 18:
+    case 18: {
+        int str;
         if (a == 0xA) {
-            s = func_00271A00(D_0051BA44, 0xA1E);
+            str = func_00271A00(D_0051BA44, 0xA1E);
         } else if (a == 8) {
-            s = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+            str = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
             void * args = &D_0064ED24;
-            func_003180A0((void *)(s), (void *)(func_00271A00(D_0051BA44, 0x305)), &args);
+            func_003180A0((void *)(str), (void *)(func_00271A00(D_0051BA44, 0x305)), &args);
         } else {
-            s = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+            str = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
             void * args = &D_006514F4;
-            func_003180A0((void *)(s), (void *)(func_00271A00(D_0051BA44, 0x305)), &args);
+            func_003180A0((void *)(str), (void *)(func_00271A00(D_0051BA44, 0x305)), &args);
         }
-        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(s), (void *)(0), 0, 0, 0);
+        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(str), (void *)(0), 0, 0, 0);
         func_00284400(&D_01E7A800, 1.0f, 1.0f);
         break;
-    case 19:
+    }
+    case 19: {
         func_00457B20(self->field_10, (void *)(self->field_70), (void *)(func_00271A00(D_0051BA44, 0x2F3)), (void *)(0), 0, 0, 0);
-        s = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
-        func_003B8840((void *)(s), D_0064EB08.field_0);
-        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(s), (void *)(0), 5, 0, 0);
+        int str = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+        func_003B8840((void *)(str), D_0064EB08.field_0);
+        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(str), (void *)(0), 5, 0, 0);
         func_00284400(&D_01E7A800, 1.0f, 1.0f);
         func_00284BD0(&D_01E7A800);
         break;
-    case 20:
+    }
+    case 20: {
         func_00457B20(self->field_10, (void *)(self->field_70), (void *)(func_00271A00(D_0051BA44, 0x304)), (void *)(0), 0, 0, 0);
-        s = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
-        func_003B8840((void *)(s), D_0064EB08.field_0 + D_006512D8.field_0);
-        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(s), (void *)(0), 5, 0, 0);
+        int str = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 0x10);
+        func_003B8840((void *)(str), D_0064EB08.field_0 + D_006512D8.field_0);
+        func_00457B20(self->field_10, (void *)(self->field_70), (void *)(str), (void *)(0), 5, 0, 0);
         func_00284400(&D_01E7A800, 1.0f, 1.0f);
         func_00284BD0(&D_01E7A800);
         break;
+    }
     }
 }

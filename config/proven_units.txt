@@ -4728,3 +4728,4 @@
 0x213050,0x9C,1,_CopyUntilNextParameter__FPPUsPPCUs,src/b3/_unclassified/_CopyUntilNextParameter__FPPUsPPCUs.cpp
 0x212A80,0xF8,1,BuildFileName__13CGTFileSystemFPciPCcPCcc,src/b3/_unclassified/BuildFileName__13CGTFileSystemFPciPCcPCcc.cpp
 0x213BE0,0xC8,1,ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi,src/b3/_unclassified/ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi.cpp
+0x43CCE0,0xD8C,1,func_0043CCE0,src/b3/_unclassified/func_0043CCE0.cpp

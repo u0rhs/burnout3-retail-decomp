@@ -4656,3 +4656,4 @@ cp build/mw/PrintUInt__10CGtUnicodeFPUsUii.o build/assembly/asm/b3/_unclassified
 cp build/mw/_CopyUntilNextParameter__FPPUsPPCUs.o build/assembly/asm/b3/_unclassified/_CopyUntilNextParameter__FPPUsPPCUs.o
 cp build/mw/BuildFileName__13CGTFileSystemFPciPCcPCcc.o build/assembly/asm/b3/_unclassified/GtFileSystem_00212A80.o
 cp build/mw/ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi.o build/assembly/asm/b3/_unclassified/GtUnicode_00213BE0.o
+cp build/mw/func_0043CCE0.o build/assembly/asm/b3/_unclassified/func_0043CCE0.o
