@@ -16,7 +16,7 @@ struct UnkStruct_00130C70 {
 };
 
 extern "C" void func_00324ED0(void *);
-extern "C" int func_00324EE0(void *);
+extern "C" bool func_00324EE0(void *);
 extern "C" void Update__15CGtVideoDecoderFv(void *);
 extern "C" void Release__15CGtVideoDecoderFv(void *);
 extern "C" void Destroy__15CGtLinearMallocFv(void *);
@@ -26,7 +26,7 @@ extern "C" void func_00130C70(UnkStruct_00130C70 * self)
 {
     if (self->field_2F8 != 0x18) {
         func_00324ED0(self->field_1C8);
-        while (func_00324EE0(self->field_1C8) == 0) {
+        while (!func_00324EE0(self->field_1C8)) {
             Update__15CGtVideoDecoderFv(self->field_1C8);
         }
         Release__15CGtVideoDecoderFv(self->field_1C8);

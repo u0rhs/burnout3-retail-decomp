@@ -1,11 +1,10 @@
-// NONMATCHING: ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi -- retail 50 / ours 50 instructions, 2 in changed runs
+// NONMATCHING: PrintUInt__10CGtUnicodeFPUsUii -- retail 49 / ours 49 instructions, 2 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x213BE0). UTF-8 -> UTF-16 without checks,
-// at most max - 1 units, always terminated. Returns nothing (v0 unset) [C].
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x2137F0). Unsigned decimal, zero-padded to minDigits.
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): CGtUnicode::ConvertUTF8toUTF16Fast(const unsigned char*,unsigned short*,int).
+// -- not evidence. [L] research/retail_names.csv (high): CGtUnicode::PrintUInt(unsigned short*,unsigned int,int).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -29,7 +28,7 @@ static inline UnkUChar * func_002135C0_inl1(UnkUChar * d, unsigned int v, int mi
     int group = 0, count = 0, idx = 0;
     while (count < 12) {
         unsigned int q = v / 10;
-        buf[idx] = (UnkUChar)('0' + v - q * 10);
+        buf[idx] = (UnkUChar)((v - q * 10) + '0');
         if (q == 0) {
             count++;
             idx++;
@@ -89,22 +88,8 @@ static inline UnkUChar * func_00213100_inl1(UnkUChar * d, float f, int decimals,
     return func_002135C0_inl1(d, frac, decimals, 0);
 }
 
-// 0x00213BE0
-extern "C" void ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(const unsigned char * src, UnkUChar * dst, int max)
+// 0x002137F0
+extern "C" UnkUChar * PrintUInt__10CGtUnicodeFPUsUii(UnkUChar * dst, unsigned int v, int minDigits)
 {
-    while (*src != 0 && !(max < 2)) {
-        unsigned char c = *src;
-        unsigned char extra = _gan8NumTrailingBytesForUTF8[c];
-        unsigned int ch = 0;
-        switch (extra) {
-        case 3: ch += *src++; ch <<= 6;
-        case 2: ch += *src++; ch <<= 6;
-        case 1: ch += *src++; ch <<= 6;
-        case 0: ch += *src++;
-        default: break;
-        }
-        max--;
-        *dst++ = (UnkUChar)(ch - _ganOffsetsFromUTF8[extra]);
-    }
-    *dst = 0;
+    return func_002135C0_inl1(dst, v, minDigits, 0);
 }

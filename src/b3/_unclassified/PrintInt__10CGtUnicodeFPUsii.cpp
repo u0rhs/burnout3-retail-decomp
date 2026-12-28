@@ -28,7 +28,7 @@ static inline UnkUChar * func_002135C0_inl1(UnkUChar * d, unsigned int v, int mi
     int group = 0, count = 0, idx = 0;
     while (count < 12) {
         unsigned int q = v / 10;
-        buf[idx] = (UnkUChar)('0' + v - q * 10);
+        buf[idx] = (UnkUChar)((v - q * 10) + '0');
         if (q == 0) {
             count++;
             idx++;

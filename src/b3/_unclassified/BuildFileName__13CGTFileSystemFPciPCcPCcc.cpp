@@ -61,7 +61,7 @@ char * CGTFileSystem::BuildFileName(char * out, int size, const char * prefix, c
 {
     int lp = strlen(prefix);
     int ln = strlen(name);
-    if (size - 1 < lp + ln) {
+    if (lp + ln > size - 1) {
         return 0;
     }
     strcpy(out, prefix);

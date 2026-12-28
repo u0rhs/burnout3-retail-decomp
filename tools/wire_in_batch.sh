@@ -4651,3 +4651,8 @@ cp build/mw/ConvertUTF16toUTF8Fast__10CGtUnicodeFPCUsPUci.o build/assembly/asm/b
 cp build/mw/ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi.o build/assembly/asm/b3/_unclassified/ConvertUTF8toUTF16__10CGtUnicodeFPCUcPUsi.o
 cp build/mw/_FormatString__10CGtUnicodeFPUsPCUsPCUsPCUsPCUsPCUs.o build/assembly/asm/b3/_unclassified/_FormatString__10CGtUnicodeFPUsPCUsPCUsPCUsPCUsPCUs.o
 cp build/mw/func_001346C0.o build/assembly/asm/b3/_unclassified/func_001346C0.o
+cp build/mw/PrintInt__10CGtUnicodeFPUsii.o build/assembly/asm/b3/_unclassified/PrintInt__10CGtUnicodeFPUsii.o
+cp build/mw/PrintUInt__10CGtUnicodeFPUsUii.o build/assembly/asm/b3/_unclassified/PrintUInt__10CGtUnicodeFPUsUii.o
+cp build/mw/_CopyUntilNextParameter__FPPUsPPCUs.o build/assembly/asm/b3/_unclassified/_CopyUntilNextParameter__FPPUsPPCUs.o
+cp build/mw/BuildFileName__13CGTFileSystemFPciPCcPCcc.o build/assembly/asm/b3/_unclassified/GtFileSystem_00212A80.o
+cp build/mw/ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi.o build/assembly/asm/b3/_unclassified/GtUnicode_00213BE0.o

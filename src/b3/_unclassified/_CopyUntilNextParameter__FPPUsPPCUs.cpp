@@ -95,22 +95,20 @@ extern "C" int _CopyUntilNextParameter__FPPUsPPCUs(UnkUChar ** pout, const UnkUC
     UnkUChar * o = *pout;
     const UnkUChar * s = *pin;
     while (*s != 0) {
-        UnkUChar c = *s;
-        if (c != '%') {
-            *o++ = c;
+        if (*s == '%') {
             s++;
-            continue;
-        }
-        s++;
-        c = *s;
-        if (c == '%') {
-            *o++ = c;
-            s++;
-        }
-        if (c >= '1' && c <= '9') {
-            *pout = o;
-            *pin = s + 1;
-            return c - '0';
+            UnkUChar c = *s;
+            if (c == '%') {
+                *o++ = c;
+                s++;
+            }
+            if (c >= '1' && c <= '9') {
+                *pout = o;
+                *pin = s + 1;
+                return c - '0';
+            }
+        } else {
+            *o++ = *s++;
         }
     }
     *o = 0;
