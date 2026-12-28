@@ -4630,3 +4630,4 @@ cp build/mw/func_00222650.o build/assembly/asm/b3/_unclassified/func_00222650.o
 cp build/mw/func_004D3E60.o build/assembly/asm/b3/_unclassified/func_004D3E60.o
 cp build/mw/func_0012EB30.o build/assembly/asm/b3/_unclassified/func_0012EB30.o
 cp build/mw/func_00132600.o build/assembly/asm/b3/_unclassified/func_00132600.o
+cp build/mw/Update__21CB3OnlineNewsMenuPageFv.o build/assembly/asm/b3/_unclassified/Update__21CB3OnlineNewsMenuPageFv.o

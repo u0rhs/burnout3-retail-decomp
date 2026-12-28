@@ -3307,7 +3307,7 @@ segments:
       - [0x279910, asm, b3/_unclassified/B3PageTextComponent_00379910]
       - [0x279980, asm, b3/_unclassified/B3PageTextComponent_00379980]
       - [0x279990, asm, b3/_unclassified/func_00379990]
-      - [0x2799E0, asm, game/unit_003799E0]
+      - [0x2799E0, asm, b3/_unclassified/Update__21CB3OnlineNewsMenuPageFv]
       - [0x27A1B0, asm, b3/_unclassified/func_0037A1B0]
       - [0x27A360, asm, b3/_unclassified/func_0037A360]
       - [0x27A500, asm, game/unit_0037A500]

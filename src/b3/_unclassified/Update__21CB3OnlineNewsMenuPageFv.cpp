@@ -1,8 +1,4 @@
-// NONMATCHING: Update__21CB3OnlineNewsMenuPageFv -- retail 500 / ours 502 instructions, 115 in changed runs
 // audit1 (2026-11-01): missing arguments: func_00335DB0 frees its 2nd argument (the news buffer field_20, never passed: leak / garbage free) and func_0043FF50 takes field_1C [C] retail 0x379AF0, 0x379B74, 0x37A158 (behaviour_audit) | Before: a169: logic complete (4-state FSM), 500/500 instrs, 114 in changed runs. Left: layout of state-0 Up/Down arms: retail keeps the Up body inline but puts the 'Prepare+zero 256-byte buf+func_0033A6A0+pick buf/D_004C9110' block out of line (after case 3), rejoining at the func_00336150 call; also 'vfunc_C(); lw a1,0x20(s0) in jalr delay slot; beqz a1' (retail tests a1 after the call, ours reloads) and a dead 'addiu s1,sp,buf' stub. goto-form (variant e6) fixes Up arm start but breaks the Down arm (192 changed). vfunc_C takes no argument.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
 // w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
 
 
@@ -10,7 +6,7 @@
 struct UnkStruct_Pad16 { unsigned char pad_0[0x10]; };
 struct UnkStruct_D_vt {
     virtual void vfunc_8();
-    virtual void vfunc_C(void *);
+    virtual void vfunc_C();
     unsigned char pad_4[0xC];
 };
 struct UnkStruct_D_01E90424 { int field_0; unsigned char pad_4[0xC]; };
@@ -81,9 +77,8 @@ extern "C" void Update__21CB3OnlineNewsMenuPageFv(UnkStruct_a169 *self)
         }
         if (GetMenuUp__15CB3InputManagerFSc(&D_004F50C0, 0) && func_00319360(&self->field_14)) {
             SetCurrentPrompts__19CB3PromptsComponentFUiUi(&D_01E89800, 1, 3);
-            unsigned short *p = self->field_20;
-            ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C(p);
-            if (p) {
+            ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C();
+            if (self->field_20) {
                 func_00335DB0(&D_01E3CD44, self->field_20);   // audit1 [C] retail 0x379AF0: a1 = field_20
                 self->field_20 = 0;
             }
@@ -92,17 +87,16 @@ extern "C" void Update__21CB3OnlineNewsMenuPageFv(UnkStruct_a169 *self)
             self->field_18 = 0;
             self->field_1A = n;
             char buf[0x100] = {0};
-            func_0033A6A0(&D_01E3CD44, buf, 0x100);
             void *s = &D_004C9110;
+            func_0033A6A0(&D_01E3CD44, buf, 0x100);
             if (buf[0] != 0) s = buf;
             func_00336150(&D_01E3CD44, s, 0x708);
             self->field_28 = 2;
             return;
         }
         if (GetMenuDown__15CB3InputManagerFSc(&D_004F50C0, 0) && func_00319330(&self->field_14)) {
-            unsigned short *p = self->field_20;
-            ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C(p);
-            if (p) {
+            ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C();
+            if (self->field_20) {
                 func_00335DB0(&D_01E3CD44, self->field_20);   // audit1 [C] retail 0x379B74: a1 = field_20
                 self->field_20 = 0;
             }
@@ -112,14 +106,14 @@ extern "C" void Update__21CB3OnlineNewsMenuPageFv(UnkStruct_a169 *self)
             self->field_18 = 0;
             self->field_1A = n;
             char buf[0x100] = {0};
-            func_0033A730(&D_01E3CD44, buf, 0x100);
             void *s = &D_004C9110;
+            func_0033A730(&D_01E3CD44, buf, 0x100);
             if (buf[0] != 0) s = buf;
             func_00336150(&D_01E3CD44, s, 0x708);
             self->field_28 = 3;
             return;
         }
-        return;
+        break;
     case 1:
         if (GetMenuBack__15CB3InputManagerFSc(&D_004F50C0, 0)) {
             FEBack__18CB3HUDSoundManagerFv(&D_01E7A800);
@@ -146,7 +140,7 @@ extern "C" void Update__21CB3OnlineNewsMenuPageFv(UnkStruct_a169 *self)
             self->field_1A = n;
             return;
         }
-        return;
+        break;
     case 2: {
         if (GetMenuBack__15CB3InputManagerFSc(&D_004F50C0, 0)) {
             StartLeadOutFore__18CB3MenuPageManagerF20EB3MenuFlowFSMEventsb(&D_01E90240, 3, false);
@@ -171,7 +165,7 @@ extern "C" void Update__21CB3OnlineNewsMenuPageFv(UnkStruct_a169 *self)
             }
         }
         self->field_28 = 0;
-        ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C(0);
+        ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C();
         Prepare__20CB3PageTextComponentFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPCUsUi(&D_01E8D4F0, &D_004C90E0, &D_004C90E8, s, 0x65);
         int m = GetNumLines__20CB3PageTextComponentFv(&D_01E8D4F0);
         self->field_18 = 0;
@@ -205,7 +199,7 @@ extern "C" void Update__21CB3OnlineNewsMenuPageFv(UnkStruct_a169 *self)
             }
         }
         self->field_28 = 0;
-        ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C(0);
+        ((UnkStruct_D_vt *)&D_01E8D4F0)->vfunc_C();
         Prepare__20CB3PageTextComponentFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPCUsUi(&D_01E8D4F0, &D_004C90E0, &D_004C90E8, s, 0x65);
         int m = GetNumLines__20CB3PageTextComponentFv(&D_01E8D4F0);
         self->field_18 = 0;

@@ -4702,3 +4702,4 @@
 0x4D3E60,0x490,1,func_004D3E60,src/b3/_unclassified/func_004D3E60.cpp
 0x12EB30,0x3C0,1,func_0012EB30,src/b3/_unclassified/func_0012EB30.cpp
 0x132600,0xB78,1,func_00132600,src/b3/_unclassified/func_00132600.cpp
+0x3799E0,0x7D0,1,Update__21CB3OnlineNewsMenuPageFv,src/b3/_unclassified/Update__21CB3OnlineNewsMenuPageFv.cpp
