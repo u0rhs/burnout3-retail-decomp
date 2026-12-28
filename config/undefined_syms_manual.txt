@@ -67,3 +67,7 @@ PROVIDE(Prepare__19CB3VSelectComponentFbfffffPC29CB3MenuComponentSelectionDataP2
  * it func_00319C80). [C] target: func_00321500's `jal 0x00319C80` at 0x003215D0 (0C 0C 67 20). Defined by
  * B3HeadingComponent_00319C80.cpp's object in the wired build, so the PROVIDE only applies when that object is absent. */
 PROVIDE(Prepare__19CB3HeadingComponentF14EGlobalStringsQ219CB3HeadingComponent12EHeadingType = 0x00319C80);
+
+/* Splat offset alabels inside matched func_00131480 (cf. N299) */
+D_00131584 = 0x00131584;
+D_00131650 = 0x00131650;

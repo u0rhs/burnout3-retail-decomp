@@ -1,17 +1,14 @@
-// NONMATCHING: func_00131100 -- retail 114 / ours 110 instructions, 7 in changed runs
+// func_00131100 -- proven byte-matched under b119p + wibo.
 // gaps1c: hand-drafted from the asm
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
 // gaps1c (2026-11-02): hand-drafted from the retail asm (0x131100..0x1312C4). Unnamed; file B3FrontEnd.cpp per
 // research/retail_names.csv (high). [L] the front end's Release by its calls: stops the intro video at +0x1C8 (unless
 // +0x2F8 is already 0x18), frees the music stream and the three memory blocks func_00131480 took (0x10, 0x11, 0x12),
 // releases the environment / static track, leaves front-end frame rate and resets +0x2F4 to 0x18 (func_00131480's
 // first state).
-// TRACK: clean
-// EQUIV: [L] written from the asm: every store and call in retail's order
 
 struct UnkStruct_00131100_lob { virtual void vfunc_8(); virtual void vfunc_C(); virtual void vfunc_10(); virtual void vfunc_14();
-                                virtual void vfunc_18(); virtual void vfunc_1C(); };
+                                virtual void vfunc_18(); virtual void vfunc_1C(); unsigned char pad_4[0xC]; };
 struct UnkStruct_00131100 {
     unsigned char pad_0[0x1C0];
     void * field_1C0;
@@ -29,7 +26,7 @@ struct UnkStruct_00131100 {
     unsigned char field_318[0x10];            // [C] a CGtLinearMalloc (Destroy__15CGtLinearMallocFv a0)
 };
 
-extern unsigned char D_01E3C660;
+extern unsigned char D_01E3C660[];
 extern unsigned char theMemMgr[];
 extern unsigned char D_01E774E0[];            // [C] the CGtSoundStreamManager
 extern unsigned char D_01E3D390[];
@@ -42,7 +39,7 @@ extern unsigned char D_0051B928[];
 extern unsigned char D_01ECD9F0[];
 
 extern "C" void func_00324ED0(void *);
-extern "C" int func_00324EE0(void *);
+extern "C" bool func_00324EE0(void *);
 extern "C" void Update__15CGtVideoDecoderFv(void *);
 extern "C" void Release__15CGtVideoDecoderFv(void *);
 extern "C" void Destroy__15CGtLinearMallocFv(void *);
@@ -66,7 +63,7 @@ extern "C" void func_00131100(UnkStruct_00131100 * self)
 {
     if (self->field_2F8 != 0x18) {
         func_00324ED0(self->field_1C8);
-        while (func_00324EE0(self->field_1C8) == 0) {
+        while (!func_00324EE0(self->field_1C8)) {
             Update__15CGtVideoDecoderFv(self->field_1C8);
         }
         Release__15CGtVideoDecoderFv(self->field_1C8);
@@ -82,7 +79,7 @@ extern "C" void func_00131100(UnkStruct_00131100 * self)
     ReleaseBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki(theMemMgr, 0x11, 0);
     self->field_310 = 0;
     Destroy__15CGtLinearMallocFv(self->field_318);
-    if (D_01E3C660 != 0) {
+    if (D_01E3C660[0] != 0) {
         func_003608F0(D_01E3D390);
         ((UnkStruct_00131100_lob *)&D_01E3CD44)->vfunc_1C();
     }

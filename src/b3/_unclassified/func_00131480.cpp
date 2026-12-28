@@ -1,12 +1,9 @@
-// NONMATCHING: func_00131480 -- retail 324 / ours 305 instructions, 87 in changed runs
+// func_00131480 -- proven byte-matched under b119p + wibo.
 // gaps1c: hand-drafted from the asm (front-end start-up machine)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
 // gaps1c (2026-11-02): hand-drafted from the retail asm (0x131480..0x13198C) with the Ghidra aid. Unnamed; file
 // B3FrontEnd.cpp per research/retail_names.csv (high). A resumable front-end start-up machine on +0x2F4 (states 1/0x18,
 // 2..0xC, then 0x17 = done): each state returns 0 until its step completes, so the caller re-enters it every frame.
-// TRACK: clean
-// EQUIV: [L] written from the asm: the if-chain dispatch (11, 10, ..., 2, 0x18, 1; anything else -> the finish), every
 // fall-through into the next state, the two async loads, the FSM state switch (same shape as func_0036B0A0's SetScene)
 
 struct UnkStruct_00131480_dict {
@@ -32,22 +29,22 @@ struct UnkStruct_00131480_cur { unsigned char pad_0[0x20]; float field_20; };
 struct UnkStruct_00131480_fsm {
     virtual void vfunc_8(); virtual void vfunc_C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(void *, int); virtual void vfunc_1C(void *, int);
-};
+ unsigned char _pad_n50[0x10]; };
 struct UnkStruct_00131480_lob {
     // [C] slot 0x24 (a0 = it, buffer, size), slot 0x18 (a0 = it, 0x4D2, callback, &D_01E32AE0, callback,
     // &D_01E32AE0, D_004E2918)
     virtual void vfunc_8(); virtual void vfunc_C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(int, void *, void *, void *, void *, int); virtual void vfunc_1C(); virtual void vfunc_20();
     virtual void vfunc_24(void *, int);
-};
+ unsigned char _pad_n50[0x10]; };
 
-extern unsigned char D_01E91C3C;
-extern unsigned char D_01E3C660;
-extern unsigned char D_00516E10;
-extern unsigned char D_00516E34;
-extern unsigned char D_0051BAA5;      // [C] gGame (D_004EE040) + 0x2DA65
-extern int D_0051BAA8;                // [C] gGame + 0x2DA68 (frame-rate mode)
-extern int D_01E32AE0;                // [C] the CB3NetworkManager; its first word read as a state (0x17)
+extern unsigned char D_01E91C3C[];
+extern unsigned char D_01E3C660[];
+extern unsigned char D_00516E10[];
+extern unsigned char D_00516E34[];
+extern unsigned char D_0051BAA5[];      // [C] gGame (D_004EE040) + 0x2DA65
+extern int D_0051BAA8[];                // [C] gGame + 0x2DA68 (frame-rate mode)
+extern int D_01E32AE0[];                // [C] the CB3NetworkManager; its first word read as a state (0x17)
 extern int D_004E2918;                // [C] gp-relative
 extern unsigned char theMemMgr[];
 extern unsigned char D_004F50C0[];
@@ -63,9 +60,9 @@ extern unsigned char D_01E7A800[];
 extern unsigned char D_004EE040[];    // [C] gGame
 extern unsigned char D_00665EC0[];
 extern UnkStruct_00131480_fsm D_01EA2970;   // [C] the menu-flow CGtFSM
-extern UnkStruct_00131480_st * D_01EA2974;  // [C] its current state
-extern UnkStruct_00131480_cur * D_01EA2980;
-extern float D_01EA2984;
+extern UnkStruct_00131480_st * D_01EA2974[];  // [C] its current state
+extern UnkStruct_00131480_cur * D_01EA2980[];
+extern float D_01EA2984[];
 extern UnkStruct_00131480_lob D_01E3CD44;
 
 extern "C" int AcquireMemoryLayout__16CB3MemoryManagerF15EB3MemoryLayout(void *, int);
@@ -96,7 +93,7 @@ extern "C" void PlayerBootedCallback__17CB3NetworkManagerF16ELobbyKickReasonPv()
 // 0x00131480
 extern "C" int func_00131480(UnkStruct_00131480 * self)
 {
-    if (D_01E91C3C != 0) {
+    if (D_01E91C3C[0] != 0) {
         return 0;
     }
     switch (self->field_2F4) {
@@ -105,8 +102,8 @@ extern "C" int func_00131480(UnkStruct_00131480 * self)
         if (AcquireMemoryLayout__16CB3MemoryManagerF15EB3MemoryLayout(theMemMgr, 0) == 0) {
             return 0;
         }
-        D_00516E10 = 0;
-        D_00516E34 = 0;
+        D_00516E10[0] = 0;
+        D_00516E34[0] = 0;
         func_0022BE00(D_004F50C0);
         func_0028AEB0(D_01E75640);
         memset(self, 0, 0x1B0);
@@ -189,26 +186,26 @@ extern "C" int func_00131480(UnkStruct_00131480 * self)
         break;
     }
 
-    if (D_01E3C660 != 0) {
+    if (D_01E3C660[0] != 0) {
         void * buf = AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki(theMemMgr, 0x18, 0);
         ((UnkStruct_00131480_lob *)&D_01E3CD44)->vfunc_24(buf, GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock(theMemMgr, 0x18));
         ReleaseBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki(theMemMgr, 0x18, 0);
         ((UnkStruct_00131480_lob *)&D_01E3CD44)->vfunc_18(0x4D2, (void *)PlayerListChangedCallback__17CB3NetworkManagerFiPv,
-                                                           &D_01E32AE0,
+                                                           &D_01E32AE0[0],
                                                            (void *)PlayerBootedCallback__17CB3NetworkManagerF16ELobbyKickReasonPv,
-                                                           &D_01E32AE0, D_004E2918);
+                                                           &D_01E32AE0[0], D_004E2918);
     }
-    if (D_01E32AE0 == 0x17) {
-        ClearAllPlayers__23CGtNetworkPlayerManagerFv(&D_01E32AE0);
+    if (D_01E32AE0[0] == 0x17) {
+        ClearAllPlayers__23CGtNetworkPlayerManagerFv(&D_01E32AE0[0]);
     }
     UnkStruct_00131480_st * s = (UnkStruct_00131480_st *)GetStateFromID__6CGtFSMFUl(&D_01EA2970, self->field_300);
-    if (D_01EA2974 != s) {
+    if (D_01EA2974[0] != s) {
         ((UnkStruct_00131480_fsm *)&D_01EA2970)->vfunc_18(s, 0);
-        UnkStruct_00131480_st * old = D_01EA2974;
-        D_01EA2974 = s;
-        UnkStruct_00131480_cur * c = D_01EA2980;
+        UnkStruct_00131480_st * old = D_01EA2974[0];
+        D_01EA2974[0] = s;
+        UnkStruct_00131480_cur * c = D_01EA2980[0];
         if (c != 0) {
-            D_01EA2984 = c->field_20;
+            D_01EA2984[0] = c->field_20;
             if (s != 0) {
                 s->field_8 = c->field_20;
             }
@@ -216,8 +213,8 @@ extern "C" int func_00131480(UnkStruct_00131480 * self)
         ((UnkStruct_00131480_fsm *)&D_01EA2970)->vfunc_1C(old, 0);
     }
     func_001346C0(self);
-    D_0051BAA8 = 1;
-    D_0051BAA5 = 0;
+    D_0051BAA8[0] = 1;
+    D_0051BAA5[0] = 0;
     SetFrontendFrameRate__7CB3GameFb(D_004EE040, 1);
     self->field_2F4 = 0x17;
     func_0019E990(D_00665EC0);
