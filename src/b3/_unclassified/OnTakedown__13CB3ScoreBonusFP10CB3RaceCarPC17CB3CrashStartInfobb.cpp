@@ -143,18 +143,18 @@ extern "C" void OnTakedown__13CB3ScoreBonusFP10CB3RaceCarPC17CB3CrashStartInfobb
                         unsigned long tid = D_0055B7D0.field_0[car->field_176];
                         int fp = FindTrack__21CB3HardCodedTrackListFUl(D_0064D370.field_0);
                         if (fp != -1) {
-                            for (i = 0; i < 8; i++) {
-                                UnkStruct_a169_e1 *e = &D_004C7FA0[i];
-                                int e0 = e->field_0;
-                                if (e0 == func_003EAA60((void *)(fp)) && tid == e->field_8) {
-                                    if (e->field_4 < 0) goto fneg;
-                                    if (car->field_171 == (e->field_4 & 0xFF)) {
+                            for (i = 0; i < 8; ) {
+                                if (D_004C7FA0[i].field_0 == func_003EAA60((void *)(fp)) && tid == D_004C7FA0[i].field_8) {
+                                    if (D_004C7FA0[i].field_4 < 0) goto fneg;
+                                    if (car->field_171 == (D_004C7FA0[i].field_4 & 0xFF)) {
                                         bp = 0x5DC;
                                         ev = *(int *)((char *)D_004C7FB0 + i * 24);
                                         found = true;
                                         break;
                                     }
                                 }
+                                goto l1_inc;
+                            l1_next:;
                             }
                         }
                     }
@@ -186,6 +186,10 @@ extern "C" void OnTakedown__13CB3ScoreBonusFP10CB3RaceCarPC17CB3CrashStartInfobb
         bp = 0x5DC;
         ev = D_004C7FB0[i * 6];
         found = true;
+        goto chk7;
+    l1_inc:
+        i++;
+        goto l1_next;
     chk7:
         if (self->field_7 != 0) {
             if (!found) {
@@ -210,8 +214,7 @@ extern "C" void OnTakedown__13CB3ScoreBonusFP10CB3RaceCarPC17CB3CrashStartInfobb
             self->field_110 = t + gmrDoubleTakedownTime__8CB3Score;
             if (self->field_114 > 1) {
                 int k = (GtMath::Min(self->field_114 - 2, 4));
-                bp += gmanDoubleTakedownBP__8CB3Score[k];
-                OnEvent__13CB3ScoreBonusF16EScoreBonusEventiib(self, k + 0xA3, bp, 3, self->field_11);
+                OnEvent__13CB3ScoreBonusF16EScoreBonusEventiib(self, k + 0xA3, bp += gmanDoubleTakedownBP__8CB3Score[k], 3, self->field_11);
             }
         }
         f = self->field_118;
@@ -220,8 +223,7 @@ extern "C" void OnTakedown__13CB3ScoreBonusFP10CB3RaceCarPC17CB3CrashStartInfobb
             self->field_118 = t + gmrSpreeTakedownTime__8CB3Score;
             if (self->field_11C > 1) {
                 int k = (GtMath::Min(self->field_11C - 1, 4)) - 1;
-                bp += gmanSpreeTakedownBP__8CB3Score[k];
-                OnEvent__13CB3ScoreBonusF16EScoreBonusEventiib(self, k + 0x9F, bp, 3, self->field_11);
+                OnEvent__13CB3ScoreBonusF16EScoreBonusEventiib(self, k + 0x9F, bp += gmanSpreeTakedownBP__8CB3Score[k], 3, self->field_11);
             }
         }
         if (self->field_6 != 0) {

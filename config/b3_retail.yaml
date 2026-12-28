@@ -3130,7 +3130,7 @@ segments:
       - [0x2684F0, asm, b3/_unclassified/B3ScoreBonus_003684F0]
       - [0x268510, asm, b3/_unclassified/B3ScoreBonus_00368510]
       - [0x268530, asm, b3/_unclassified/B3ScoreBonus_00368530]
-      - [0x268680, asm, game/unit_00368680]
+      - [0x268680, asm, b3/_unclassified/OnTakedown__13CB3ScoreBonusFP10CB3RaceCarPC17CB3CrashStartInfobb]
       - [0x268CB0, asm, b3/_unclassified/B3ScoreBonus_00368CB0]
       - [0x268D20, asm, b3/_unclassified/func_00368D20]
       - [0x268D60, asm, b3/_unclassified/B3ScoreBonus_00368D60]
