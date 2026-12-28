@@ -4598,3 +4598,12 @@ cp build/mw/func_00135740.o build/assembly/asm/b3/_unclassified/func_00135740.o
 cp build/mw/func_00131100.o build/assembly/asm/b3/_unclassified/func_00131100.o
 cp build/mw/func_00131480.o build/assembly/asm/b3/_unclassified/func_00131480.o
 cp build/mw/B3TrafficVehicle_00186850.o build/assembly/asm/b3/_unclassified/B3TrafficVehicle_00186850.o
+cp build/mw/func_004D5A20.o build/assembly/asm/b3/_unclassified/func_004D5A20.o
+cp build/mw/func_004D5BB0.o build/assembly/asm/b3/_unclassified/func_004D5BB0.o
+cp build/mw/func_004D6BC0.o build/assembly/asm/b3/_unclassified/func_004D6BC0.o
+cp build/mw/func_004D6DF0.o build/assembly/asm/b3/_unclassified/func_004D6DF0.o
+cp build/mw/func_004D5930.o build/assembly/asm/b3/_unclassified/func_004D5930.o
+cp build/mw/func_004DABF0.o build/assembly/asm/b3/_unclassified/func_004DABF0.o
+cp build/mw/func_004DA470.o build/assembly/asm/b3/_unclassified/func_004DA470.o
+cp build/mw/func_004D6B30.o build/assembly/asm/b3/_unclassified/func_004D6B30.o
+cp build/mw/func_004D6080.o build/assembly/asm/b3/_unclassified/func_004D6080.o

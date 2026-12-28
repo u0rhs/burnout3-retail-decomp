@@ -4670,3 +4670,12 @@
 0x131100,0x1C8,1,func_00131100,src/b3/_unclassified/func_00131100.cpp
 0x131480,0x510,1,func_00131480,src/b3/_unclassified/func_00131480.cpp
 0x186850,0x12E74,1,B3TrafficVehicle_00186850,src/b3/_unclassified/B3TrafficVehicle_00186850.cpp
+0x4D5A20,0x40,1,func_004D5A20,src/b3/_unclassified/func_004D5A20.cpp
+0x4D5BB0,0x40,1,func_004D5BB0,src/b3/_unclassified/func_004D5BB0.cpp
+0x4D6BC0,0x48,1,func_004D6BC0,src/b3/_unclassified/func_004D6BC0.cpp
+0x4D6DF0,0x4C,1,func_004D6DF0,src/b3/_unclassified/func_004D6DF0.cpp
+0x4D5930,0x58,1,func_004D5930,src/b3/_unclassified/func_004D5930.cpp
+0x4DABF0,0x58,1,func_004DABF0,src/b3/_unclassified/func_004DABF0.cpp
+0x4DA470,0x8C,1,func_004DA470,src/b3/_unclassified/func_004DA470.cpp
+0x4D6B30,0x90,1,func_004D6B30,src/b3/_unclassified/func_004D6B30.cpp
+0x4D6080,0xA4,1,func_004D6080,src/b3/_unclassified/func_004D6080.cpp
