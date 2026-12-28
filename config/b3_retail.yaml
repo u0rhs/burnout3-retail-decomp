@@ -139,6 +139,7 @@ segments:
       - [0x032600, asm, game/unit_00132600]
       - [0x033180, asm, b3/_unclassified/func_00133180]
       - [0x033190, asm, game/unit_00133190]
+      - [0x033BB0, asm, b3/_unclassified/func_00133BB0]
       - [0x034260, asm, b3/_unclassified/func_00134260]
       - [0x034270, asm, b3/_unclassified/IsTurnBased__25CB3OfflineCrashPartyLogicFv]
       - [0x034290, asm, b3/_unclassified/func_00134290]

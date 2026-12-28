@@ -4625,3 +4625,4 @@ cp build/mw/func_004DCF30.o build/assembly/asm/b3/_unclassified/func_004DCF30.o
 cp build/mw/func_0044D6D0.o build/assembly/asm/b3/_unclassified/func_0044D6D0.o
 cp build/mw/func_0044E400.o build/assembly/asm/b3/_unclassified/func_0044E400.o
 cp build/mw/func_003AEFC0.o build/assembly/asm/b3/_unclassified/func_003AEFC0.o
+cp build/mw/func_00133BB0.o build/assembly/asm/b3/_unclassified/func_00133BB0.o

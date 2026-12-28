@@ -1,14 +1,10 @@
-// NONMATCHING: Construct__7CB3GameFv -- retail 425 / ours 415 instructions, 30 in changed runs
 // gaps1: hand-drafted from the asm (CB3Game::Construct)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
 // gaps1 (2026-11-02): hand-drafted from the retail asm (0x133BB0..0x134250) with the Ghidra aid. [L] CB3Game::Construct
 // (retail_names.csv medium, B3Game.cpp); called from func_0012EB30 (boot) with a0 = &D_004EE040 [C 0x12EB64]. Resets
 // the game object's flags, seeds the per-frame RNG stir, constructs the hardware, timers (60 Hz NTSC / 50 Hz PAL by
 // D_004E2910), framerate manager, memory manager and every subsystem, calls slot 8 of 24 embedded objects (5 with the
 // vptr at +0x1B0), and leaves func_00133190's state at 1 and the main loop's at 0.
-// TRACK: clean
-// EQUIV: [L] written from the asm: every store (offset, width, value), call and argument in retail's order; the 24
 // virtual calls in retail's object order (0x2D47C before 0x2D424)
 
 struct UnkStruct_00133BB0_st {
@@ -142,8 +138,8 @@ extern unsigned char D_01EA7810[];
 extern unsigned char D_01ECD520[];        // [C] the CB3MemCardController
 extern unsigned char D_01EA4070[];
 extern unsigned char D_01E86560[];        // [C] the CB3CPUMonitors (Construct a0)
-extern int D_01E86564, D_01E86568, D_01E8656C, D_01E86570, D_01E86574, D_01E86578, D_01E8657C, D_01E86580,
-    D_01E86584, D_01E86588;
+struct UnkNGP_D_01E86564 { int v; unsigned char _p[12]; };
+extern UnkNGP_D_01E86564 D_01E86564, D_01E86568, D_01E8656C, D_01E86570, D_01E86574, D_01E86578, D_01E8657C, D_01E86580, D_01E86584, D_01E86588;
 extern signed char D_004E2910;            // [C] gp-relative, lb: nonzero = PAL ([L] 50 Hz timer services)
 extern float D_004E1118;                  // [C] gp-relative float (frame-rate.md: the 16.667 ms period)
 
@@ -218,16 +214,16 @@ extern "C" void Construct__7CB3GameFv(UnkStruct_00133BB0_game * self)
     func_002B6C30();
     Construct__14CB3CPUMonitorsFv(D_01E86560);
     *(int *)D_01E86560 = 0;
-    D_01E86570 = 0;
-    D_01E86564 = 0;
-    D_01E86584 = 0;
-    D_01E86568 = 0;
-    D_01E8656C = 0;
-    D_01E86574 = 0;
-    D_01E86578 = 0;
-    D_01E8657C = 0;
-    D_01E86580 = 0;
-    D_01E86588 = 0;
+    D_01E86570.v = 0;
+    D_01E86564.v = 0;
+    D_01E86584.v = 0;
+    D_01E86568.v = 0;
+    D_01E8656C.v = 0;
+    D_01E86574.v = 0;
+    D_01E86578.v = 0;
+    D_01E8657C.v = 0;
+    D_01E86580.v = 0;
+    D_01E86588.v = 0;
     func_00371B90(D_01EA4070);
     func_00271A50(self->field_2DA04);
     func_00271A50(self->field_2DA08);
