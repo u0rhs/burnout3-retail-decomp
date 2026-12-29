@@ -4768,7 +4768,7 @@ segments:
       - [0x32C2A0, asm, b3/_unclassified/func_0042C2A0]
       - [0x32C440, asm, b3/_unclassified/func_0042C440]
       - [0x32C5C0, asm, b3/_unclassified/func_0042C5C0]
-      - [0x32C600, asm, game/unit_0042C600]
+      - [0x32C600, asm, b3/_unclassified/func_0042C600]
       - [0x32CD60, asm, b3/_unclassified/func_0042CD60]
       - [0x32CFA0, asm, b3/_unclassified/func_0042CFA0]
       - [0x32D2B0, asm, game/unit_0042D2B0]

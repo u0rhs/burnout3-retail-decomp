@@ -1,11 +1,3 @@
-// NONMATCHING: func_0042C600 -- retail 470 / ours 471 instructions, 96 in changed runs
-// L270: logic/layout/switch/calls right (car text string as named local, scene declared after loop counter); left: retail computes (float)594 once into a saved f20 and keeps it across the class-text calls (frame +0x10, g in s1); every form tried (float/const/int local, literal twice, inline float param, named CGtV2d, opt_propagation off) rematerialises li/mtc1/cvt per use
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// Hand-written (L270): car-carousel component update (sibling of func_0042CD60 / func_0042DAE0, same member layout):
-// advances the slide timer field_23C for states 1-4, and when a slide ends rebuilds the car name / class texts.
 #include "b3/GtMathPs2.h"
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dScene.h"
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dObject.h"
@@ -115,14 +107,12 @@ extern "C" void Prepare__16CGt2dObjectImageFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26
     void *texture, const CGtV2d &uv0, const CGtV2d &uv1, unsigned int n);
 #define CGt2dObjectImage_Prepare Prepare__16CGt2dObjectImageFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dQ29GtMathPs26CGtV4dP10CGtTextureRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2d
 
-static inline void * func_0042C600_inl1(const char * name)
+static inline void * func_0042C600_inl1(UnkStruct_0042C600_2 * t0, const char * name)
 {
-    UnkStruct_0042C600_2 * t0 = D_0051A868.field_0;
     for (int i = 0; i < t0->field_8; i++) {
         int t2 = t0->field_C[i].field_8;
-        if (strcasecmp(((UnkStruct_0042C600_blk *)(t2 + 0x90))->field_18, name) == 0) {
+        if (strcasecmp(((UnkStruct_0042C600_blk *)(t2 + 0x90))->field_18, name) == 0)
             return (void *)t2;
-        }
     }
     return 0;
 }
@@ -170,6 +160,24 @@ static inline void func_0042C600_inl4(UnkStruct_0042C600 * self)
 }
 
 // 0x0042C600
+static inline void func_0042C600_inl8(UnkStruct_0042C600 * self)
+{
+    UnkStruct_D_01E90240 * const g = &D_01E90240;
+    const unsigned short * cls;
+    void * tex;
+    float x;
+    cls = func_00271A00(&D_0051BA44, GetClassString__20CB3CarouselComponentF17EB3MenuCarClasses(self->field_258));
+    UnkStruct_0042C600_2 * const l = D_0051A868.field_0;
+    tex = func_0042C600_inl1(l, D_004D1768);
+    x = 594;
+    CGt2dObjectImage_Prepare(self->field_22C, CGtV2d(x, 89.0f), CGtV2d(1.0f, 0.5f), D_004D1718, g->field_110,
+                             tex, D_004D1728, D_004D1730, 0);
+    x -= D_004D1718.marValues[0] + 8.0f;
+    func_003824D0(self->field_218, CGtV2d(x, 76.0f), CGtV2d(1.0f, 0.0f),
+                  26.0f, g->field_40, g->field_50, cls, 0x21, 1.5f, 3.402823466e+38f);
+    x = self->field_218->mObjectSpace.mTopLeftPos.marValues[0] - 8.0f;
+    CGt2dObjectImage_Prepare(self->field_228, CGtV2d(x, 89.0f), CGtV2d(1.0f, 0.5f), D_004D1718, g->field_110, tex, D_004D1720, D_004D1738, 0);
+}
 extern "C" void func_0042C600(UnkStruct_0042C600 * self, float dt)
 {
     switch (self->field_238) {
@@ -212,18 +220,7 @@ extern "C" void func_0042C600(UnkStruct_0042C600 * self, float dt)
         }
         func_0042DAE0(self);
         if (self->field_25C == 9) {
-            UnkStruct_D_01E90240 * const g = &D_01E90240;
-            const unsigned short * cls = func_00271A00(&D_0051BA44,
-                GetClassString__20CB3CarouselComponentF17EB3MenuCarClasses(self->field_258));
-            void * tex = func_0042C600_inl1(D_004D1768);
-            float x = 594;
-            CGt2dObjectImage_Prepare(self->field_22C, CGtV2d(x, 89.0f), CGtV2d(1.0f, 0.5f), D_004D1718, g->field_110,
-                                     tex, D_004D1728, D_004D1730, 0);
-            func_003824D0(self->field_218, CGtV2d(x - (8.0f + D_004D1718.marValues[0]), 76.0f), CGtV2d(1.0f, 0.0f),
-                          26.0f, g->field_40, g->field_50, cls, 0x21, 1.5f, 3.402823466e+38f);
-            CGt2dObjectImage_Prepare(self->field_228,
-                                     CGtV2d(self->field_218->mObjectSpace.mTopLeftPos.marValues[0] - 8.0f, 89.0f),
-                                     CGtV2d(1.0f, 0.5f), D_004D1718, g->field_110, tex, D_004D1720, D_004D1738, 0);
+            func_0042C600_inl8(self);
         }
         func_0042C600_inl4(self);
         break;
