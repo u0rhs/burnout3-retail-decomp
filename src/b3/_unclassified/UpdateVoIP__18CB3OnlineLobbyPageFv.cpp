@@ -1,10 +1,3 @@
-// NONMATCHING: UpdateVoIP__18CB3OnlineLobbyPageFv -- retail 229 / ours 231 instructions, 22 in changed runs
-// a147: logic complete, 229 vs 231 instrs, 22 in changed runs. Remaining: (1) retail lays the 'pl = GetPlayerByID(..); if (pl == 0 && func_0041E930() != GetMyPlayerID()) skip' second condition INLINE after 'bnez v0,body' ; ours moves that cond2 block out of line to the function end (beqz v0,far ... bne; b body) for if/||/goto/bool/inline-helper forms alike; (2) the break-to-common 'changed = true' of cases 4/2 keeps 'b A14; nop' in retail, ours fills the delay slot with daddiu s0,1.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// Hand-written (a147).
 struct UnkStruct_D_byte { unsigned char field_0; unsigned char pad_1[0xF]; };
 struct UnkStruct_D_float { float field_0; unsigned char pad_4[0xC]; };
 struct UnkStruct_D_int { int field_0; unsigned char pad_4[0xC]; };
@@ -64,7 +57,8 @@ static inline int func_00316840_inl1()
     int i;
     int n = 0;
     for (i = 0; i < D_01E32B08.field_0; i++) {
-        if (D_01E32AE0.field_8[i] != 0) {
+        __typeof__(D_01E32AE0.field_8) *pv978 = &D_01E32AE0.field_8;
+        if ((*pv978)[i] != 0) {
             n++;
         }
     }
@@ -72,23 +66,26 @@ static inline int func_00316840_inl1()
 }
 
 // 0x00316840
+template<class T> static inline bool inlb_pv613(T v) { return (v == 0) ? true : false; }
 void CB3OnlineLobbyPage::UpdateVoIP()
 {
     unsigned char uc;
     char buf[3];
     bool changed = false;
-    char * ctrl = (char *)&D_004F50C0 + D_004F6061[0] * 0x12C + 0xD48;
+    char * ctrl;
+    ctrl = (char *)&D_004F50C0 + D_004F6061[0] * 0x12C + 0xD48;
     if (D_01E33A8C.field_0 != 0) {
-        if (*(short *)(ctrl + 0x76) != 0) *(short *)(ctrl + 0x76) = 0;
+        __typeof__(*(short *)(ctrl + 0x76) != 0) pv370 = *(short *)(ctrl + 0x76) != 0;
+        if (pv370) *(short *)(ctrl + 0x76) = 0;
     }
+    int n;
     if (func_00316840_inl1() > 0 && func_0041E930(&D_01E33A8C) < 0 && *(short *)(ctrl + 0x76) != 0) {
         func_0041E9C0(&D_01E33A8C);
     } else {
-        if (func_0041E930(&D_01E33A8C) == GetMyPlayerID__23CGtNetworkPlayerManagerCFv(&D_01E32AE0) && *(short *)(ctrl + 0x76) == 0) {
+        if (func_0041E930(&D_01E33A8C) == GetMyPlayerID__23CGtNetworkPlayerManagerCFv(&D_01E32AE0) && inlb_pv613(*(short *)(ctrl + 0x76))) {
             func_0041E9A0(&D_01E33A8C);
-        } else if (func_0041E930(&D_01E33A8C) >= 0) {
-            if (GetPlayerByID__23CGtNetworkPlayerManagerCFi(&D_01E32AE0, func_0041E930(&D_01E33A8C)) != 0
-                || func_0041E930(&D_01E33A8C) == GetMyPlayerID__23CGtNetworkPlayerManagerCFv(&D_01E32AE0)) {
+        } else if ((func_0041E930(&D_01E33A8C) >= 0) && (((GetPlayerByID__23CGtNetworkPlayerManagerCFi(&D_01E32AE0, func_0041E930(&D_01E33A8C))))
+                || func_0041E930(&D_01E33A8C) == GetMyPlayerID__23CGtNetworkPlayerManagerCFv(&D_01E32AE0))) {
                 int t = (int)ceil(func_0041E8D0(&D_01E33A8C));
                 int idx = GetPlayerIndexByID__23CGtNetworkPlayerManagerFi(&D_01E32AE0, func_0041E930(&D_01E33A8C));
                 snprintf(buf, 3, D_004C5008, t);
@@ -102,14 +99,13 @@ void CB3OnlineLobbyPage::UpdateVoIP()
                     }
                 }
             }
-        }
     }
-    int n = D_01E32B08.field_0;
+    n = D_01E32B08.field_0;
     int i;
     for (i = 0; i < n; i++) {
         UnkStruct_player * p = func_002366D0(&D_01E32AE0, i);
-        if (p == 0) continue;
-        if (Retrieve__27CB3NetworkHasHeadsetMessageFPUc((char *)p + 0xC58, &uc) != 0) p->field_4E8 = uc;
+        if (p == 0) continue; else {
+if (Retrieve__27CB3NetworkHasHeadsetMessageFPUc((char *)p + 0xC58, &uc) != 0) p->field_4E8 = uc;
         if (p->field_4B0 == 0) continue;
         if (D_004F50A0.field_0 - field_139C < 1.0f) continue;
         switch (func_0041E900(&D_01E33A8C)) {
@@ -117,8 +113,7 @@ void CB3OnlineLobbyPage::UpdateVoIP()
         case 1:
         case 3:
             Prepare__27CB3NetworkHasHeadsetMessageFUc((char *)p + 0xC44, 0);
-            changed = true;
-            continue;
+            break;
         case 4:
             Prepare__27CB3NetworkHasHeadsetMessageFUc((char *)p + 0xC44, 4);
             break;
@@ -132,6 +127,7 @@ void CB3OnlineLobbyPage::UpdateVoIP()
             break;
         }
         changed = true;
+}
     }
     if (changed) field_139C = D_004F50A0.field_0;
 }

@@ -5112,3 +5112,14 @@ evidence is per function; the folder evidence is Revenge's file of the same name
 | `src/b3/_unclassified/Prepare__17CB3PhysicsManagerFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
 | `src/b3/_unclassified/Prepare__17CB3EffectsManagerFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
 | `src/b3/_unclassified/BarUpdate__14CB3HUDBoostBarFf.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/UpdateActiveBodyList__17CB3PhysicsManagerFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/UpdateVoIP__18CB3OnlineLobbyPageFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/func_003F3B00.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_0043C960.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/ActualPrepare__15CB3HUDScoreListFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/func_00395A40.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/ApplyNewFormation__15CB3TrafficValveFi.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/func_0030B190.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_0023B8C0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_00342090.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_0042CFA0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |

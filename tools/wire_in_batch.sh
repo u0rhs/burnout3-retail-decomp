@@ -4777,3 +4777,14 @@ cp build/mw/func_00461A70.o build/assembly/asm/b3/_unclassified/func_00461A70.o
 cp build/mw/Prepare__17CB3PhysicsManagerFv.o build/assembly/asm/b3/_unclassified/Prepare__17CB3PhysicsManagerFv.o
 cp build/mw/Prepare__17CB3EffectsManagerFv.o build/assembly/asm/b3/_unclassified/Prepare__17CB3EffectsManagerFv.o
 cp build/mw/BarUpdate__14CB3HUDBoostBarFf.o build/assembly/asm/b3/_unclassified/BarUpdate__14CB3HUDBoostBarFf.o
+cp build/mw/UpdateActiveBodyList__17CB3PhysicsManagerFv.o build/assembly/asm/b3/_unclassified/UpdateActiveBodyList__17CB3PhysicsManagerFv.o
+cp build/mw/UpdateVoIP__18CB3OnlineLobbyPageFv.o build/assembly/asm/b3/_unclassified/UpdateVoIP__18CB3OnlineLobbyPageFv.o
+cp build/mw/func_003F3B00.o build/assembly/asm/b3/_unclassified/func_003F3B00.o
+cp build/mw/func_0043C960.o build/assembly/asm/b3/_unclassified/func_0043C960.o
+cp build/mw/ActualPrepare__15CB3HUDScoreListFv.o build/assembly/asm/b3/_unclassified/ActualPrepare__15CB3HUDScoreListFv.o
+cp build/mw/func_00395A40.o build/assembly/asm/b3/_unclassified/func_00395A40.o
+cp build/mw/ApplyNewFormation__15CB3TrafficValveFi.o build/assembly/asm/b3/_unclassified/ApplyNewFormation__15CB3TrafficValveFi.o
+cp build/mw/func_0030B190.o build/assembly/asm/b3/_unclassified/func_0030B190.o
+cp build/mw/func_0023B8C0.o build/assembly/asm/b3/_unclassified/func_0023B8C0.o
+cp build/mw/func_00342090.o build/assembly/asm/b3/_unclassified/func_00342090.o
+cp build/mw/func_0042CFA0.o build/assembly/asm/b3/_unclassified/func_0042CFA0.o

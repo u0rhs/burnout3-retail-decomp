@@ -1,10 +1,3 @@
-// NONMATCHING: func_003F3B00 -- retail 213 / ours 213 instructions, 8 in changed runs
-// 213/213, 8 instrs: switch compare regs (retail lhu v0; li a1,1; beq v0,a1 / ours v1,v0); layout exact via goto-dispatch (all button blocks out of line) + switch(case0,case1)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// func_003F3B00 -- CB3MyBurnoutSettingsPlaylistEditPage::Update() [L] DNAT (research/proto/new_names.csv, exact/verified)
 #include "b3/classes/UnkStruct_D_004F5070.h"
 #include "b3/classes/UnkStruct_D_004F5071.h"
 #include "b3/classes/UnkStruct_D_01E90424.h"
@@ -53,7 +46,7 @@ extern "C" int func_00319330(void *);
 extern "C" int func_00319360(void *);
 extern "C" void func_003BC500(void *, int, signed char);
 extern "C" void ApplyEvent__14CB3MenuFlowFSMFUiPv(void *, unsigned int, void *);
-extern "C" void FEVerticalMove__18CB3HUDSoundManagerFv(void *);
+extern "C" void FEVerticalMove__18CB3HUDSoundManagerFv(void *, int);
 extern "C" void StartLeadOutFore__18CB3MenuPageManagerF20EB3MenuFlowFSMEventsb(void *, EB3MenuFlowFSMEvents, bool);
 
 // 0x003F3B00
@@ -72,13 +65,13 @@ extern "C" void func_003F3B00(UnkStruct_003F3B00_self * self)
             case 0:
                 D_004F5070.field_0--;
                 if (D_004F5070.field_0 < -9) D_004F5070.field_0++;
-                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800);
+                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800, 1);
                 func_003BC500(&D_01E8961C, 0, D_004F5070.field_0);
                 break;
             case 1:
                 D_004F5071.field_0--;
                 if (D_004F5071.field_0 < -9) D_004F5071.field_0++;
-                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800);
+                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800, 1);
                 func_003BC500(&D_01E8961C, 1, D_004F5071.field_0);
                 break;
             }
@@ -89,13 +82,13 @@ extern "C" void func_003F3B00(UnkStruct_003F3B00_self * self)
             case 0:
                 D_004F5070.field_0++;
                 if (D_004F5070.field_0 > 9) D_004F5070.field_0--;
-                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800);
+                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800, 1);
                 func_003BC500(&D_01E8961C, 0, D_004F5070.field_0);
                 break;
             case 1:
                 D_004F5071.field_0++;
                 if (D_004F5071.field_0 > 9) D_004F5071.field_0--;
-                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800);
+                else FEVerticalMove__18CB3HUDSoundManagerFv(&D_01E7A800, 1);
                 func_003BC500(&D_01E8961C, 1, D_004F5071.field_0);
                 break;
             }

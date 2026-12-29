@@ -1,11 +1,3 @@
-// NONMATCHING: func_0023B8C0 -- retail 280 / ours 280 instructions, 46 in changed runs
-// near32: 46 off (was 51 under today's compiler), registers only: retail glob=s1 (reused as loop car), pl=s2, flag=s3, ts=s4; ours pl/car s1, flag s2, glob s3. sreg 3 rounds (best: s4 declared at the top); tried pl declared first, no glob pointer (288 instrs), non-const glob pointer
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// a140: layout/jtbl/instr count exact (280=280); only s-register assignment differs (retail s1=&D_0064D3B0 [reused as loop car], s2=pl/lim, s3=flag, s4=ts; ours pl=s1,flag=s2,ts=s3,glob=s4) and float operand regs (f0/f1 swapped in 255*x)
-
 #include "b3/classes/UnkStruct_D_0051BA88.h"
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 class CGtNetworkPlayerManager {
@@ -92,7 +84,11 @@ struct UnkStruct_0023B8C0 {
 struct UnkStruct_D_int { int field_0; unsigned char pad_4[0xC]; };
 struct UnkStruct_D_0055EFEC_e { UnkStruct_0023B8C0_pl * field_0; unsigned char pad_4[0x2C]; };
 struct UnkStruct_D_00522660 { unsigned char pad_0[0x122A10]; UnkStruct_0023B8C0_car2 * field_122A10[1]; };
-extern UnkStruct_D_int D_01E654A0;
+
+union UnkStruct_gg_01E25C10 {
+    struct { char p[0x3F890]; UnkStruct_D_int m; } u3F890;
+};
+extern UnkStruct_gg_01E25C10 D_01E25C10;
 extern UnkStruct_D_0051BA88 D_0051BA88;
 extern UnkStruct_D_0064D3B0 D_0064D3B0;
 extern UnkStruct_D_0055EFEC_e D_0055EFEC[];
@@ -109,39 +105,57 @@ extern "C" void func_001A9D70(void *, int, void *, void *, void *);
 extern "C" void func_0022FBC0(void *, int, int);
 
 // 0x0023B8C0
+template<class T> static inline bool inlb_pv396(T v) { T pv880 = v;
+if (3 == pv880) return true; return false; }
+enum UnkEnum_e0 { UnkEnum_e0_0 = 0 };
+static inline UnkEnum_e0 &operator++(UnkEnum_e0 &e, int) { e = (UnkEnum_e0)(e + 1); return e; }
+template<class T> static inline bool inlb_pv91(T v) { if (!(v != 0)) return false; return true; }
+static inline void inl_pv942(int n, UnkStruct_0023B8C0 * self)
+{
+    func_001A9D60(self->field_6E4, n);
+}
+static inline int F2B(float f) { return (int)(255.0f * f); }
+static inline int F2B2(float f) { return (int)(f * 255.0f); }
+#pragma push
+#pragma inline_depth(4) // [G] N182
 extern "C" void func_0023B8C0(UnkStruct_0023B8C0 * self)
 {
-    int s4;
-    if (self->field_5C0 == 0 || self->field_5C1 != 0) return;
-    if (D_01E654A0.field_0 == -1) return;
+    if ((!(self->field_5C0)) || 0 != (self->field_5C1)) return;
+    if (D_01E25C10.u3F890.m.field_0 == -1) return;
     func_001AA660();
     UnkStruct_D_0064D3B0 * const s1 = &D_0064D3B0;
-    UnkStruct_0023B8C0_pl * pl = D_0055EFEC[s1->field_19AC].field_0;
-    if (pl == 0) return;
+    __typeof__(D_0055EFEC[s1->field_19AC]) *pv551 = &D_0055EFEC[s1->field_19AC];
+    UnkStruct_0023B8C0_pl * pl = (*pv551).field_0;
+    if (!(inlb_pv91(pl))) return;
     int ts;
     if (!func_0023BD20(self, (unsigned short *)&ts)) return;
-    if (D_0051BA88.field_0->field_1B4->vfunc_9C() == 3) return;
+    __typeof__(D_0051BA88.field_0->field_1B4) &pv906 = D_0051BA88.field_0->field_1B4;
+    if (inlb_pv396(pv906->vfunc_9C())) return;
     u_long128 vA = pl->field_B0;
     u_long128 vB = pl->field_D0;
-    s4 = *(unsigned short *)&ts;
-    if (s4 == 0xFFFF) s4 = 0;
-    bool s3 = false;
+    int s4 = *(unsigned short *)&ts;
+    if (0xFFFF == s4) s4 = 0;
+    bool s3;
+    s3 = false;
     if (pl->field_210 != 0) {
         if (func_0023BE90(self) != 0) s3 = true;
     }
     UnkStruct_0023B8C0_pkt pkt;
-    switch (D_0051BA88.field_0->field_1B4->vfunc_9C()) {
+    __typeof__(D_0051BA88.field_0) &pv694 = D_0051BA88.field_0;
+    switch (pv694->field_1B4->vfunc_9C()) {
     case 0:
     case 3:
     case 4:
     case 5:
+        const float v = s1->field_16B4; pkt.field_4 = (int)(255.0f * v);
         pkt.field_8 = 0;
-        pkt.field_4 = (int)(s1->field_16B4 * 255.0f);
+
         break;
     case 2:
+
+        { const float v = s1->field_16B4; pkt.field_4 = (int)(255.0f * v); }
         pkt.field_8 = 0;
-        pkt.field_4 = (int)(s1->field_16B4 * 255.0f);
-        if (s1->field_1162 != 0) pkt.field_8 |= 1;
+        if (0 != (s1->field_1162)) pkt.field_8 |= 1;
         if (s1->field_1161 != 0) pkt.field_8 |= 2;
         break;
     case 1:
@@ -162,50 +176,60 @@ extern "C" void func_0023B8C0(UnkStruct_0023B8C0 * self)
     pkt.field_0 = self->field_6DC->field_19AC;
     int sz;
     if (s3) {
-        func_001A9DD0(self->field_6E4, s1, &vA, &vB, (char *)s1 + 0x2464, &pkt, s4);
-        int n = 0;
-        bool bb = func_00131E40(&D_004EE040);
-        int lim = bb ? 0x18 : 8;
+        int n;
+        n = 0;
+        __typeof__((char *)s1 + 0x2464) pv511 = (char *)s1 + 0x2464;
+        __typeof__((char *)s1 + 0x2464) pv966 = pv511;
+        func_001A9DD0(self->field_6E4, s1, &vA, &vB, pv966, &pkt, s4);
+        bool s3 = func_00131E40(&D_004EE040);
+        int lim = s3 ? 0x18 : 8;
         int cnt = D_0064517C.field_0;
-        for (int i = 0; i < cnt; i++) {
-            UnkStruct_0023B8C0_car2 * car = D_00522660.field_122A10[i];
-            if (car->field_242B == self->field_C->GetMyPlayerIndex()) {
+        int i;
+        for (UnkEnum_e0 i = (UnkEnum_e0)0; i < cnt; i++) {
+            UnkStruct_D_00522660 * pv813 = &D_00522660;
+            UnkStruct_0023B8C0_car2 * car = pv813->field_122A10[i];
+            if ((self->field_C->GetMyPlayerIndex()) == (car->field_242B)) {
                 vA = car->field_B0;
                 vB = car->field_D0;
                 int s3b = car->field_204;
                 int s6 = car->field_2429;
-                if (!(n < lim)) break;
-                if (car->field_2428 != 0) continue;
-                if (car->field_2424 != 0) {
+                if (!((n >= lim))) {
+if (car->field_2428 != 0) continue;
+                if ((car->field_2424 != 0)) {
                     u_long128 vC = car->field_2424->field_B0;
                     u_long128 vD = car->field_2424->field_D0;
+                    UnkStruct_0023B8C0_car2 * t = car->field_2424;
+                    int s8 = t->field_204;
+                    int s7 = t->field_2429;
                     if (!(n + 1 < lim)) break;
-                    func_001A9D70(self->field_6E4, car->field_2424->field_2429, (void *)(car->field_2424->field_204), &vC, &vD);
+                    func_001A9D70(self->field_6E4, s7, (void *)s8, &vC, &vD);
                     n++;
                 }
                 func_001A9D70(self->field_6E4, s6, (void *)(s3b), &vA, &vB);
                 n++;
+} else { break; }
             }
         }
-        func_001A9D60(self->field_6E4, n);
+        inl_pv942(n, self);
         sz = 0x240 - (0x18 - n) * 22;
     } else {
         func_001A9DD0(self->field_6E4, s1, &vA, &vB, (char *)s1 + 0x2464, &pkt, s4);
         func_001A9D60(self->field_6E4, 0);
         sz = 0x30;
     }
-    for (int j = 0; j < 6; j++) {
+    { int j = 0;
+if (j < 6) { while (j < 6) {
         self->field_4EFD[j] = 0;
         self->field_4F03[j] = 0;
-    }
-    if (self->field_4F10 > 0) {
-        self->field_4F10 = self->field_4F10 - 1;
-    } else {
-        self->field_4F0A = 0;
-        self->field_4F0B = 0;
+
+j++; } } }
+    if (self->field_4F10 <= 0) {
+        self->field_4F0B = self->field_4F0A = 0;
         self->field_4F09 = 0;
         self->field_4F0C = 0xFF;
+    } else {
+        self->field_4F10 = self->field_4F10 - 1;
     }
     func_0022FBC0(self, 8, sz);
 }
-
+#pragma pop

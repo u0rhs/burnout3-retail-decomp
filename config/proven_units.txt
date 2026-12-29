@@ -4849,3 +4849,14 @@
 0x1B9850,0xA28,1,Prepare__17CB3PhysicsManagerFv,src/b3/_unclassified/Prepare__17CB3PhysicsManagerFv.cpp
 0x262770,0x40C,1,Prepare__17CB3EffectsManagerFv,src/b3/_unclassified/Prepare__17CB3EffectsManagerFv.cpp
 0x1A4900,0x9D0,1,BarUpdate__14CB3HUDBoostBarFf,src/b3/_unclassified/BarUpdate__14CB3HUDBoostBarFf.cpp
+0x1B7F30,0x3B4,1,UpdateActiveBodyList__17CB3PhysicsManagerFv,src/b3/_unclassified/UpdateActiveBodyList__17CB3PhysicsManagerFv.cpp
+0x316840,0x394,1,UpdateVoIP__18CB3OnlineLobbyPageFv,src/b3/_unclassified/UpdateVoIP__18CB3OnlineLobbyPageFv.cpp
+0x3F3B00,0x354,1,func_003F3B00,src/b3/_unclassified/func_003F3B00.cpp
+0x43C960,0x268,1,func_0043C960,src/b3/_unclassified/func_0043C960.cpp
+0x3CB090,0x370,1,ActualPrepare__15CB3HUDScoreListFv,src/b3/_unclassified/ActualPrepare__15CB3HUDScoreListFv.cpp
+0x395A40,0x444,1,func_00395A40,src/b3/_unclassified/func_00395A40.cpp
+0x2664B0,0x288,1,ApplyNewFormation__15CB3TrafficValveFi,src/b3/_unclassified/ApplyNewFormation__15CB3TrafficValveFi.cpp
+0x30B190,0x398,1,func_0030B190,src/b3/_unclassified/func_0030B190.cpp
+0x23B8C0,0x460,1,func_0023B8C0,src/b3/_unclassified/func_0023B8C0.cpp
+0x342090,0x374,1,func_00342090,src/b3/_unclassified/func_00342090.cpp
+0x42CFA0,0x308,1,func_0042CFA0,src/b3/_unclassified/func_0042CFA0.cpp
