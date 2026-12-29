@@ -2388,7 +2388,7 @@ segments:
       - [0x20BE20, asm, b3/_unclassified/B3MenuChoices_0030BE20]
       - [0x20BFF0, asm, b3/_unclassified/B3MenuChoices_0030BFF0]
       - [0x20C2C0, asm, b3/_unclassified/B3MenuChoices_0030C2C0]
-      - [0x20C560, asm, game/unit_0030C560]
+      - [0x20C560, asm, b3/_unclassified/func_0030C560]
       - [0x20CA10, asm, b3/_unclassified/func_0030CA10]
       - [0x20CE20, asm, b3/_unclassified/B3MenuChoices_0030CE20]
       - [0x20CE80, asm, b3/_unclassified/func_0030CE80]
