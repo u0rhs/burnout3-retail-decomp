@@ -4798,3 +4798,7 @@ cp build/mw/func_002FB890.o build/assembly/asm/b3/_unclassified/func_002FB890.o
 cp build/mw/func_001364B0.o build/assembly/asm/b3/_unclassified/func_001364B0.o
 cp build/mw/func_0013B820.o build/assembly/asm/b3/_unclassified/func_0013B820.o
 cp build/mw/func_00138D60.o build/assembly/asm/b3/_unclassified/func_00138D60.o
+cp build/mw/func_0043BC90.o build/assembly/asm/b3/_unclassified/func_0043BC90.o
+cp build/mw/func_003FD1F0.o build/assembly/asm/b3/_unclassified/func_003FD1F0.o
+cp build/mw/func_003B9880.o build/assembly/asm/b3/_unclassified/func_003B9880.o
+cp build/mw/func_003FD850.o build/assembly/asm/b3/_unclassified/func_003FD850.o

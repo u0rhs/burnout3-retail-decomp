@@ -4871,3 +4871,6 @@
 0x13B820,0x944,1,func_0013B820,src/b3/_unclassified/func_0013B820.cpp
 0x138D60,0xA28,1,func_00138D60,src/b3/_unclassified/func_00138D60.cpp
 0x43BC90,0x6C0,1,func_0043BC90,src/b3/_unclassified/func_0043BC90.cpp
+0x3FD1F0,0x660,1,func_003FD1F0,src/b3/_unclassified/func_003FD1F0.cpp
+0x3B9880,0x2DC,1,func_003B9880,src/b3/_unclassified/func_003B9880.cpp
+0x3FD850,0x4AC,1,func_003FD850,src/b3/_unclassified/func_003FD850.cpp
