@@ -1,11 +1,5 @@
-// NONMATCHING: func_00366980 -- retail 429 / ours 432 instructions, 16 in changed runs
-// fix2 (2026-11-01): GetPresence takes EGtBuddyPresence* (retail symbol ...FPcP16EGtBuddyPresence; int* mangled to a missing symbol) | Before: 16 instrs differ: tail block layout (E78/E7A set blocks), vf2/vf3 scalar hoist, xor operand order; 432 vs 429
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-
 #include "b3/GtMathPs2.h"
+#include "b3/GtMathPs2Quat.h"
 using namespace GtMathPs2;
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 class CGt2dObjectTable {
@@ -77,6 +71,7 @@ static inline void func_00366980_inl(UnkStruct_00366980 * self)
     size.SetX(krB3BuddyTableSize.field_0 - 4.0f);
     self->field_E7C->Prepare(pos, CGtV2d(0.0f, 0.0f), size, 32, 0.0f);
 }
+static inline bool func_00366980_inl3(const int a, const int b) { return a == b; }
 // 0x00366980
 extern "C" void func_00366980(UnkStruct_00366980 * self, int flag)
 {
@@ -138,13 +133,14 @@ extern "C" void func_00366980(UnkStruct_00366980 * self, int flag)
             self->field_760[i - self->field_E80].field_28 = func_00271A00(&D_0051BA44, 8);
         }
         ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(buf, self->field_E44[i - self->field_E80], 16);
-        bool isSel = self->field_E78 == (unsigned int)(i - self->field_E80);
+        const int k = i - self->field_E80;
+        bool isSel = k == self->field_E78;
         if (ignored) {
             self->field_A30[i - self->field_E80].field_0 = mgr->field_20;
             self->field_760[i - self->field_E80].field_0 = mgr->field_20;
             if (isSel) {
-                (CGtV4d &)self->field_A30[i - self->field_E80].field_0 = (CGtV4d &)self->field_A30[i - self->field_E80].field_0 * scale;
-                (CGtV4d &)self->field_760[i - self->field_E80].field_0 = (CGtV4d &)self->field_760[i - self->field_E80].field_0 * scale;
+                (CGtV4d &)self->field_A30[i - self->field_E80].field_0 *= scale;
+                (CGtV4d &)self->field_760[i - self->field_E80].field_0 *= scale;
             }
         } else if (isSel) {
             self->field_760[i - self->field_E80].field_0 = mgr->field_10;
@@ -160,13 +156,10 @@ extern "C" void func_00366980(UnkStruct_00366980 * self, int flag)
             sel = i - self->field_E80;
         }
     }
-    if (self->field_E7C == 0) {
-        if (n > 0) {
-            self->field_E78 = 0;
-            self->field_E7A = n;
-        }
-    }
-    if (self->field_E7C != 0 && D_01E3D390.GetNumBuddies() == 0) {
+    if (self->field_E7C == 0 && n > 0) {
+        self->field_E78 = 0;
+        self->field_E7A = n;
+    } else if (self->field_E7C != 0 && D_01E3D390.GetNumBuddies() == 0) {
         DestructObject__10CGt2dSceneFiP11CGt2dObject(&D_01E903E0, self->field_8 + 1, self->field_E7C);
         self->field_E7C = 0;
     }
@@ -182,7 +175,7 @@ extern "C" void func_00366980(UnkStruct_00366980 * self, int flag)
             func_00366980_inl(self);
         }
     } else if (n > 0) {
-        if (n < 9) {
+        if (9 > n) {
             self->field_E78 = n - 1;
             self->field_E7A = n;
         } else {
