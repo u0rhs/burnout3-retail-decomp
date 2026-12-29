@@ -1,10 +1,3 @@
-// NONMATCHING: func_003FA600 -- retail 271 / ours 271 instructions, 2 in changed runs
-// 271/271, 2 changed: only the order of 'addiu v1,-5' vs 'lw a0,0x198' at the voice-off block (retail constant first; ours lw first); tried &=, ~4, mask locals, unsigned. Everything else exact: JTBL switch (case 4 falls into 1/2/3/5, 0/6 break), gotos stopvoice/none out of line, play/free/rnd inlines, tail wrapped in if(178==4) so last return is return-type | near5: -5 & x, inline with mask parameter, int m=-5; m&=x, const pun, bitfield pun (274): lw still first.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// func_003FA600 -- music stream state machine Update [G] (states 0/11 -> 4 -> 5 -> 6 -> 7 -> 8 -> 13; siblings func_003FA510 (bank load), func_003F8580/8AA0 (track pick))
 struct UnkStruct_99F0_params {
     unsigned char pad_0[0x18];
     int field_18;
@@ -200,10 +193,9 @@ extern "C" void func_003FA600(UnkStruct_A600 * self, int mode)
             func_003FC470(self);
             {
                 bool playing = self->field_16C != 0 ? IsPlaying__17CGtSoundRealVoiceCFv(self->field_16C) : false;
-                if (playing) goto stopvoice;
-                self->field_16C = 0;
+                if (playing) Stop__17CGtSoundRealVoiceFv(self->field_16C);
             }
-        voiceoff:
+            self->field_16C = 0;
             self->field_198 = self->field_198 & -5;
             func_003FA600_free(self);
             self->field_F0[0] = 0;
@@ -247,10 +239,6 @@ tail:
         self->field_174 = 0;
     }
     return;
-stopvoice:
-    Stop__17CGtSoundRealVoiceFv(self->field_16C);
-    self->field_16C = 0;
-    goto voiceoff;
 none:
     func_003FC5D0(self);
     self->field_174 = 0;

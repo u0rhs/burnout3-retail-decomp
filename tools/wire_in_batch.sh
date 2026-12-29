@@ -4788,3 +4788,6 @@ cp build/mw/func_0030B190.o build/assembly/asm/b3/_unclassified/func_0030B190.o
 cp build/mw/func_0023B8C0.o build/assembly/asm/b3/_unclassified/func_0023B8C0.o
 cp build/mw/func_00342090.o build/assembly/asm/b3/_unclassified/func_00342090.o
 cp build/mw/func_0042CFA0.o build/assembly/asm/b3/_unclassified/func_0042CFA0.o
+cp build/mw/GetVehicleBeforeImpact__16CB3CrashAnalyserFv.o build/assembly/asm/b3/_unclassified/GetVehicleBeforeImpact__16CB3CrashAnalyserFv.o
+cp build/mw/func_003FA600.o build/assembly/asm/b3/_unclassified/func_003FA600.o
+cp build/mw/LaneIsUndesirable__11CB3AITargetCFPC9CB3AILaneUsUs.o build/assembly/asm/b3/_unclassified/LaneIsUndesirable__11CB3AITargetCFPC9CB3AILaneUsUs.o

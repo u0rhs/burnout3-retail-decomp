@@ -88,7 +88,7 @@ struct YAxisType {
     u_long128 lVector;
     YAxisType() {}
 #if defined(__MWERKS__)
-    YAxisType(const YAxisType& o) { asm("sq %1, 0(%2)" : "=m"(lVector) : "r"(*(const u_long128*)&o.lVector), "r"(this)); }
+    YAxisType(const YAxisType& o) { asm("sq %1, 0(%0)" : : "r"(this), "r"(*(const u_long128*)&o.lVector)); }
 #else
     YAxisType(const YAxisType& o) { lVector = o.lVector; }
 #endif
@@ -110,7 +110,7 @@ struct ZAxisType {
     u_long128 lVector;
     ZAxisType() {}
 #if defined(__MWERKS__)
-    ZAxisType(const ZAxisType& o) { asm("sq %1, 0(%2)" : "=m"(lVector) : "r"(*(const u_long128*)&o.lVector), "r"(this)); }
+    ZAxisType(const ZAxisType& o) { asm("sq %1, 0(%0)" : : "r"(this), "r"(*(const u_long128*)&o.lVector)); }
 #else
     ZAxisType(const ZAxisType& o) { lVector = o.lVector; }
 #endif
@@ -123,7 +123,7 @@ struct WAxisType {
     u_long128 lVector;
     WAxisType() {}
 #if defined(__MWERKS__)
-    WAxisType(const WAxisType& o) { asm("sq %1, 0(%2)" : "=m"(lVector) : "r"(*(const u_long128*)&o.lVector), "r"(this)); }
+    WAxisType(const WAxisType& o) { asm("sq %1, 0(%0)" : : "r"(this), "r"(*(const u_long128*)&o.lVector)); }
 #else
     WAxisType(const WAxisType& o) { lVector = o.lVector; }
 #endif

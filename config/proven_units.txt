@@ -4860,3 +4860,6 @@
 0x23B8C0,0x460,1,func_0023B8C0,src/b3/_unclassified/func_0023B8C0.cpp
 0x342090,0x374,1,func_00342090,src/b3/_unclassified/func_00342090.cpp
 0x42CFA0,0x308,1,func_0042CFA0,src/b3/_unclassified/func_0042CFA0.cpp
+0x354350,0x10C,1,GetVehicleBeforeImpact__16CB3CrashAnalyserFv,src/b3/_unclassified/GetVehicleBeforeImpact__16CB3CrashAnalyserFv.cpp
+0x3FA600,0x43C,1,func_003FA600,src/b3/_unclassified/func_003FA600.cpp
+0x14A560,0x3D4,1,LaneIsUndesirable__11CB3AITargetCFPC9CB3AILaneUsUs,src/b3/_unclassified/LaneIsUndesirable__11CB3AITargetCFPC9CB3AILaneUsUs.cpp
