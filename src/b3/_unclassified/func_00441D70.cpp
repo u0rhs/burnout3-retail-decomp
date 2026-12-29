@@ -1,12 +1,3 @@
-// NONMATCHING: func_00441D70 -- retail 409 / ours 407 instructions, 18 in changed runs
-// logic+layout exact (407/409, 18 changed): only the two inlined GetTime reads differ -- retail reads the 8-byte result through 'addiu v0,sp,K; lw a3,0(v0)' scheduled before the D_0064D388 load; struct/array/ptr/ref/union/u64/by-value-return/RVO/inline-wrapper forms all fold to 'lw a3,K(sp)'; opt_propagation off breaks the rest
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// func_00441D70 -- placeholder (unnamed in every table); a camera-state Action (p1 = the camera manager FSM) [L].
-// Hand-written (L243) after B3PlayerCameraStateInactive_002E80A0.cpp / B3PlayerCameraStateCrashMode_00357600.cpp.
-
 enum EGtStateAction {};
 struct UnkStruct_00441D70_1 { unsigned char pad_0[0x20]; float field_20; };
 struct UnkStruct_00441D70_2 { unsigned char pad_0[0x8]; float field_8; };
@@ -43,7 +34,8 @@ struct UnkStruct_00441D70 {
     float field_14;
 };
 struct UnkStruct_00441D70_t { unsigned int field_0; int field_4; };
-extern "C" void GetTime__19CGtHiResSystemTimerFv(UnkStruct_00441D70_t *);
+struct UnkStruct_00441D70_T { unsigned long v; };
+extern "C" UnkStruct_00441D70_T GetTime__19CGtHiResSystemTimerFv();
 struct UnkStruct_00441D70_Fl { float field_0; unsigned char pad_4[0xC]; };
 extern UnkStruct_00441D70_Fl D_0051BAC8;
 extern void * D_0064D388[];  // [G] element count unknown
@@ -70,16 +62,25 @@ static inline void SetScene(UnkStruct_00441D70_F * fsm, unsigned long h, int k)
 }
 
 // [G] placeholder inline: timer-seeded pick of one of 12 views, repeated in two cases
+struct UnkStruct_00441D70_rng {
+    int field_0;
+    int field_4;
+    UnkStruct_00441D70_rng(int seed) { field_0 = ~seed; field_4 = seed; }
+    int func_00441D70_inl3()
+    {
+        field_0 = (field_0 << 16) + (field_0 >> 16);
+        field_0 += field_4;
+        field_4 += field_0;
+        return field_0;
+    }
+    int func_00441D70_inl4(unsigned int n) { return (unsigned int)func_00441D70_inl3() % n; }
+};
 static inline void func_00441D70_inl1(UnkStruct_00441D70 * self, UnkStruct_00441D70_F * m)
 {
-    UnkStruct_00441D70_t t;
-    GetTime__19CGtHiResSystemTimerFv(&t);
+    const int & q = (const int &)GetTime__19CGtHiResSystemTimerFv().v;
+    UnkStruct_00441D70_rng rng(q);
     self->field_10 = D_0064D388[m->field_B94];
-    int v = t.field_0;
-    int x = ~v;
-    x = (x << 16) + (x >> 16);
-    x += v;
-    m->field_3A8 = (unsigned int)x % 12;
+    m->field_3A8 = (unsigned int)rng.func_00441D70_inl3() % 12;
     m->field_3E8 = m->field_3A8;
     m->field_428 = m->field_3A8;
     SetActiveBehaviour__22CB3PlayerCameraManagerFi(m, 0x11);

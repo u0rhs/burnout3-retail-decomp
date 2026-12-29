@@ -4973,7 +4973,7 @@ segments:
       - [0x3418F0, asm, b3/_unclassified/func_004418F0]
       - [0x341A00, asm, b3/_unclassified/func_00441A00]
       - [0x341D60, asm, b3/_unclassified/func_00441D60]
-      - [0x341D70, asm, game/unit_00441D70]
+      - [0x341D70, asm, b3/_unclassified/func_00441D70]
       - [0x3423E0, asm, b3/_unclassified/func_004423E0]
       - [0x342470, asm, b3/_unclassified/func_00442470]
       - [0x342510, asm, b3/_unclassified/func_00442510]
