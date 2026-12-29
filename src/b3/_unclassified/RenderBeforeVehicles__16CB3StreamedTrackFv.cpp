@@ -1,19 +1,3 @@
-// NONMATCHING: RenderBeforeVehicles__16CB3StreamedTrackFv -- retail 537 / ours 537 instructions, 5 in changed runs
-// near2: 5 off (was 7). u = g->field_8 taken before n2, then u += n2->field_38: g->field_38 now in v0 as retail. Left: field_8 (retail v1, ours a0) and the lh index (retail a0, ours v1) swapped at 0x21CD18. Tried: index locals, int/unsigned byte-offset sums, operand orders, split decl/assign; sreg run (45 variants) no gain.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-
-// CB3StreamedTrack::RenderBeforeVehicles() -- hand-written (L280) from the asm, cloned from the proven sibling
-// CB3StreamedTrack::RenderAfterVehicles (B3StreamedTrackPS2_0021C590.cpp).
-// [C] name: the mangled symbol in retail's tables. Area not evidenced, so _unclassified/ (docs/conventions.md).
-// Field names are placeholders and every type is [G] (instruction widths).
-// Shapes: the inlined toSPR DMA (field_1C4+0x60 -> 0x70002000, 0xC0 qwords) with its sync/sync.p + bc0f wait as
-// small asm (C cannot express sync.p/bc0f); camera-data inline taking the camera; scratchpad rows reached as
-// (char *)s + 0x70002000 (gives retail's lui at/ori at/addu immediate form, [G]); RenderInstances' count re-read through
-// a const pun ([G], retail reloads it); n1 as a byte-offset pun ([G], retail recomputes the address).
-
 typedef volatile unsigned int UnkStruct_0021C780_vu32;
 #define UNK_0021C780_R32(a) (*(UnkStruct_0021C780_vu32 *)(a))
 
@@ -148,7 +132,6 @@ class CB3StreamedTrack {
 public:
     void RenderBeforeVehicles();
     void DoUnitFrustumTesting();
-
     unsigned char pad_0[0x44];
     unsigned char field_44;
     unsigned char pad_45[0x13];
@@ -294,9 +277,10 @@ void CB3StreamedTrack::RenderBeforeVehicles()
             }
             EndInstanceRender__16CB3TrackRendererFv(&D_01E32A10);
         }
-        UnkStruct_0021C780_unit *u = g->field_8;
         UnkStruct_0021C780_inst *n2 = &g->field_38[t];
-        u += n2->field_38;
+        fl = n2->field_38;
+        UnkStruct_0021C780_unit *u = g->field_8;
+        u += fl;
         if ((u->field_24 & 4) && D_00665F21.field_0 != 0) {
             BeginInstanceRender__16CB3TrackRendererFPC15CB3InstanceMeshPC17CGtAxisAlignedBoxRC16CB3TrackMaterialff24EB3InstanceDistanceCheckbf(
                 &D_01E32A10, n2->field_20, n2, u, n2->field_40, n2->field_44, (n2->field_3E & 1) ? UnkEnum_0026A7E0_1 : UnkEnum_0026A7E0_0, far, h);

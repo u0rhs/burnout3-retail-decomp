@@ -4787,3 +4787,6 @@
 0x45D0B0,0x2580,1,func_0045D0B0,src/b3/_unclassified/func_0045D0B0.cpp
 0x447E50,0x290,1,func_00447E50,src/b3/_unclassified/func_00447E50.cpp
 0x25CA50,0x30C,1,UpdateCollisionEffects__17CB3EffectsManagerFv,src/b3/_unclassified/UpdateCollisionEffects__17CB3EffectsManagerFv.cpp
+0x21C780,0x864,1,RenderBeforeVehicles__16CB3StreamedTrackFv,src/b3/_unclassified/RenderBeforeVehicles__16CB3StreamedTrackFv.cpp
+0x343A50,0x554,1,func_00343A50,src/b3/_unclassified/func_00343A50.cpp
+0x30D7C0,0x5A4,1,Update__18CB3MenuPageManagerFv,src/b3/_unclassified/Update__18CB3MenuPageManagerFv.cpp

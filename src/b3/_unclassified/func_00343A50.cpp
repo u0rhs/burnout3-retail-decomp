@@ -1,11 +1,3 @@
-// NONMATCHING: func_00343A50 -- retail 341 / ours 341 instructions, 5 in changed runs
-// 5 off: only FP regs swapped in the centred-x calc (retail 580.0f in f3, sum in f2; ours reversed). Tried locals/order/casts/pragmas/inline helpers/sreg (146 variants): no change. Likely CB3TitleScreenComponent::Prepare [G].
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// Hand-written (fresh7): a CB3TitleScreenComponent method between Update (0x343800) and Construct (0x343FB0)
-// that calls CB3MenuComponentBase::Prepare first -- the component's Prepare [G]; kept as func_00343A50.
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dScene.h"
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dFrame.h"
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dFont.h"
@@ -126,7 +118,9 @@ extern "C" int func_00343A50(UnkStruct_00343A50 *self)
     }
     CGtV2d s20 = self->field_20->Size();
     CGtV2d s24 = self->field_24->Size();
-    float x = 30.0f + (580.0f - (s20.marValues[0] + s24.marValues[0])) / 2.0f;
+    float x = 580.0f;
+    x -= s20.marValues[0] + s24.marValues[0];
+    x = 30.0f + x / 2.0f;
     {
         const unsigned short *txt = func_00271A00(&D_0051BA44, 0xD2);
         func_0033D650(self->field_20, CGtV2d(x, 446.5f), CGtV2d(0.0f, 0.5f), 23.0f, CGtV4d(0.75f, 0.75f, 0.75f, 1.0f),

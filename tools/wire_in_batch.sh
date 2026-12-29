@@ -4715,3 +4715,6 @@ cp build/mw/func_003BB460.o build/assembly/asm/b3/_unclassified/func_003BB460.o
 cp build/mw/func_0045D0B0.o build/assembly/asm/b3/_unclassified/func_0045D0B0.o
 cp build/mw/func_00447E50.o build/assembly/asm/b3/_unclassified/func_00447E50.o
 cp build/mw/UpdateCollisionEffects__17CB3EffectsManagerFv.o build/assembly/asm/b3/_unclassified/UpdateCollisionEffects__17CB3EffectsManagerFv.o
+cp build/mw/RenderBeforeVehicles__16CB3StreamedTrackFv.o build/assembly/asm/b3/_unclassified/RenderBeforeVehicles__16CB3StreamedTrackFv.o
+cp build/mw/func_00343A50.o build/assembly/asm/b3/_unclassified/func_00343A50.o
+cp build/mw/Update__18CB3MenuPageManagerFv.o build/assembly/asm/b3/_unclassified/Update__18CB3MenuPageManagerFv.o

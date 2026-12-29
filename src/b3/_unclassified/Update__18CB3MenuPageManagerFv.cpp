@@ -1,11 +1,3 @@
-// NONMATCHING: Update__18CB3MenuPageManagerFv -- retail 361 / ours 361 instructions, 6 in changed runs
-// psweep: scoped #pragma opt_scalarize off [G] improves 28 -> 6
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// Hand-written (a147).
 #include "b3/GtMathPs2.h"
 // [G] N182: scoped optimiser pragma found by the pragma sweep (psweep_all.py)
 #pragma push
@@ -98,7 +90,7 @@ public:
     virtual void vfunc_8();
     virtual void vfunc_C();
 };
-static inline bool func_0030D7C0_inl3(int d) { if (d == 0x17) return true; if (d == 0x18 || d == 1) return true; return false; }
+static inline bool func_0030D7C0_inl3(int d) { if (d == 0x18 || d == 1) return true; return false; }
 struct UnkStruct_0030D7C0_v2 { float x; float y; };
 class CB3StringBufferX { public: void Prepare() { Prepare__19CB3MenuStringBufferFv(this); } };
 
@@ -201,8 +193,7 @@ void CB3MenuPageManager::Update()
             break;
         }
         if (field_19FD == 0) {
-            int d = D_0051A9A0.value;
-            if (func_0030D7C0_inl3(d) && done) {
+            if ((D_0051A9A0.value == 0x17 || func_0030D7C0_inl3(D_0051A9A0.value)) && done) {
                 field_1E4 = 6;
                 field_1F0->vfunc_C();
                 field_1F0 = 0;
@@ -243,10 +234,9 @@ void CB3MenuPageManager::Update()
     if (field_19FD) {
         if (field_1F0 == 0) {
             func_0030D7C0_inl1(0x94413FA737AAA797);
-            field_19FD = 0;
         } else {
-            field_19FD = 0;
         }
+field_19FD = 0;
     }
 }
 
