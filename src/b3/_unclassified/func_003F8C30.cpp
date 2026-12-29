@@ -1,9 +1,3 @@
-// NONMATCHING: func_003F8C30 -- retail 880 / ours 880 instructions, 67 in changed runs
-// draft4 + grind1: twin of proven func_003F99F0; frame right. grind1 fixed: bool callees (!f() vs ==0 picks andi), GtRandom Random() + const float k, stop==true, player loop as empty-then (if (!all || x==0) {} else b=true), rebuild block as inline (stack order). Open: the state-9 rebuild block lands out of line (the field_C break block after it triggers it; removing that block puts it inline)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: [L] written from the asm and Ghidra draft on the proven twin's declarations; every state, branch, store and call accounted for; same call multiset (calls.sh)
-
 #include "b3/_unclassified/GtRandom.h"
 // func_003F8C30 -- draft4 (breadth-first draft): the jingle/music stream state machine Update [G], twin of
 // func_003F99F0 (same struct, same inlines; declarations copied from it). Types/field names placeholders [G].
@@ -186,14 +180,13 @@ static inline unsigned long func_003F8C30_inl5()  // the current mode's hash, a 
     return 0x6D6123044330FCCFUL;
 }
 
+static inline bool func_003F8C30_inl7(UnkStruct_99F0 *self) { return func_003FB890(self) != 0 || func_003FB7C0(self) == 0; }
 static inline void func_003F8C30_inl6(UnkStruct_99F0 *self)  // rebuild the playlist [G]
 {
     char buf[0x60];
     func_003FC470(self);
     func_003FBB50(self, self->field_EC, buf);
-    int n = 2;
-    if (D_004F507A.field_0 == 0)
-        n = 1;
+    int n = D_004F507A.field_0 != 0 ? 2 : 1;
     func_003FBA00(self, n);
     int v = func_003FBDB0(self);
     func_003FC060(self, buf, v, n);
@@ -333,7 +326,7 @@ extern "C" void func_003F8C30(UnkStruct_99F0 *self)
                 func_003F8C30_inl6(self);
             if (self->field_C != 0) {
                 self->field_174 = 12;
-                break;
+                return;
             }
             func_003FC5D0(self);
         }
@@ -369,7 +362,3 @@ extern "C" void func_003F8C30(UnkStruct_99F0 *self)
         break;
     }
 }
-
-
-
-

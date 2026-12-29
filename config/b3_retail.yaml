@@ -4564,7 +4564,7 @@ segments:
       - [0x2F88E0, asm, b3/_unclassified/func_003F88E0]
       - [0x2F8AA0, asm, b3/_unclassified/func_003F8AA0]
       - [0x2F8C00, asm, b3/_unclassified/func_003F8C00]
-      - [0x2F8C30, asm, game/unit_003F8C30]
+      - [0x2F8C30, asm, b3/_unclassified/func_003F8C30]
       - [0x2F99F0, asm, b3/_unclassified/func_003F99F0]
       - [0x2F9F70, asm, b3/_unclassified/func_003F9F70]
       - [0x2FA4A0, asm, b3/_unclassified/func_003FA4A0]
