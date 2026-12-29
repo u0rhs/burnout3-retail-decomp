@@ -1,16 +1,3 @@
-// NONMATCHING: func_004556D0 -- retail 265 / ours 265 instructions, 14 in changed runs
-// L263: logic exact; 14 off: retail materialises &D_00519AA8/&D_005196A0/&D_005196A4 in s-regs at the top of each outer (region) iteration, ours hoists them before the outer loop (const locals) or not at all (plain globals); opt_loop_invariants off puts them inside but breaks the i3 loop (20)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-// w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
-
-// from build/vt/try_func_004556D0_best.cpp
-// func_004556D0 -- tiny-function batch (tools/tiny_batch.py, lifted).
-// Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
-// _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
-// widths); `self` is whatever a0 points to.
-
 enum EB3TrackRegion {};
 enum EB3BackgroundType {};
 
@@ -36,8 +23,10 @@ public:
 class CB3TrackList {
 public:
     int GetTrackRegion(unsigned long);
-
-    unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
+    unsigned char pad_0[0x4];
+    int field_4;
+    unsigned char pad_8[0x400];
+    unsigned long field_408[1];  // [G] element count unknown
 };
 
 class CB3HardCodedTrackRegionList {
@@ -54,18 +43,12 @@ public:
 class CB3PromptBarComponent {
 public:
     void Prepare();
-
     unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
 };
 
 struct UnkStruct_D_005196A4 {
     int field_0;
     unsigned char pad_4[0xC];  // [G] size: absolute addressing needs > 8 bytes (N50)
-};
-
-struct UnkStruct_D_004EE040 {
-    unsigned char pad_0[0x2BA68];
-    unsigned long field_2BA68[1];  // [G] element count unknown
 };
 
 struct UnkStruct_D_01E89518 {
@@ -139,16 +122,17 @@ struct UnkStruct_004556D0 {
     int field_650;
 };
 
-extern UnkStruct_D_005196A4 D_005196A4;
-extern unsigned long D_00519AA8[];  // [G] element count unknown
-extern UnkStruct_D_004EE040 D_004EE040;
-extern CB3TrackList D_005196A0;
 extern UnkStruct_D_01E89518 D_01E89518;
 extern UnkStruct_D_0051BA44 D_0051BA44;
 extern UnkStruct_D_01E8961C D_01E8961C;
 extern UnkStruct_D_01E88A80 D_01E88A80;
 extern UnkStruct_D_01E89800 D_01E89800;
 extern CB3PromptBarComponent D_01E894FC;
+struct UnkStruct_D_004EE040 {  // [L] the game object: the track list and string table are members of it
+    unsigned char pad_0[0x2B660];
+    CB3TrackList field_2B660;
+};
+extern UnkStruct_D_004EE040 D_004EE040;
 
 extern "C" void Prepare__15CB3MenuPageBaseFb(void *, bool);  // CB3MenuPageBase::Prepare(bool)
 extern "C" int Prepare__22CB3BackgroundComponentF17EB3BackgroundType(void *, EB3BackgroundType);  // CB3BackgroundComponent::Prepare(EB3BackgroundType)
@@ -156,7 +140,7 @@ extern "C" int func_003E9490(int, int);
 extern "C" void func_00319C80(void *, int, int);
 extern "C" int func_00271A00(void *, int);
 extern "C" int func_003BE5A0(void *, void *, void *);
-extern "C" void func_003BC5B0(void *, int, int);
+extern "C" void SetOptionText__26CB3VOptionsSelectComponentFiUi(void *, int, int);
 extern "C" bool func_0031ECD0(void *, unsigned long, int);
 
 // 0x004556D0
@@ -164,7 +148,8 @@ extern "C" int func_004556D0(UnkStruct_004556D0 * self)
 {
     Prepare__15CB3MenuPageBaseFb(self, 0);
     self->field_640 = 0;
-    for (int i = 0; (i < 100); i++) {
+    int i;
+    for (i = 0; (i < 100); i++) {
         unsigned long r1 = CB3HardCodedCrashStageList::GetCrashStageGtID(i);
         self->field_178[self->field_640] = r1;
         int r2 = func_003E9490(i, 0);
@@ -176,11 +161,8 @@ extern "C" int func_004556D0(UnkStruct_004556D0 * self)
     }
     self->field_78 = 0;
     for (int i1 = 0; (i1 < 3); i1++) {
-        unsigned long * const ids = D_00519AA8;
-        CB3TrackList * const tl = &D_005196A0;
-        UnkStruct_D_005196A4 * const n = &D_005196A4;
-        for (int i2 = 0; (i2 < n->field_0); i2++) {
-            if (i1 == tl->GetTrackRegion(ids[i2])) {
+        for (i = 0; (i < D_004EE040.field_2B660.field_4) != 0; i++) {
+            if (i1 == D_004EE040.field_2B660.GetTrackRegion(D_004EE040.field_2B660.field_408[i])) {
                 self->field_58[self->field_78] = i1;
                 self->field_68[self->field_78] = CB3HardCodedTrackRegionList::GetTrackRegionString((EB3TrackRegion)i1, 0);
                 self->field_78 = (self->field_78 + 1);
@@ -194,9 +176,9 @@ extern "C" int func_004556D0(UnkStruct_004556D0 * self)
     int t0 = self->field_644;
     int t1 = self->field_58[t0];
     self->field_170 = 0;
-    for (int i3 = 0; (i3 < D_005196A4.field_0); i3++) {
-        unsigned long t2 = D_004EE040.field_2BA68[i3];
-        int r5 = D_005196A0.GetTrackRegion(t2);
+    for (int i3 = 0; (i3 < D_004EE040.field_2B660.field_4); i3++) {
+        unsigned long t2 = D_004EE040.field_2B660.field_408[i3];
+        int r5 = D_004EE040.field_2B660.GetTrackRegion(t2);
         if (t1 == r5) {
             self->field_80[self->field_170] = t2;
             int r6 = CB3HardCodedTrackList::FindTrack(t2);
@@ -261,14 +243,12 @@ extern "C" int func_004556D0(UnkStruct_004556D0 * self)
         self->field_48 = 0;
     }
     func_003BE5A0(&D_01E8961C, ((char *)self + 0x18), ((char *)self + 0x1C));
-    func_003BC5B0(&D_01E8961C, 0, self->field_644);
-    func_003BC5B0(&D_01E8961C, 1, self->field_648);
-    func_003BC5B0(&D_01E8961C, 2, self->field_64C);
+    SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 0, self->field_644);
+    SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 1, self->field_648);
+    SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 2, self->field_64C);
     Prepare__22CB3BackgroundComponentF17EB3BackgroundType(&D_01E88A80, (EB3BackgroundType)0);
     func_0031ECD0(&D_01E89800, 321, 3);
     D_01E894FC.Prepare();
     self->field_650 = 0;
     return 1;
 }
-
-

@@ -1,20 +1,3 @@
-// NONMATCHING: func_00433C80 -- retail 462 / ours 462 instructions, 4 in changed runs
-// fix2 (2026-11-01): GetTrackRegionString takes EB3TrackRegion (retail symbol ...F14EB3TrackRegionb; int mangled to a missing symbol) | Before: near10: 4 off (was 5). 'int j = 0;' declared between tl and ids (cnt, tl, j, ids) fixed the j=0 slot partly; left: ids/cnt base registers swap (retail ids=s6, cnt=s7) and retail's 'move s1,zero' sits right after the three luis. const/const-pointer forms, D_004EE040+0x2BA68 view, 24 decl permutations incl. j, sreg all tried
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-// w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
-
-
-// NONMATCHING: func_00433C80 -- retail 462 / ours 462 instructions, 5 in changed runs
-// L274: 462/462, 5 changed: only the region-scan inline's hoisted base registers swap (retail ids=s6, count ptr=s7; ours reversed) plus the j=0 slot. Explicit pointer locals in the inline give retail's per-pass hoist and frame; the mode dispatch is the nested if form (!=3 && !=2, then !=1). Tried all 6 decl orders, goto-form loop, opt_loop_invariants.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// func_00433C80 -- [G] DNAT low row: CB3MultiplayerGameOptionsPage::Prepare(EB3MenuChoicesTwoPlayer)
-// (research/proto/new_names.csv, low; not applied). Hand-written (L274) from the asm after the proven siblings
-// func_00433250 / func_00433370 / func_00433560 (track-list scans) and func_00399130 (option-item rows).
-// Field names are placeholders; every type is [G].
-
 class CB3Profile {
 public:
     unsigned char IsTrackUnlocked(unsigned long);
@@ -48,7 +31,7 @@ struct UnkStruct_D_0051BF9C {
     CB3Profile * field_0;
     unsigned char pad_4[0xC];
 };
-struct UnkStruct_D_004EE040 { unsigned char pad_0[0x10]; };
+struct UnkStruct_D_004EE040;
 struct UnkStruct_00433C80_P { unsigned char pad_0[0x10]; };
 struct UnkStruct_00433C80_item {
     unsigned short *field_0;
@@ -86,8 +69,9 @@ struct UnkStruct_00433C80 {
     int field_6C4;
 };
 extern UnkStruct_D_0051BF9C D_0051BF9C;
-extern CB3TrackList D_005196A0;
+struct UnkStruct_D_004EE040 { unsigned char pad_0[0x2B660]; CB3TrackList field_2B660; };
 extern UnkStruct_D_004EE040 D_004EE040;
+
 extern UnkStruct_00433C80_P D_01E89518, D_0051BA44, D_01E8961C, D_01E88A80, D_01E89800, D_01E894FC;
 extern "C" void Prepare__15CB3MenuPageBaseFb(void *, bool);
 extern "C" unsigned long func_00433250(UnkStruct_00433C80 *);
@@ -102,25 +86,6 @@ extern "C" void SetOptionText__26CB3VOptionsSelectComponentFiUi(void *, int, int
 extern "C" int Prepare__22CB3BackgroundComponentF17EB3BackgroundType(void *, int);
 extern "C" bool func_0031ECD0(void *, unsigned long, int);
 extern "C" void Prepare__21CB3PromptBarComponentFv(void *);
-
-// [G] inlined region scan: adds region r once if any unlocked circuit track lies in it
-static inline void func_00433C80_inl1(UnkStruct_00433C80 *self, CB3Profile *profile, int r)
-{
-    int *cnt = &D_005196A0.field_4;
-    CB3TrackList *tl = &D_005196A0;
-    int j = 0;
-    unsigned long *ids = D_005196A0.field_408;
-    for (; j < *cnt; j++) {
-        unsigned long id = ids[j];
-        if (!tl->IsTrackMarathon(id) && !tl->IsTrackPointToPoint(id) && profile->IsTrackUnlocked(id)
-            && r == tl->GetTrackRegion(id)) {
-            self->field_CC[self->field_EC] = r;
-            self->field_DC[self->field_EC] = CB3HardCodedTrackRegionList::GetTrackRegionString((EB3TrackRegion)r, 0);
-            self->field_EC++;
-            return;
-        }
-    }
-}
 
 // 0x00433C80
 extern "C" bool func_00433C80(UnkStruct_00433C80 *self, int mode)
@@ -147,11 +112,18 @@ extern "C" bool func_00433C80(UnkStruct_00433C80 *self, int mode)
     self->field_CC[0] = 3;
     self->field_DC[0] = (unsigned short *)0x2E0;
     self->field_EC = 1;
-    r = 0;
-rtop:
-    func_00433C80_inl1(self, profile, r);
-    r++;
-    if (r < 3) goto rtop;
+    for (r = 0; r < 3; r++) {
+        for (i = 0; (i < D_004EE040.field_2B660.field_4) != 0; i++) {
+            unsigned long id = D_004EE040.field_2B660.field_408[i];
+            if (!D_004EE040.field_2B660.IsTrackMarathon(id) && !D_004EE040.field_2B660.IsTrackPointToPoint(id) && profile->IsTrackUnlocked(id)
+                && r == D_004EE040.field_2B660.GetTrackRegion(id)) {
+                self->field_CC[self->field_EC] = r;
+                self->field_DC[self->field_EC] = CB3HardCodedTrackRegionList::GetTrackRegionString((EB3TrackRegion)r, 0);
+                self->field_EC++;
+                break;
+            }
+        }
+    }
     if (self->field_6B4 >= self->field_EC) self->field_6B4 = 0;
     self->field_190[0] = (unsigned short *)0x2E0;
     if (self->field_6B4 == 0) {
@@ -163,10 +135,10 @@ rtop:
         int reg = self->field_CC[self->field_6B4];
         self->field_F0[0] = func_00433370(self, reg);
         self->field_1E0 = 1;
-        for (k = 0; k < D_005196A0.field_4; k++) {
-            unsigned long id = *(unsigned long *)((char *)&D_004EE040 + k * 8 + 0x2BA68);
-            if (!D_005196A0.IsTrackMarathon(id) && !D_005196A0.IsTrackPointToPoint(id) && p2->IsTrackUnlocked(id)
-                && reg == D_005196A0.GetTrackRegion(id)) {
+        for (k = 0; k < D_004EE040.field_2B660.field_4; k++) {
+            unsigned long id = D_004EE040.field_2B660.field_408[k];
+            if (!D_004EE040.field_2B660.IsTrackMarathon(id) && !D_004EE040.field_2B660.IsTrackPointToPoint(id) && p2->IsTrackUnlocked(id)
+                && reg == D_004EE040.field_2B660.GetTrackRegion(id)) {
                 self->field_F0[self->field_1E0] = id;
                 self->field_190[self->field_1E0] = CB3HardCodedTrackList::GetTrackString((int)CB3HardCodedTrackList::FindTrack(id), 0);
                 self->field_1E0++;
@@ -279,7 +251,3 @@ rtop:
     self->field_6C4 = 0;
     return true;
 }
-
-
-
-

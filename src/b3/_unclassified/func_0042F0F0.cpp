@@ -1,10 +1,3 @@
-// NONMATCHING: func_0042F0F0 -- retail 344 / ours 344 instructions, 24 in changed runs
-// a157: layout+logic exact (344 instrs); only profile/l3 saved regs swapped (retail profile=s4,l3=s3; ours s3/s4): 24 changed instrs all move a0/a2. 24 declaration orders, int-reuse of s4, none flipped it
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// Hand-written (a157): single-event "race finished" page setup/dispatch; the first half is func_0042F790's body.
 struct UnkStruct_0042F0F0_1 {
     unsigned char pad_0[0x1B4];
     struct UnkStruct_0042F0F0_3 * field_1B4;
@@ -156,16 +149,26 @@ extern "C" void func_0042F8D0(void *, int);
 extern "C" void func_0042EE20(void *);
 
 // 0x0042F0F0
+static inline void func_0042F0F0_inl0(UnkStruct_0042F0F0 * self)
+{
+    if (self->field_D6 != 0) {
+        self->field_24 = 9;
+    } else {
+        self->field_24 = 3;
+    }
+}
 extern "C" void func_0042F0F0(UnkStruct_0042F0F0 * self)
 {
     UnkStruct_0042F0F0_1 * s2 = D_0051BA88.field_0;
-    UnkStruct_0042F0F0_3 * s4 = s2->field_1B4;
     UnkStruct_D_0064EA70 * const g = &D_0064EA70;
     int a1;
-    int v;
+    UnkStruct_0042F0F0_3 * s4 = s2->field_1B4;
     func_0042FBC0(self);
+    int i;
+    UnkStruct_0042F0F0_3 * t1;
     UnkStruct_0042F0F0_1 * t0 = D_0051BA88.field_0;
-    UnkStruct_0042F0F0_3 * t1 = t0->field_1B4;
+
+    t1 = t0->field_1B4;
     self->field_D0 = t0->field_1B8 == &D_0051B928;
     self->field_D5 = func_00131CA0(&D_004EE040) || t1->vfunc_A4() || t1->vfunc_A8();
     self->field_D6 = D_01E65499.field_0;
@@ -173,12 +176,8 @@ extern "C" void func_0042F0F0(UnkStruct_0042F0F0 * self)
     self->field_D7 = func_00131D90(&D_004EE040);
     self->field_D9 = func_00131D20(&D_004EE040);
     self->field_6F = 0;
-    v = s4->vfunc_38();
-    if (self->field_D6 != 0) {
-        self->field_24 = 9;
-    } else {
-        self->field_24 = 3;
-    }
+    int v = s4->vfunc_38();
+    func_0042F0F0_inl0(self);
     switch (v) {
     case 0:
         self->field_D8 = 1;
@@ -248,11 +247,11 @@ extern "C" void func_0042F0F0(UnkStruct_0042F0F0 * self)
         }
         UpdateProfile__17CB3ProfileManagerF15EChallengeMedali((int)(&D_0051BB00), a1);
     }
-    unsigned long l3;
-    int s4p = D_0051BF9C.field_0;
+
+    const int s4p = D_0051BF9C.field_0;
     int cnt;
-    int sum;
-    int i;
+    unsigned long l3;
+
     self->field_6D = func_00136F30(s4p);
     if (self->field_6D == 0) goto z6d;
     l3 = *(unsigned long *)s2;
@@ -263,9 +262,9 @@ extern "C" void func_0042F0F0(UnkStruct_0042F0F0 * self)
     self->field_39C = 1;
     a1 = self->field_D6;
 merge:
-    func_0013ADF0((void *)(s4p), a1);
+    func_0013ADF0((void *)s4p, a1);
 eval:
-    Evaluate__10CB3ProfileFv((void *)(s4p));
+    Evaluate__10CB3ProfileFv((void *)s4p);
     self->field_DE = GetChallengeUnlockedCount__10CB3ProfileFv(s4p) - cnt;
     func_0042F8D0(self, self->field_D8);
 join2:
@@ -273,7 +272,7 @@ join2:
         self->field_368[i] = self->field_35C[i];
     }
     func_0042EE20(self);
-    sum = 0;
+    int sum = 0;
     for (i = 0; i < 12; i++) {
         sum += self->field_35C[i];
         if (i < 9) sum = sum - 1;
@@ -283,27 +282,28 @@ join2:
 ret:
     return;
 other:
-    func_0013B580((void *)(s4p), g->field_98, l3);
+    func_0013B580((void *)s4p, g->field_98, l3);
     a1 = self->field_D6;
     goto merge;
 d8z:
     {
         unsigned long s5 = D_0064ED10.field_0;
-        IncrementVehicleUsage__10CB3ProfileFUl((void *)(s4p), s5);
-        IncreaseSlamTotal__10CB3ProfileFUib((void *)(s4p), g->field_A4, self->field_D6);
-        func_0013AF40((void *)(s4p), s5, l3, g->field_64);
-        func_0013AE40((void *)(s4p), self->field_D6);
-        func_0013B260((void *)(s4p), g->field_68, s5, l3, self->field_D6);
-        func_0013B0E0((void *)(s4p), s5, l3, g->field_5C);
+        IncrementVehicleUsage__10CB3ProfileFUl((void *)s4p, s5);
+        IncreaseSlamTotal__10CB3ProfileFUib((void *)s4p, g->field_A4, self->field_D6);
+        func_0013AF40((void *)s4p, s5, l3, g->field_64);
+        func_0013AE40((void *)s4p, self->field_D6);
+        unsigned int t4 = g->field_68;
+        func_0013B260((void *)s4p, t4, s5, l3, self->field_D6);
+        func_0013B0E0((void *)s4p, s5, l3, g->field_5C);
         func_0013B670(s4p, g->field_4C);
-        func_0013A830((void *)(s4p), g);
+        func_0013A830((void *)s4p, g);
         if (self->field_D1 != 0) {
             func_003BB0D0(&D_0051B928, g->field_4C, g->field_68);
         }
         goto eval;
     }
 z6d:
-    func_00139F20((void *)(s4p));
+    func_00139F20((void *)s4p);
     goto join2;
 tail:
     if (sum <= 0) return;

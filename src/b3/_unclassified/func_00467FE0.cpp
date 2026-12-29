@@ -1,16 +1,3 @@
-// NONMATCHING: func_00467FE0 -- retail 238 / ours 238 instructions, 10 in changed runs
-// near24 (27->10, length exact): range test !(v < 8 && !(0 > v)) gives slt/beqz, inner do-while (j <= 7) gives slti at. Left: loop value v in a1 vs retail a0 (swapped with the i&0xFF compare temp); decl/loop-form/inline/type variants inert
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// sdra: const pointee on a read-only param [G] (const loads are not ordered after stores, sdra rule 1)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// logic complete (237/238 instrs); remaining: loop value register (ours a1, retail a0 -> shifts temps), bgez vs slt/beqz for v>=0, hoisted const t0/t1 numbering
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// func_00467FE0 -- placeholder (a184, hand-matched).
 struct UnkStruct_00467FE0_A {
     unsigned short field_0;
     unsigned char pad_2[2];
@@ -45,6 +32,8 @@ static inline int func_00467FE0_inl0()
     return D_004E2FCC.field_0 != 0;
 }
 
+#pragma push
+#pragma opt_propagation off // [G] N182
 // 0x00467FE0
 extern "C" int func_00467FE0(int * p0, const int * p1, int p2)
 {
@@ -88,9 +77,10 @@ extern "C" int func_00467FE0(int * p0, const int * p1, int p2)
     }
     D_004E2FCC.field_0->field_42C = p2;
     D_004E2FCC.field_0->field_0 = 0;
+    const int * t2 = p1;
     int v;
     while ((v = *p0) != -1) {
-        if (!(v < 8 && !(0 > v)) && v != 9) {
+        if (!(v < 8 && 0 <= v) && v != 9) {
             return 9;
         }
         if (i == 8) {
@@ -118,7 +108,7 @@ extern "C" int func_00467FE0(int * p0, const int * p1, int p2)
     D_004E2FCC.field_0->field_4[7] = p1[7];
     D_004E2FCC.field_0->field_4[8] = p1[8];
     D_004E2FCC.field_0->field_4[9] = p1[9];
-    D_004E2FCC.field_0->field_4[10] = p1[10];
+    D_004E2FCC.field_0->field_4[10] = t2[10];
     D_004E2FCC.field_0->field_4[11] = p1[11];
     D_004E2FCC.field_0->field_4[12] = p1[12];
     D_004E2FCC.field_0->field_4[13] = p1[13];
@@ -132,3 +122,4 @@ extern "C" int func_00467FE0(int * p0, const int * p1, int p2)
     D_004E2FC8.field_0->field_4 = 0;
     return 0;
 }
+#pragma pop

@@ -4747,3 +4747,12 @@
 0x155F00,0x180,1,func_00155F00,src/b3/_unclassified/func_00155F00.cpp
 0x354FD0,0x120,1,func_00354FD0,src/b3/_unclassified/func_00354FD0.cpp
 0x25F950,0x208,1,UpdateCrashingVehicleEffectsPoints__17CB3EffectsManagerFP17CB3VehiclePhysicsRCQ217CB3EffectsManager9CLighting,src/b3/_unclassified/UpdateCrashingVehicleEffectsPoints__17CB3EffectsManagerFP17CB3VehiclePhysicsRCQ217CB3EffectsManager9CLighting.cpp
+0x394C30,0x428,1,Update__24CB3TakedownCameraManagerFv,src/b3/_unclassified/Update__24CB3TakedownCameraManagerFv.cpp
+0x1372B0,0x790,1,func_001372B0,src/b3/_unclassified/func_001372B0.cpp
+0x310200,0x11B4,1,func_00310200,src/b3/_unclassified/func_00310200.cpp
+0x36B700,0x68C,1,func_0036B700,src/b3/_unclassified/func_0036B700.cpp
+0x39E5F0,0x694,1,func_0039E5F0,src/b3/_unclassified/func_0039E5F0.cpp
+0x42F0F0,0x560,1,func_0042F0F0,src/b3/_unclassified/func_0042F0F0.cpp
+0x433C80,0x738,1,func_00433C80,src/b3/_unclassified/func_00433C80.cpp
+0x467FE0,0x3B8,1,func_00467FE0,src/b3/_unclassified/func_00467FE0.cpp
+0x4556D0,0x424,1,func_004556D0,src/b3/_unclassified/func_004556D0.cpp

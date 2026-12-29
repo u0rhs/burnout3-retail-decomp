@@ -1,14 +1,3 @@
-// NONMATCHING: func_00310200 -- retail 1133 / ours 1133 instructions, 35 in changed runs
-// 1133/1133, 35 changed: logic, calls, block layout, frame exact; left = scheduling of the inline's D_01E94F08=0 store (retail hoists it above the D_01E900E0 increment store in the E0<1 and E0==0 paths; ours keeps it after: source-order and page-struct forms negative) + one v0/v1 pick in the c223==0 path -> permuter
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: [L] written from the retail asm and Ghidra; every call, branch and store accounted for (draftW)
-
-// func_00310200 -- car-select FSM state Action handler.
-// [L] DNAT: CB3CarSelectState::Action(EGtStateAction,void*,void*,void*) (research/proto/new_names.csv, medium).
-// SetScene inline as the matched func_0030F620 (CB3OnlineLobbyState::Action) [L]; D_01E900B0 = CB3MenuChoices object
-// (RequestNewGameMode__14CB3MenuChoicesFv's this) [C].
-
 struct UnkStruct_D_01EA2970 {
     virtual void vfunc_8();
     virtual void vfunc_C();
@@ -92,8 +81,8 @@ static inline void SetScene(unsigned long h, int k)
 // show the current player's car on the car-select page [G]
 static inline void func_00310200_inl1(unsigned long car, int colour)
 {
-    D_01E94F08.field_0 = 0;
     unsigned long p = 0;
+    D_01E94F08.field_0 = 0;
     switch (D_01E900B0.field_4) {
     case 0:
         if (D_01E900B0.field_118 != 0 && D_01E900B0.field_118->field_8 == 2) {
@@ -173,6 +162,7 @@ extern "C" void func_00310200(void * self, int action, void * p1, void * p2, int
             {
                 unsigned long car = D_01E900B0.field_80[0];
                 int colour = D_01E900B0.field_C0[0];
+                car = D_01E900B0.field_80[0];
                 func_00310200_inl1(car, colour);
             }
             break;
@@ -271,7 +261,3 @@ extern "C" void func_00310200(void * self, int action, void * p1, void * p2, int
         break;
     }
 }
-
-
-
-

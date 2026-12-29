@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // FixDown__10CGtTextureFv -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -44,9 +41,11 @@ extern "C" void FixDown__10CGtTextureFv(UnkStruct_002515A0 * self)
     unsigned int n = t->field_0;
     unsigned int i;
     UnkStruct_002515A0_e0 * e = t->field_10;
-    for (i = 0; i < n; i++, e++) {
-        e->field_34 += d;
-    }
+    i = 0;
+while (i < n) {
+        e->field_34 = e->field_34 += d;
+
+i++, e++; }
     if (s->field_38 != 0) s->field_38 += d;
     for (unsigned int j = 0; j < 7; j++) {
         if (s->field_3C[j] != 0) s->field_3C[j] += d;

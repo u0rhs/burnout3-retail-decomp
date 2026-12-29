@@ -1,11 +1,3 @@
-// NONMATCHING: func_0039E5F0 -- retail 421 / ours 421 instructions, 12 in changed runs
-// s314: L274 form (region scan as a static inline with pointer locals cnt/tl/ids from one CB3TrackList struct D_005196A0 {+4 count, +0x408 ids}, goto-form outer r loop) now materialises the three addresses per outer pass like retail; 12 off = s-register swaps only (profile s3 vs retail s2 / counter s2 vs s3; ids s7 vs s6 / cnt s6 vs s7). Swept 24 inner decl orders x 4 profile decls + sreg run 2 rounds. Twin func_0039DE20 takes the same inline (+ one extra b) but its mwperm archive (9) is still better
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-
-// Hand-written (a170): sibling of func_0039D900 / func_0039D5C0 (CB3OnlineGameOptionsPage setup, region/track variant)
 class CB3HardCodedCrashStageList {
 public:
     static unsigned long GetCrashStageGtID(int);
@@ -111,16 +103,18 @@ extern UnkStruct_D_01E8961C D_01E8961C;
 extern UnkStruct_B D_01E89626;
 extern UnkStruct_D_01E89810 D_01E89810;
 extern int D_004C9B50[];
+struct UnkStruct_D_004EE040 {  // [L] the game object: the track list and string table are members of it
+    unsigned char pad_0[0x2B660];
+    CB3TrackList field_2B660;
+};
+extern UnkStruct_D_004EE040 D_004EE040;
 extern "C" unsigned long func_0039EC90(void *);
 extern "C" int func_0013AD70(void *, int, int);
 extern "C" int func_0013A6D0(CB3Profile *, int);
 extern "C" void *GetTrackRegionString__27CB3HardCodedTrackRegionListF14EB3TrackRegionb(int, bool);
 extern "C" void func_003BC360(void *, int, int);
 extern "C" void func_003BC540(void *, int, int);
-extern CB3TrackList D_005196A0;
 struct UnkStruct_D_I16 { int field_0; unsigned char pad_4[0xC]; };
-extern UnkStruct_D_I16 D_005196A4;
-extern unsigned long D_00519AA8[];
 extern "C" int func_003E9490(int, int);
 extern "C" void *func_00271A00(void *, int);
 extern "C" int func_003BE5A0(void *, void *, void *);
@@ -146,42 +140,28 @@ static inline bool func_0039E5F0_inl3(int id, unsigned x)
     return true;
 }
 
-// [G] inlined region scan (L274 form: explicit pointer locals in the inline give retail's once-per-pass address loads)
-static inline void func_0039E5F0_inl4(UnkStruct_0039D900 * self, CB3Profile * profile, int r)
-{
-    int s3;
-    CB3TrackList *tl = &D_005196A0;
-    int *cnt = &D_005196A0.field_4;
-    unsigned long *ids = D_005196A0.field_408;
-    for (s3 = 0; s3 < *cnt; s3++) {
-        unsigned long id = ids[s3];
-        if (profile->IsTrackUnlocked(id)) {
-            if (r == tl->GetTrackRegion(id)) {
-                self->field_FC[self->field_11C] = r;
-                self->field_10C[self->field_11C] = GetTrackRegionString__27CB3HardCodedTrackRegionListF14EB3TrackRegionb(r, false);
-                self->field_11C = self->field_11C + 1;
-                return;
-            }
-        }
-    }
-}
-
 // 0x0039DE20
 extern "C" void func_0039E5F0(UnkStruct_0039D900 * self)
 {
+    int r;
     int i;
     int s1;
     int s0;
-    int r;
     CB3Profile * profile = D_0051BF9C.field_0;
     self->field_FC[0] = 3;
     self->field_10C[0] = (void *)0x2E0;
     self->field_11C = 1;
-    r = 0;
-rtop:
-    func_0039E5F0_inl4(self, profile, r);
-    r++;
-    if (r < 3) goto rtop;
+    for (r = 0; r < 3; r++) {
+        for (i = 0; (i < D_004EE040.field_2B660.field_4) != 0; i++) {
+            unsigned long id = D_004EE040.field_2B660.field_408[i];
+            if (profile->IsTrackUnlocked(id) && r == D_004EE040.field_2B660.GetTrackRegion(id)) {
+                self->field_FC[self->field_11C] = r;
+                self->field_10C[self->field_11C] = GetTrackRegionString__27CB3HardCodedTrackRegionListF14EB3TrackRegionb(r, false);
+                self->field_11C++;
+                break;
+            }
+        }
+    }
     unsigned short c = self->field_4;
     if (c >= 5) {
         self->field_4 = 4;
@@ -265,7 +245,7 @@ test2:
     SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 0, self->field_6E4);
     SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 1, self->field_6E8);
     SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 2, self->field_6EC);
-    if (D_005196A0.IsTrackPointToPoint(self->field_120[self->field_6EC])) {
+    if (D_004EE040.field_2B660.IsTrackPointToPoint(self->field_120[self->field_6EC])) {
         SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 3, 1);
         func_003BC360(&D_01E8961C, 3, 0);
     } else {

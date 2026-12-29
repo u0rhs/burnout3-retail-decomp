@@ -1,12 +1,4 @@
-// NONMATCHING: func_001372B0 -- retail 484 / ours 484 instructions, 15 in changed runs
-// psweep: scoped #pragma opt_arithtransformation off [G] improves 18 -> 15
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// [G] N182: scoped optimiser pragma found by the pragma sweep (psweep_all.py)
 #pragma push
-#pragma opt_arithtransformation off
 // func_001372B0 -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -218,21 +210,21 @@ extern "C" int func_003F5ED0(int);
 // 0x001372B0
 extern "C" void func_001372B0(UnkStruct_001372B0 * self)
 {
-    int i3;
-    UnkStruct_001372B0_e10 * a;
-    UnkStruct_001372B0_e11 * b;
-    UnkStruct_001372B0_e12 * e;
-    for (int i = 0; i < 4; i++) {
-        D_0051BFA0.field_1A4[i] = 0;
-        D_0051BFA0.field_1B8[i] = 0;
-        D_0051BFA0.field_1CC[i] = 0;
-        D_0051BFA0.field_1E0[i] = 0;
-        D_0051BFA0.field_1FC[i] = 0;
-        D_0051BFA0.field_210[i] = 0;
-        D_0051BFA0.field_224[i] = 0;
-        D_0051BFA0.field_238[i] = 0;
-        D_0051BFA0.field_24C[i] = 0;
-        D_0051BFA0.field_260[i] = 0;
+    int i1;
+    int k;
+    int cs;
+    UnkStruct_001372B0_e10 * t10;
+    for (cs = 0; cs < 4; cs++) {
+        D_0051BFA0.field_1A4[cs] = 0;
+        D_0051BFA0.field_1B8[cs] = 0;
+        D_0051BFA0.field_1CC[cs] = 0;
+        D_0051BFA0.field_1E0[cs] = 0;
+        D_0051BFA0.field_1FC[cs] = 0;
+        D_0051BFA0.field_210[cs] = 0;
+        D_0051BFA0.field_224[cs] = 0;
+        D_0051BFA0.field_238[cs] = 0;
+        D_0051BFA0.field_24C[cs] = 0;
+        D_0051BFA0.field_260[cs] = 0;
     }
     D_0051BFA0.field_1B4 = 0;
     D_0051BFA0.field_1C8 = 0;
@@ -247,16 +239,16 @@ extern "C" void func_001372B0(UnkStruct_001372B0 * self)
     D_0051BFA0.field_25C = 0;
     D_0051BFA0.field_270 = 0;
     for (int i1 = 0; i1 < D_00518690.field_0->field_8; i1++) {
-        a = &D_00518690.field_0->field_4[i1];
-        for (int i2 = 0; i2 < a->field_4; i2++) {
-            b = &a->field_0[i2];
-            for (int i3 = 0; i3 < b->field_14; i3++) {
-                e = &b->field_10[i3];
+        UnkStruct_001372B0_e10 * t4 = &D_00518690.field_0->field_4[i1];
+        for (int i2 = 0; i2 < t4->field_4; i2++) {
+            UnkStruct_001372B0_e11 * t6 = &t4->field_0[i2];
+            for (int i3 = 0; i3 < t6->field_14; i3++) {
+                UnkStruct_001372B0_e12 *e = &t6->field_10[i3];
                 int ch = CB3HardCodedRaceStageList::FindChallengeIndex(e->field_34->field_8);
                 if (ch == -1) continue;
-                int tr = CB3HardCodedTrackList::FindTrack(e->field_34->field_0);
-                if (tr == -1) continue;
-                int ty = func_003EAA60((void *)(tr));
+                cs = CB3HardCodedTrackList::FindTrack(e->field_34->field_0);
+                if (cs == -1) continue;
+                int ty = func_003EAA60((void *)cs);
                 switch (ty) {
                 case 0:
                     D_0051BFA0.field_20C++;
@@ -307,7 +299,7 @@ extern "C" void func_001372B0(UnkStruct_001372B0 * self)
                 }
                 if (m != 3) continue;
                 D_0051BFA0.field_1F4++;
-                for (int k = 0; k < 10; k++) {
+                for (k = 0; k < 10; k++) {
                     if (ch == func_003F5ED0(k)) {
                         D_0051BFA0.field_132[k] = 1;
                         D_0051BFA0.field_1A0++;
@@ -317,18 +309,24 @@ extern "C" void func_001372B0(UnkStruct_001372B0 * self)
             }
         }
     }
-    for (int i1 = 0; i1 < D_00518690.field_0->field_8; i1++) {
-        a = &D_00518690.field_0->field_4[i1];
-        for (int i2 = 0; i2 < a->field_4; i2++) {
-            b = &a->field_0[i2];
-            for (i3 = 0; i3 < b->field_14; i3++) {
-                e = &b->field_10[i3];
-                int cs = CB3HardCodedCrashStageList::FindCrashStage(e->field_34->field_8);
-                if (cs == -1) continue;
-                int tr = CB3HardCodedTrackList::FindTrack(e->field_34->field_0);
-                if (tr == -1) continue;
-                int ty = func_003EAA60((void *)(tr));
-                switch (ty) {
+    for (i1 = 0; i1 < D_00518690.field_0->field_8; i1++) {
+        t10 = &D_00518690.field_0->field_4[i1];
+        for (int i2 = 0; (i2 < t10->field_4) != 0; i2++) {
+            UnkStruct_001372B0_e11 * t11 = &t10->field_0[i2];
+            int i3;
+            for (i3 = 0; i3 < t11->field_14; i3++) {
+                UnkStruct_001372B0_e12 * t13 = &t11->field_10[i3];
+
+                int t14;
+                int cs;
+
+                t14 = CB3HardCodedCrashStageList::FindCrashStage(t13->field_34->field_8);
+                if (t14 == -1) continue;
+                int t16;
+                int t17 = CB3HardCodedTrackList::FindTrack(t13->field_34->field_0);
+                if (t17 == -1) continue;
+                t16 = func_003EAA60((void *)t17);
+                switch (t16) {
                 case 0:
                     D_0051BFA0.field_220++;
                     D_0051BFA0.field_1B4++;
@@ -342,10 +340,10 @@ extern "C" void func_001372B0(UnkStruct_001372B0 * self)
                     D_0051BFA0.field_1DC++;
                     break;
                 }
-                if (D_0051BFA0.field_A0[cs] == 0) continue;
-                signed char m = self->field_3CF[cs];
+                if (D_0051BFA0.field_A0[t14] == 0) continue;
+                signed char m = self->field_3CF[t14];
                 if (m <= 0) continue;
-                switch (ty) {
+                switch (t16) {
                 case 0:
                     D_0051BFA0.field_1A4[m]++;
                     D_0051BFA0.field_1E0[m]++;
@@ -375,7 +373,5 @@ extern "C" void func_001372B0(UnkStruct_001372B0 * self)
         }
     }
 }
-
-
 
 #pragma pop

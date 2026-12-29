@@ -4675,3 +4675,12 @@ cp build/mw/OnTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o
 cp build/mw/func_00155F00.o build/assembly/asm/b3/_unclassified/func_00155F00.o
 cp build/mw/func_00354FD0.o build/assembly/asm/b3/_unclassified/func_00354FD0.o
 cp build/mw/UpdateCrashingVehicleEffectsPoints__17CB3EffectsManagerFP17CB3VehiclePhysicsRCQ217CB3EffectsManager9CLighting.o build/assembly/asm/b3/_unclassified/UpdateCrashingVehicleEffectsPoints__17CB3EffectsManagerFP17CB3VehiclePhysicsRCQ217CB3EffectsManager9CLighting.o
+cp build/mw/Update__24CB3TakedownCameraManagerFv.o build/assembly/asm/b3/_unclassified/Update__24CB3TakedownCameraManagerFv.o
+cp build/mw/func_001372B0.o build/assembly/asm/b3/_unclassified/func_001372B0.o
+cp build/mw/func_00310200.o build/assembly/asm/b3/_unclassified/func_00310200.o
+cp build/mw/func_0036B700.o build/assembly/asm/b3/_unclassified/func_0036B700.o
+cp build/mw/func_0039E5F0.o build/assembly/asm/b3/_unclassified/func_0039E5F0.o
+cp build/mw/func_0042F0F0.o build/assembly/asm/b3/_unclassified/func_0042F0F0.o
+cp build/mw/func_00433C80.o build/assembly/asm/b3/_unclassified/func_00433C80.o
+cp build/mw/func_00467FE0.o build/assembly/asm/b3/_unclassified/func_00467FE0.o
+cp build/mw/func_004556D0.o build/assembly/asm/b3/_unclassified/func_004556D0.o

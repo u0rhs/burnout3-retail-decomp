@@ -1,13 +1,3 @@
-// NONMATCHING: Update__24CB3TakedownCameraManagerFv -- retail 266 / ours 267 instructions, 4 in changed runs
-// 4 off: inline's (unsigned int)m->field_8 * 0x27D0 now blocks the car-product CSE (retail's recomputed mult, fixed); left: second cleanup's field_1524==4 store is inline in retail (bne skip; sw), ours beq out-of-line + b back (if/else, ==, goto, switch, pragmas tried)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: Update__24CB3TakedownCameraManagerFv -- retail 266 / ours 265 instructions, 8 in changed runs
-// a151: 265/266 instrs, 8 changed. Logic+layout+s-regs right. Left: first cleanup block (beq out-of-line) recomputes car with fresh mult from reused a1 (ours reuses the product); second cleanup 'bne skip; sw' inline vs ours beq out-of-line. CSE of car vs cleanup address not blockable by array/byte/idx forms.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
 struct UnkStruct_TC_row {
     virtual void vfunc_8();
     virtual void vfunc_C();
@@ -107,57 +97,52 @@ void CB3TakedownCameraManager::Update()
     if (field_0 != 0) {
         sp6C = field_0->field_19AC;
     }
-    if (!(field_4 < 4.8f)) {
-        if (*(const unsigned char *)&car->field_18EA == 0) {
-            UnkStruct_TC_car * c3 = &D_00522660.field_12AD50[field_8];
-            c3->field_244D = 0;
-            func_00150280(c3, 0);
-            UnkStruct_TC_6 * t3 = D_00522660.field_3C960[c3->field_19AC].field_2C;
-            if (t3->field_1524 != 4) {
-            } else {
-                t3->field_1524 = 0;
+    if (!(field_4 >= 4.8f && *(const unsigned char *)&car->field_18EA == 0)) {
+        bool s1 = field_4 < 4.8f;
+        s3 = field_4 < 2.8f;
+        bool s0 = field_4 < 2.8f;
+        if (car->field_27C8 != 0 && !s3) {
+            UnkStruct_TC_6 * t4 = D_00522660.field_3C960[car->field_19AC].field_2C;
+            if (t4->field_1524 == 4) {
+                t4->field_1524 = 0;
             }
+        }
+        func_00150280(car, s3);
+        if (!s0) {
             D_00522660.SetSlowMo(1);
+        } else {
+            D_00522660.SetSlowMo(5);
+        }
+        if (field_D == 0 && field_4 >= 2.5f && sp6C != -1) {
+            ((UnkStruct_TC_row *)((char *)&D_004EE040 + field_8 * 0xBB0 + 0x28E00))->vfunc_14(10, &sp6C);
+            SetHUDMode__6CB3HUDF8EHUDMode(&D_0066A3D0.field_0[field_8], 1);
+            field_D = 1;
+        }
+        if (field_C != 0 && field_4 >= 2.5f && sp6C != -1) {
             field_C = 0;
-            field_E = 0;
-            field_4 = -1.0f;
-            field_0 = 0;
-            return;
         }
-    }
-    bool s1 = field_4 < 4.8f;
-    s3 = field_4 < 2.8f;
-    bool s0 = field_4 < 2.8f;
-    if (car->field_27C8 != 0 && !s3) {
-        UnkStruct_TC_6 * t4 = D_00522660.field_3C960[car->field_19AC].field_2C;
-        if (t4->field_1524 == 4) {
-            t4->field_1524 = 0;
-        }
-    }
-    func_00150280(car, s3);
-    if (!s0) {
-        D_00522660.SetSlowMo(1);
-    } else {
-        D_00522660.SetSlowMo(5);
-    }
-    if (field_D == 0 && !(field_4 < 2.5f) && sp6C != -1) {
-        ((UnkStruct_TC_row *)((char *)&D_004EE040 + field_8 * 0xBB0 + 0x28E00))->vfunc_14(10, &sp6C);
-        SetHUDMode__6CB3HUDF8EHUDMode(&D_0066A3D0.field_0[field_8], 1);
-        field_D = 1;
-    }
-    if (field_C != 0 && !(field_4 < 2.5f) && sp6C != -1) {
-        field_C = 0;
-    }
-    if (s3) {
-        if (field_F != 0 && car->field_11E1 == 0) {
+        if (s3 && field_F != 0 && car->field_11E1 == 0) {
             car->field_2407 = 1;
         }
-    }
-    if (s3) {
-        car->field_244D = s1;
-    } else if (s1) {
-        UnkStruct_TC_6 * t5 = D_00522660.field_3C960[car->field_19AC].field_2C;
-        t5->field_1353 = t5->field_1353 | 0x10;
-        t5->field_1353 = t5->field_1353 | 8;
+        if (s3) {
+            car->field_244D = s1;
+        } else if (s1) {
+            UnkStruct_TC_6 * t5 = D_00522660.field_3C960[car->field_19AC].field_2C;
+            t5->field_1353 = t5->field_1353 | 0x10;
+            t5->field_1353 = t5->field_1353 | 8;
+        }
+    } else {
+        UnkStruct_TC_car * c3 = &D_00522660.field_12AD50[field_8];
+        c3->field_244D = 0;
+        func_00150280(c3, 0);
+        UnkStruct_TC_6 * t3 = D_00522660.field_3C960[c3->field_19AC].field_2C;
+        if (t3->field_1524 == 4) {
+            t3->field_1524 = 0;
+        }
+        D_00522660.SetSlowMo(1);
+        field_C = 0;
+        field_E = 0;
+        field_4 = -1.0f;
+        field_0 = 0;
     }
 }

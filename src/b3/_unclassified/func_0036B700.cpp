@@ -1,11 +1,3 @@
-// NONMATCHING: func_0036B700 -- retail 419 / ours 419 instructions, 30 in changed runs
-// a169: logic complete, 419/419 instrs, 30 in changed runs = pure v0/v1 swap at 6 sites: retail 'lw v1,0x120; lui v0,2; ori s0,v0,0xDA04; sll v0,v1,3' vs ours 'lw v0; lui v1; ori s0,v1; sll v0,v0,3' (item count n vs the 0x2DA04 constant temp). Tried: n local, const pun, s as char*, s order. Float arg is plain 516.0f; vfunc_C result unused (void).
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-// w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
-
-// Hand-written (a169): func_0036B700 -- menu item builder for a buddy page (DNAT: CB3OnlineBuddiesState::Action? low-confidence row; see new_names.csv).
 extern "C" void SetCurrentPrompts__19CB3PromptsComponentFUiUi(void *, unsigned long, unsigned int);
 extern "C" void IsBuddyIgnored__22CGtBuddiesPS2DirtySockFPcPb(void *, char *, bool *);
 extern "C" void IsWannaBeMyBuddy__22CGtBuddiesPS2DirtySockFPcPb(void *, char *, bool *);
@@ -22,7 +14,9 @@ extern "C" int HLBMsgListGetTotalCount(void *);
 extern "C" int func_00271A00(void *, int);
 extern "C" int func_0039BCD0(void *, void *, void *, int, int, float);
 struct UnkStruct_Pad16 { unsigned char pad_0[0x10]; };
-extern UnkStruct_Pad16 D_01E89800, D_01E3D390, D_0051BA44, D_004EE040;
+extern UnkStruct_Pad16 D_01E89800, D_01E3D390, D_0051BA44;
+struct UnkStruct_D_004EE040 { unsigned char pad_0[0x2DA04]; UnkStruct_Pad16 field_2DA04; };
+extern UnkStruct_D_004EE040 D_004EE040;
 struct UnkStruct_D_01E3D4A8 { int field_0; unsigned char pad_4[0xC]; };
 extern UnkStruct_D_01E3D4A8 D_01E3D4A8;
 struct UnkStruct_D_01E89716 { unsigned char field_0; unsigned char pad_1[0xF]; };
@@ -43,11 +37,11 @@ struct UnkStruct_a169 {
     char field_108[0x18];
     int field_120;
 };
-static inline void a169_add(UnkStruct_a169 *self, void *tbl, int id, int kind)
+static inline void a169_add(UnkStruct_a169 *self, int id, int kind)
 {
     int n = self->field_120;
     UnkStruct_a169_ent *e = &self->field_64[n];
-    e->field_0 = func_00271A00(tbl, id);
+    e->field_0 = func_00271A00(&D_004EE040.field_2DA04, id);
     e->field_4 = 0;
     self->field_D4[self->field_120] = kind;
     self->field_120 = self->field_120 + 1;
@@ -70,40 +64,33 @@ extern "C" void func_0036B700(UnkStruct_a169 *self, bool p0)
     self->field_120 = 0;
     void *b = HLBListGetBuddyByName(D_01E3D4A8.field_0, self->field_108);
     int count = b ? HLBMsgListGetTotalCount(b) : 0;
-    int s;
-    if (count > 0) a169_add(self, &D_0051BA44, 0xC, 2);
+    if (count > 0) a169_add(self, 0xC, 2);
     if (f47) {
-        a169_add(self, &D_0051BA44, 0xD, 0xC);
+        a169_add(self, 0xD, 0xC);
     } else {
         if (wmy) {
-            s = 0x2DA04;
-            a169_add(self, &D_0051BA44, 0x11, 8);
-            a169_add(self, &D_0051BA44, 0x12, 9);
-            a169_add(self, &D_0051BA44, 0x13, 0xA);
+            a169_add(self, 0x11, 8);
+            a169_add(self, 0x12, 9);
+            a169_add(self, 0x13, 0xA);
         } else if (whb) {
-            s = 0x2DA04;
-            a169_add(self, &D_0051BA44, 0x14, 7);
+            a169_add(self, 0x14, 7);
         } else if (temp) {
-            s = 0x2DA04;
-            a169_add(self, &D_0051BA44, 0x3D, 0xB);
-            a169_add(self, &D_0051BA44, 0xD, 0xC);
+            a169_add(self, 0x3D, 0xB);
+            a169_add(self, 0xD, 0xC);
         } else if (perm || !p0) {
-            s = 0x2DA04;
-            a169_add(self, &D_0051BA44, 0xD, 6);
-            a169_add(self, &D_0051BA44, 0xB, 1);
+            a169_add(self, 0xD, 6);
+            a169_add(self, 0xB, 1);
         } else {
-            s = 0x2DA04;
-            a169_add(self, (char *)&D_004EE040 + s, 0x3D, 0xB);
+            a169_add(self, 0x3D, 0xB);
         }
         if (pres == 1 && f48) {
-            a169_add(self, (char *)&D_004EE040 + s, 0xA, 0);
+            a169_add(self, 0xA, 0);
         }
-        char *t = (char *)&D_004EE040 + s;
-        a169_add(self, t, 0x3E, 3);
+        a169_add(self, 0x3E, 3);
         if (!ignored) {
-            a169_add(self, t, 0xE, 4);
+            a169_add(self, 0xE, 4);
         } else {
-            a169_add(self, t, 0xC3F, 5);
+            a169_add(self, 0xC3F, 5);
         }
     }
     int n = self->field_120;
