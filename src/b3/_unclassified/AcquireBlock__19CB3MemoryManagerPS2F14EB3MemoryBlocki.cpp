@@ -1,10 +1,10 @@
-// NONMATCHING: GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock -- retail 41 / ours 41 instructions, 32 in changed runs
+// NONMATCHING: AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki -- retail 62 / ours 62 instructions, 45 in changed runs
 // gaps1b: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
 
-// gaps1b (2026-11-02): hand-drafted from the retail asm (0x222300). Block 4 is 0x80000 bytes; 0x17..0x1A ask their fixed block.
+// gaps1b (2026-11-02): hand-drafted from the retail asm (0x2224C0). As ReleaseBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki, through GetMemoryBlock.
 // Name: the asm symbol, which came from a config/symbol_addrs.txt row marked "names are ours" (the earlier research repo, upstream)
-// -- not evidence. [L] research/retail_names.csv (high): CB3MemoryManagerPS2::GetBlockSize(EB3MemoryBlock) const.
+// -- not evidence. [L] research/retail_names.csv (high): CB3MemoryManagerPS2::AcquireBlock(EB3MemoryBlock,int).
 // TRACK: clean
 // EQUIV: [L] written from the retail asm: every branch, store and call accounted for
 
@@ -33,15 +33,21 @@ extern "C" int ReleaseBlock__16CB3MemoryManagerF14EB3MemoryBlocki(void *, int, i
 extern "C" void * AcquireBlock__16CB3MemoryManagerF14EB3MemoryBlocki(void *, int, int);
 extern "C" void free(void *);
 
-// 0x00222300
-extern "C" int GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock(UnkStruct_mm * m, int block)
+// 0x002224C0
+extern "C" void * AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki(UnkStruct_mm * m, int block, int i)
 {
     switch (block) {
-    case 4:    return 0x80000;
-    case 0x1A: return func_003E8B70(func_00222300_inl1(m, 0x9BC));
-    case 0x19: return func_003E8B70(func_00222300_inl1(m, 0x98C));
-    case 0x18: return func_003E8B70(func_00222300_inl1(m, 0x9AC));
-    case 0x17: return func_003E8B70(func_00222300_inl1(m, 0x99C));
+    case 0x17: return GetMemoryBlock__21CB3ManagedMemoryBlockFi(func_00222300_inl1(m, 0x99C), m->field_984);
+    case 0x18: return GetMemoryBlock__21CB3ManagedMemoryBlockFi(func_00222300_inl1(m, 0x9AC), m->field_984);
+    case 0x19: return GetMemoryBlock__21CB3ManagedMemoryBlockFi(func_00222300_inl1(m, 0x98C), m->field_984);
+    case 0x1A: return GetMemoryBlock__21CB3ManagedMemoryBlockFi(func_00222300_inl1(m, 0x9BC), m->field_984);
+    case 4:
+    {
+        int k = m->field_984;
+        if (k == 0) return GetMemoryBlock__21CB3ManagedMemoryBlockFi(func_00222300_inl1(m, 0x934), k);
+        if (k == 2) return GetMemoryBlock__21CB3ManagedMemoryBlockFi(func_00222300_inl1(m, 0x494), k);
+        return GetMemoryBlock__21CB3ManagedMemoryBlockFi(func_00222300_inl1(m, 0x174), k);
     }
-    return GetBlockSize__16CB3MemoryManagerCF14EB3MemoryBlock(m, block);
+    }
+    return AcquireBlock__16CB3MemoryManagerF14EB3MemoryBlocki(m, block, i);
 }

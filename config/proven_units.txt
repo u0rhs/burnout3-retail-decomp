@@ -4733,3 +4733,8 @@
 0x1C7880,0xE8,1,func_001C7880,src/b3/_unclassified/func_001C7880.cpp
 0x2135C0,0x128,1,ustrFromInt,src/b3/_unclassified/ustrFromInt.cpp
 0x1CFD20,0x118,1,func_001CFD20,src/b3/_unclassified/func_001CFD20.cpp
+0x1CBC70,0x6C,1,func_001CBC70,src/b3/_unclassified/func_001CBC70.cpp
+0x213100,0x260,1,ustrFromFloat,src/b3/_unclassified/ustrFromFloat.cpp
+0x213360,0x25C,1,PrintReal__10CGtUnicodeFPUsfi,src/b3/_unclassified/PrintReal__10CGtUnicodeFPUsfi.cpp
+0x2224C0,0xF8,1,AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki,src/b3/_unclassified/AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki.cpp
+0x222300,0xA4,1,GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock,src/b3/_unclassified/GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock.cpp

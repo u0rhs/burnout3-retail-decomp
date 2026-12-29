@@ -1,3 +1,5 @@
+#include "b3/GtMathPs2.h"
+using GtMathPs2::CGtV3d;
 // NONMATCHING: func_001CBC70 -- retail 27 / ours 24 instructions, 7 in changed runs
 // gaps1c: hand-drafted from the asm
 // Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
@@ -8,8 +10,7 @@
 // TRACK: clean
 // EQUIV: [L] written from the asm: every branch, store and call accounted for
 
-struct UnkStruct_001CBC70_q { float x, y, z, w; };
-struct UnkStruct_001CBC70_body { unsigned char pad_0[0x30]; UnkStruct_001CBC70_q field_30; };
+struct UnkStruct_001CBC70_body { unsigned char pad_0[0x30]; CGtV3d field_30; };
 struct UnkStruct_001CBC70 {
     unsigned char pad_0[0x204];
     UnkStruct_001CBC70_body * field_204;
@@ -36,5 +37,5 @@ extern "C" void func_001CBC70(UnkStruct_001CBC70 * self, int p0)
     func_00354CF0(D_0064A8F0, self);
     func_00354CF0(D_0064B940, self);
     self->field_116B = 0;
-    self->field_116C = self->field_204->field_30.y;   // retail: a 16-byte copy read at +0x4
+    self->field_116C = self->field_204->field_30.Y();
 }

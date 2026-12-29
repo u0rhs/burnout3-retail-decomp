@@ -4661,3 +4661,8 @@ cp build/mw/Register__24CB3RaceCarPhysicsAttribsFP17CB3VehiclePhysics.o build/as
 cp build/mw/func_001C7880.o build/assembly/asm/b3/_unclassified/func_001C7880.o
 cp build/mw/ustrFromInt.o build/assembly/asm/b3/_unclassified/ustrFromInt.o
 cp build/mw/func_001CFD20.o build/assembly/asm/b3/_unclassified/func_001CFD20.o
+cp build/mw/func_001CBC70.o build/assembly/asm/b3/_unclassified/func_001CBC70.o
+cp build/mw/ustrFromFloat.o build/assembly/asm/b3/_unclassified/ustrFromFloat.o
+cp build/mw/PrintReal__10CGtUnicodeFPUsfi.o build/assembly/asm/b3/_unclassified/PrintReal__10CGtUnicodeFPUsfi.o
+cp build/mw/AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki.o build/assembly/asm/b3/_unclassified/AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki.o
+cp build/mw/GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock.o build/assembly/asm/b3/_unclassified/GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock.o
