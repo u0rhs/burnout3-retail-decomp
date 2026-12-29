@@ -4878,3 +4878,5 @@
 0x3B90E0,0x798,1,func_003B90E0,src/b3/_unclassified/func_003B90E0.cpp
 0x3BFEE0,0x4E8,1,func_003BFEE0,src/b3/_unclassified/func_003BFEE0.cpp
 0x43B770,0x4C0,1,func_0043B770,src/b3/_unclassified/func_0043B770.cpp
+0x3FCED0,0x314,1,func_003FCED0,src/b3/_unclassified/func_003FCED0.cpp
+0x3C0430,0x448,1,AddRaceTime__21CB3CrashStandingsPageFPC14CB3ResultsData,src/b3/_unclassified/AddRaceTime__21CB3CrashStandingsPageFPC14CB3ResultsData.cpp
