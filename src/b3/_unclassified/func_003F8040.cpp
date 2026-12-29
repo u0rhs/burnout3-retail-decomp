@@ -1,13 +1,3 @@
-// NONMATCHING: func_003F8040 -- retail 334 / ours 334 instructions, 32 in changed runs
-// near24 (333/334 -> 334/334, register-only): mode-0 arm as if (a1 != 0) { s0 = &self->field_18[i]; if (self->field_18[i] == 0) ... } gives retail's addu-after-beqz and lbu 0x18(v1). Left: ONLY the menu/i s1/s2 swap (retail menu s1, i s2); 120 declaration orders, per-loop i, const menu, bool flag, void* param copies all inert
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// 333/334, 27 changed: same source as func_003F7AE0 (page call is direct jal func_003C5B40 here); logic/layout/frame exact; left = i/menu s1/s2 swap (retail menu s1, i s2) + idx-first addu in flag branch; flag branch uses 'if (a1) { s0=&self->field_18[idx]; if (*s0==0) ...}' form
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// func_003F8040 -- race-results entry collection (sibling of func_003F8040 AddRaceTimes) [G]
 #include "b3/_unclassified/B3NetworkManager.h"
 
 struct UnkStruct_3F8040_s3 {
@@ -150,9 +140,9 @@ extern "C" int GetMyPlayerID__23CGtNetworkPlayerManagerCFv(void *);
 extern "C" void func_003F8040(UnkStruct_3F8040_self * self, UnkStruct_3F8040_page * page, int flag)
 {
     UnkStruct_3F8040_s3 * s3;
-    UnkStruct_3F8040_menu * menu = D_0051BA88.field_0->field_1B4;
     int i;
     int n;
+    UnkStruct_3F8040_menu * menu = D_0051BA88.field_0->field_1B4;
     UnkStruct_3F8040_e e;
     if (flag != 0) {
         UnkStruct_3F8040_pl * const pl = &D_0064D3B0;
@@ -172,7 +162,7 @@ extern "C" void func_003F8040(UnkStruct_3F8040_self * self, UnkStruct_3F8040_pag
             *s0 = 1;
           }
         }
-        for (i = 0; i < D_01E32B08.field_0; i++) {
+        for (int i = 0; i < D_01E32B08.field_0; i++) {
             void * pl = func_002366D0(&D_01E32AE0, i);
             if (pl != 0) {
                 UnkStruct_3F8040_rec * rec = (UnkStruct_3F8040_rec *)D_01E32AE0.GetPlayerRecordByID(func_0022FBB0(pl));
@@ -186,7 +176,6 @@ extern "C" void func_003F8040(UnkStruct_3F8040_self * self, UnkStruct_3F8040_pag
                 }
             }
         }
-
     } else {
         n = D_0064D37C.field_0;
         for (i = 0; i < n; i++) {
@@ -194,10 +183,7 @@ extern "C" void func_003F8040(UnkStruct_3F8040_self * self, UnkStruct_3F8040_pag
             int a1 = p->field_16C0.field_8 != 0;
             s3 = &p->field_16C0;
             int mode = p->field_1914;
-            if (mode == 0) {
-                if (a1 != 0) {
-                unsigned char * s0 = &self->field_18[i];
-                if (self->field_18[i] == 0) {
+            if (mode == 0 && a1 != 0 && self->field_18[i] == 0) {
                     int out;
                     UnkStruct_3F8040_i * const pg = &D_01E3D558;
                     if (s3->field_3C > 10000.0f) s3->field_3C = s3->field_C;
@@ -207,9 +193,7 @@ extern "C" void func_003F8040(UnkStruct_3F8040_self * self, UnkStruct_3F8040_pag
                     e.field_2C = out;
                     e.field_30 = menu->vfunc_F0();
                     func_003C5B40(page, &e);
-                    *s0 = 1;
-                }
-                }
+                    self->field_18[i] = 1;
             }
             else if (mode == 1 && a1 != 0) {
                 unsigned char * s0 = &self->field_18[i];
@@ -225,7 +209,7 @@ extern "C" void func_003F8040(UnkStruct_3F8040_self * self, UnkStruct_3F8040_pag
                 }
             }
         }
-        for (i = 0; i < D_01E32B08.field_0; i++) {
+        for (int i = 0; i < D_01E32B08.field_0; i++) {
             void * pl = func_002366D0(&D_01E32AE0, i);
             if (pl != 0) {
                 UnkStruct_3F8040_rec * rec = (UnkStruct_3F8040_rec *)D_01E32AE0.GetPlayerRecordByID(func_0022FBB0(pl));
@@ -239,6 +223,5 @@ extern "C" void func_003F8040(UnkStruct_3F8040_self * self, UnkStruct_3F8040_pag
                 }
             }
         }
-
     }
 }

@@ -1,19 +1,11 @@
-// NONMATCHING: func_0039DE20 -- retail 500 / ours 500 instructions, 4 in changed runs
-// near14: outer region loop as a label + 'if (r < 3) goto loop0' bottom test (no entry jump; the three address constants now materialise per outer iteration as in retail), loop-2 test as the proven sibling func_0039D900's plain 'if (s1 < 7) goto body2;' (restores retail's entry b), tl/tn/tracks non-const declared at top (tl, tn, tracks) and assigned tn, s3=0, tl, tracks: 9 -> 4, scoped opt_arithtransformation pragma no longer needed. Left: tracks/tn s6/s7 swap (permutations, const/non-const mixes, index forms, sreg 2 rounds all 4)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// // a170 CB3OnlineGameOptionsPage region-options setup [L] (sibling of func_0039D900/D5C0): 500/500 instrs, 14 changed = only the three address-constant lui/addiu pairs (D_00519AA8, D_005196A0, D_005196A4): retail materialises them at the top of the outer region loop body (s6,s1,s7; b to inner test), ours hoists them to the function prologue (const locals, non-const locals, do-while, in-inner-loop declarations all tried; no locals = recomputed per inner iteration). Rest exact. | mwperm: 14 -> 9 (+'// N182: `#pragma opt_arithtransformation off` ([G] scoped to this function; fou'; +'int s1;'; 'int s1;' -> 'void * t11;'; +'int t5; unsigned short c;'; +'unsigned long id; void * t1;'; +'r = 0;'; 'for (r = 0; r < 3; r++) { unsigned long * const tracks = D_0' -> 'goto loop0_t; loop0: unsigned long * const tracks = D_00519AA8; s3 = 0; CB3Track'; +'s3++;'; 'unsigned short c = self->field_4;' -> 'r)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// Hand-written (a170): sibling of func_0039D900 / func_0039D5C0 (CB3OnlineGameOptionsPage setup, region/track variant)
 class CB3HardCodedCrashStageList {
 public:
     static unsigned long GetCrashStageGtID(int);
 };
 class CB3Profile { public: unsigned char IsTrackUnlocked(unsigned long); unsigned char pad_0[0x1]; };
-class CB3TrackList { public: int GetTrackRegion(unsigned long); unsigned char IsTrackPointToPoint(unsigned long); unsigned char pad_0[0x4]; int field_4; unsigned char pad_8[0x400]; };
+class CB3TrackList { public: int GetTrackRegion(unsigned long); unsigned char IsTrackPointToPoint(unsigned long); unsigned char pad_0[0x4]; int field_4; unsigned char pad_8[0x400]; unsigned long field_408[1]; };
+struct UnkStruct_D_004EE040 { unsigned char pad_0[0x2B660]; CB3TrackList field_2B660; };
+extern UnkStruct_D_004EE040 D_004EE040;
 struct UnkStruct_D_0051BF9C { CB3Profile * field_0; unsigned char pad_4[0xC]; };
 struct UnkStruct_P { unsigned char pad_0[0x10]; };
 struct UnkStruct_D_01E8961C {
@@ -153,46 +145,26 @@ static inline bool func_0039DE20_inl3(int id, unsigned x)
 // 0x0039DE20
 extern "C" void func_0039DE20(UnkStruct_0039D900 * self)
 {
-    int s1;
-    int i;
-    void * t11;
-    int s0;
     int r;
-    int s3;
-    int t5;
-    unsigned short c;
+    int i;
+    int s1;
+    int s0;
     CB3Profile * profile = D_0051BF9C.field_0;
-    CB3TrackList *tl;
-    UnkStruct_D_I16 *tn;
-    unsigned long *tracks;
-    unsigned long id;
-    void * t1;
     self->field_FC[0] = 3;
-    r = 0;
     self->field_10C[0] = (void *)0x2E0;
     self->field_11C = 1;
-loop0:
-    {
-        tn = &D_005196A4;
-        s3 = 0;
-        tl = &D_005196A0;
-        tracks = D_00519AA8;
-        while (s3 < tn->field_0) {
-            id = tracks[s3];
-            if (profile->IsTrackUnlocked(id)) {
-                if (r == tl->GetTrackRegion(id)) {
-                    self->field_FC[self->field_11C] = r;
-                    self->field_10C[self->field_11C] = GetTrackRegionString__27CB3HardCodedTrackRegionListF14EB3TrackRegionb(r, false);
-                    self->field_11C = self->field_11C + 1;
-                    break;
-                }
+    for (r = 0; r < 3; r++) {
+        for (i = 0; (i < D_004EE040.field_2B660.field_4) != 0; i++) {
+            unsigned long id = D_004EE040.field_2B660.field_408[i];
+            if (profile->IsTrackUnlocked(id) && r == D_004EE040.field_2B660.GetTrackRegion(id)) {
+                self->field_FC[self->field_11C] = r;
+                self->field_10C[self->field_11C] = GetTrackRegionString__27CB3HardCodedTrackRegionListF14EB3TrackRegionb(r, false);
+                self->field_11C++;
+                break;
             }
-            s3++;
         }
     }
-    r++;
-    if (r < 3) goto loop0;
-    c = self->field_4;
+    unsigned short c = self->field_4;
     if (c >= 7) {
         self->field_4 = 6;
         self->field_6 = 7;
@@ -258,14 +230,9 @@ body2:
     s1++;
 test2:
     if (s1 < 7) goto body2;
-    t5 = func_0039DE20_inl1(self, self->field_6E4);
-    s1 = t5;
-    int t9 = self->field_E8;
-    s0 = (unsigned char)t9;
-    void * t2;
-    t11 = func_00271A00(&D_0051BA44, 724);
-    t2 = t11;
-    self->field_58 = t2;
+    s1 = func_0039DE20_inl1(self, self->field_6E4);
+    s0 = (unsigned char)self->field_E8;
+    self->field_58 = func_00271A00(&D_0051BA44, 724);
     self->field_60 = &self->field_A0[0];
     self->field_64 = s0;
     self->field_65 = 4;
@@ -274,8 +241,7 @@ test2:
     self->field_5C = 0;
     s1 = func_0039DE20_inl1(self, self->field_6E4);
     s0 = (unsigned char)self->field_E8;
-    t1 = func_00271A00(&D_0051BA44, 725);
-    self->field_6C = t1;
+    self->field_6C = func_00271A00(&D_0051BA44, 725);
     self->field_74 = &self->field_A0[0];
     self->field_78 = s0;
     self->field_79 = 4;
@@ -299,7 +265,7 @@ test2:
     SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 0, self->field_6E4);
     SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 1, self->field_6E8);
     SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 2, self->field_6EC);
-    if (D_005196A0.IsTrackPointToPoint(self->field_120[self->field_6EC])) {
+    if (D_004EE040.field_2B660.IsTrackPointToPoint(self->field_120[self->field_6EC])) {
         SetOptionText__26CB3VOptionsSelectComponentFiUi(&D_01E8961C, 3, 1);
         func_003BC360(&D_01E8961C, 3, 0);
     } else {

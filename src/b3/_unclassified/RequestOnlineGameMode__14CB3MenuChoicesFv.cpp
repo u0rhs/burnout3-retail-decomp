@@ -1,15 +1,8 @@
-// NONMATCHING: RequestOnlineGameMode__14CB3MenuChoicesFv -- retail 169 / ours 169 instructions, 2 in changed runs
-// a124: 169/169 instrs, 2 in changed runs (one load moved 3 slots): in switch case 4 retail loads D_01E901F0 after 'ld a0,0xE8' and before 'sd a0,0(s0)', ours loads it one slot earlier. All 720 statement orders of case 4 and temp variants tried; const D_01E901F0 needed for cases 3/2 hoist. Also carries a 54-virtual vptr placeholder class (vfunc_8..vfunc_D4) for r->field_1B4->vfunc_D4()
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
 struct UnkStruct_0030BB70_g { unsigned char pad_0[0x10]; };
 class CB3TrackList {
 public:
     int GetTrackIndexFromID(unsigned long);
     void CreateTrackPathFromIndex(int, char*, int);
-
     unsigned char pad_0[0x10];
 };
 
@@ -96,11 +89,9 @@ struct UnkStruct_kacGameDataFileName {
     int field_0;
 };
 
-
 class CB3MenuChoices {
 public:
     UnkStruct_0030BB70_req * RequestOnlineGameMode();
-
     unsigned char pad_0[0x10];
     int field_10;
     int field_14;
@@ -112,7 +103,9 @@ public:
     unsigned long field_80[8];
     int field_C0[10];
     unsigned long field_E8;
-    unsigned char pad_F0[0x81];
+    unsigned char pad_F0[0x50];
+    unsigned long field_140;
+    unsigned char pad_148[0x29];
     signed char field_171;
     unsigned char pad_172[5];
     unsigned char field_177;
@@ -123,12 +116,14 @@ extern CB3TrackList D_005196A0;
 extern "C" void * memset(void *, int, unsigned int);
 extern "C" char * strcat(char *, const char *);
 extern "C" unsigned long GtIDCompress__FPCc(const char *);
-extern const unsigned long D_01E901F0;
+extern CB3MenuChoices D_01E900B0;
 extern UnkStruct_0030BB70_g D_0051B088, D_0051B920, D_0051B62C, D_0051B690, D_0051B7FC, D_0051B788, D_0051B714;
 extern char D_0049BAC0[];
+struct UnkStruct_D_004EE040 { unsigned char pad_0[0x2D048]; UnkStruct_0030BB70_req field_2D048; };
+extern UnkStruct_D_004EE040 D_004EE040;
 UnkStruct_0030BB70_req * CB3MenuChoices::RequestOnlineGameMode()
 {
-    UnkStruct_0030BB70_req * const r = (UnkStruct_0030BB70_req *)&D_0051B088;
+    UnkStruct_0030BB70_req * const r = &D_004EE040.field_2D048;
     int i;
     memset(r, 0, 432);
     r->field_1B8 = &D_0051B920;
@@ -167,21 +162,21 @@ UnkStruct_0030BB70_req * CB3MenuChoices::RequestOnlineGameMode()
         r->field_A8 = 0;
         r->field_0 = field_E8;
         r->field_1AC = 1;
-        r->field_68 = D_01E901F0;
+        r->field_68 = D_01E900B0.field_140;
         break;
     case 3:
         r->field_1B4 = (UnkStruct_0030BB70_obj *)&D_0051B788;
         r->field_A8 = field_1C - 1;
         r->field_0 = field_E8;
         r->field_1AC = 1;
-        r->field_68 = D_01E901F0;
+        r->field_68 = D_01E900B0.field_140;
         break;
     case 2:
         r->field_1B4 = (UnkStruct_0030BB70_obj *)&D_0051B714;
         r->field_A8 = field_1C - 1;
         r->field_0 = field_E8;
         r->field_1AC = 1;
-        r->field_68 = D_01E901F0;
+        r->field_68 = D_01E900B0.field_140;
         break;
     default:
         break;

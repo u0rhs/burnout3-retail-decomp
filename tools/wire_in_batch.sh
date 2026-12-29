@@ -4684,3 +4684,10 @@ cp build/mw/func_0042F0F0.o build/assembly/asm/b3/_unclassified/func_0042F0F0.o
 cp build/mw/func_00433C80.o build/assembly/asm/b3/_unclassified/func_00433C80.o
 cp build/mw/func_00467FE0.o build/assembly/asm/b3/_unclassified/func_00467FE0.o
 cp build/mw/func_004556D0.o build/assembly/asm/b3/_unclassified/func_004556D0.o
+cp build/mw/func_0039DE20.o build/assembly/asm/b3/_unclassified/func_0039DE20.o
+cp build/mw/func_00376A60.o build/assembly/asm/b3/_unclassified/func_00376A60.o
+cp build/mw/RequestOnlineGameMode__14CB3MenuChoicesFv.o build/assembly/asm/b3/_unclassified/RequestOnlineGameMode__14CB3MenuChoicesFv.o
+cp build/mw/func_003F8040.o build/assembly/asm/b3/_unclassified/func_003F8040.o
+cp build/mw/func_00455F60.o build/assembly/asm/b3/_unclassified/func_00455F60.o
+cp build/mw/Prepare__13CB3HUDManagerFv.o build/assembly/asm/b3/_unclassified/Prepare__13CB3HUDManagerFv.o
+cp build/mw/UpdateNATData__18CB3OnlineLobbyPageFv.o build/assembly/asm/b3/_unclassified/UpdateNATData__18CB3OnlineLobbyPageFv.o

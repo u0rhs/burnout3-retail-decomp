@@ -1,9 +1,3 @@
-// NONMATCHING: Prepare__13CB3HUDManagerFv -- retail 409 / ours 409 instructions, 14 in changed runs
-// near36: 409/409, 14 changed (was 373/409, 78). Split-screen rects as struct { CGtV2d s; CGtV2d p; } filled with in-place CGtV2d::Set (retail keeps them on the stack; = CGtV2d(...) adds temps), frame copy through an inline taking the frame pointer by reference (UnkStruct_HM_fr *&f: retail reloads self->field_64 between the pos and size copies). Left: s3/s5 swap in the final per-player loop (retail p=s3, m=s5; ours reversed) -- m/p declaration placement, while form, i reuse all inert or worse.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
 #include "b3/GtMathPs2.h"
 using GtMathPs2::CGtV2d;
 
@@ -64,20 +58,21 @@ extern "C" int func_004360B0(void *, int, int, int);
 
 extern "C" int Prepare__13CB3HUDManagerFv(UnkStruct_HM_self * self)
 {
+    int p;
     int i;
     switch (self->field_178) {
     case 1:
     case 0x18:
         break;
     case 0x17:
-        for (i = 0; i < 2; i++) {
-            UnkStruct_HM_m * c = self->field_0[i].field_68;
+        for (p = 0; p < 2; p++) {
+            UnkStruct_HM_m * c = self->field_0[p].field_68;
             while (c != 0) {
                 UnkStruct_HM_m * n = c->field_C;
                 c->field_C = 0;
                 c = n;
             }
-            self->field_0[i].field_68 = 0;
+            self->field_0[p].field_68 = 0;
         }
         break;
     }
@@ -144,21 +139,20 @@ extern "C" int Prepare__13CB3HUDManagerFv(UnkStruct_HM_self * self)
         func_004360B0(&D_0066B5B0, 0, 5, 8);
         func_004360B0(&D_0066C2B0, 1, 5, 8);
     }
-    for (int p = 0; p < self->field_170; p++) {
-        UnkStruct_HM_hud * h = &self->field_0[p];
-        int * pf4 = &h->field_4;
-        h->field_4 = 0;
-        h->field_8 = 5;
-        int * pf8 = &h->field_8;
-        int fa = _kxHUDModeFlags[h->field_4];
-        int fb = _kxHUDModeFlags[h->field_8];
-        for (UnkStruct_HM_m * m = h->field_68; m != 0; m = m->field_C) {
+    for (p = 0; p < self->field_170; p++) {
+        int * pf4 = &self->field_0[p].field_4;
+        self->field_0[p].field_4 = 0;
+        self->field_0[p].field_8 = 5;
+        int * pf8 = &self->field_0[p].field_8;
+        int fa = _kxHUDModeFlags[self->field_0[p].field_4];
+        int fb = _kxHUDModeFlags[self->field_0[p].field_8];
+        for (UnkStruct_HM_m * m = self->field_0[p].field_68; m != 0; m = m->field_C) {
             bool in = (m->field_14 & fa) != 0;
             bool out = (m->field_14 & fb) != 0;
             if (in != out) {
-                m->vfunc_C(in, h->field_4, h->field_8, 1.0f);
+                m->vfunc_C(in, self->field_0[p].field_4, self->field_0[p].field_8, 1.0f);
             } else if (in) {
-                m->vfunc_C(in, h->field_4, h->field_8, 1.0f);
+                m->vfunc_C(in, self->field_0[p].field_4, self->field_0[p].field_8, 1.0f);
             }
         }
         *pf8 = 0;
@@ -167,4 +161,3 @@ extern "C" int Prepare__13CB3HUDManagerFv(UnkStruct_HM_self * self)
     self->field_178 = 0x17;
     return 1;
 }
-

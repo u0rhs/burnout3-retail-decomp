@@ -1,16 +1,3 @@
-// NONMATCHING: func_00455F60 -- retail 321 / ours 321 instructions, 12 in changed runs
-// 12 changed, 321/321: float-pair copies (+0x28/+0x38) -- retail x->f1 loaded+stored first; ours gets registers or store order, not both
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// func_00455F60 -- v306 hand draft (no lifter draft). Menu component Prepare tail called by func_00456550: picks up to
-// three string ids from field_7C/field_78 (jump table, case bodies in retail's block order), builds the 2..5 text
-// objects (layers field_8 + D_004D34E8[k], as func_00456470's Release loop), caches the second/third object's pos/size
-// at +0x28/+0x38 (4-byte float pairs, lwc1/swc1 [C]), marks the two layers and zeroes every object's alpha.
-// Prototypes of func_003D0710 / func_003824D0 as the proven B3HelpBar/B3Heading units. Types/fields [G].
-// Open (12 changed): retail loads x then y of each cached pair and stores x then y with x in $f1; every source order
-// gives either the registers or the store order, not both (sreg run: no lever).
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dScene.h"
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dFont.h"
 #include "b3/gamesource/Menu/DebugMenu/B3MenuPageManager.h"
@@ -46,7 +33,6 @@ extern "C" void func_003D0710(CGt2dObject *obj, const CGtV2d &pos, const CGtV2d 
 extern "C" void func_003824D0(CGt2dObject *obj, const CGtV2d &a, const CGtV2d &b,
                               float c, CGtV4d d, CGtV4d e, const unsigned short *text,
                               int f, float g, float h);
-struct UnkStruct_00455F60_v2 { float x; float y; };
 struct UnkStruct_00455F60 {
     unsigned char pad_0[0x8];
     short field_8;
@@ -54,8 +40,8 @@ struct UnkStruct_00455F60 {
     CGt2dObject *field_C[5];
     unsigned char field_20[5];
     unsigned char pad_25[3];
-    UnkStruct_00455F60_v2 field_28[2];
-    UnkStruct_00455F60_v2 field_38[2];
+    CGtV2d field_28[2];
+    CGtV2d field_38[2];
     unsigned char pad_48[0x30];
     int field_78;
     int field_7C;
@@ -118,15 +104,15 @@ extern "C" void func_00455F60(UnkStruct_00455F60 *self)
     t = func_00271A00(&D_0051BA44, a);
     func_003D0710(self->field_C[1], D_004D3420, CGtV2d(0.5f, 0.5f), mgr->field_110, 1, 1, 0,
                   D_00665ED0.pFont, 24.0f, 3.402823466e+38f, t, 0);
-    { float x = self->field_C[1]->Pos().X(); float y = self->field_C[1]->Pos().Y(); self->field_28[0].y = y; self->field_28[0].x = x; }
-    { float x = self->field_C[1]->Size().X(); float y = self->field_C[1]->Size().Y(); self->field_38[0].y = y; self->field_38[0].x = x; }
+    self->field_28[0] = self->field_C[1]->Pos();
+    self->field_38[0] = self->field_C[1]->Size();
     if (b != 0xFA5) {
         self->field_C[2] = scene->ConstructObject(self->field_8 + D_004D34EA[0], root);
         t = func_00271A00(&D_0051BA44, b);
         func_003D0710(self->field_C[2], D_004D3420 + D_004D3428, CGtV2d(0.5f, 0.5f), mgr->field_110, 1, 1, 0,
                       D_00665ED0.pFont, 24.0f, 3.402823466e+38f, t, 0);
-        { float x = self->field_C[2]->Pos().X(); float y = self->field_C[2]->Pos().Y(); self->field_28[1].y = y; self->field_28[1].x = x; }
-        { float x = self->field_C[2]->Size().X(); float y = self->field_C[2]->Size().Y(); self->field_38[1].y = y; self->field_38[1].x = x; }
+        self->field_28[1] = self->field_C[2]->Pos();
+        self->field_38[1] = self->field_C[2]->Size();
     }
     if (c != 0xFA5) {
         self->field_C[4] = scene->ConstructObject(self->field_8 + D_004D34EC[0], root);

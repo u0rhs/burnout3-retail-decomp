@@ -1,15 +1,8 @@
-// NONMATCHING: func_00376A60 -- retail 319 / ours 319 instructions, 2 in changed runs
-// a150: LOGIC+LAYOUT EXACT (319/319 instrs, all calls/jumps right). 5 instrs differ: scheduling of the per-row base-pointer setup (retail: rowC sq spill, 'sll v0,s3,5', then 'addu s7' for rowB; ours puts addu s7 + sq earlier). Tried 24 permutations of the rowA..D declarations, lobby/col/buf positions, const/non-const: stays 5. Shape: entry-jump row loop (goto test), else-if chain per column (not a switch), if(n<=0){empty;return false}else{main}, n is int, row structs with pad then arrays. | mwperm: 5 -> 2 (+'col = 0;') | near5: 24 rowA..D declaration permutations and moving rowB/rowD/rowC among buf/col/lobby lines: best stays 2.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 struct UnkStruct_00376A60_s { unsigned short field_0; unsigned short field_2; };
 struct UnkStruct_00376A60_fn { void * field_0; void * field_4; int field_8; };
-struct UnkStruct_00376A60_rA { unsigned char pad_0[0xD38]; UnkStruct_00376A60_fn cols[5]; };
-struct UnkStruct_00376A60_rB { unsigned char pad_0[0xB10]; unsigned short * txt[5]; };
-struct UnkStruct_00376A60_rD { unsigned char pad_0[0xBA0]; unsigned long id; int field_8; };
+struct UnkStruct_00376A60_cell { unsigned char pad_0[0x40]; u_long128 field_40; };
+struct UnkStruct_00376A60_id { unsigned long field_0; int field_8; unsigned char pad_C[0x14]; };
 struct UnkStruct_00376A60 {
     unsigned char pad_0[0xEDC];
     UnkStruct_00376A60_s field_EDC;
@@ -17,6 +10,11 @@ struct UnkStruct_00376A60 {
     signed char field_F04;
     unsigned char field_F05;
 };
+// [G] table views of self, indexed [row][column]
+struct UnkStruct_00376A60_t0 { UnkStruct_00376A60_cell field_0[7][5]; };
+struct UnkStruct_00376A60_t1 { unsigned char pad_0[0xB10]; unsigned short * field_B10[7][5]; };
+struct UnkStruct_00376A60_t2 { unsigned char pad_0[0xBA0]; UnkStruct_00376A60_id field_BA0[7]; };
+struct UnkStruct_00376A60_t3 { unsigned char pad_0[0xD38]; UnkStruct_00376A60_fn field_D38[7][5]; };
 class CGtLobbyPS2DirtySock {
 public:
     int GetRankingData(int, int, char*, int);
@@ -81,38 +79,29 @@ extern "C" bool func_00376A60(UnkStruct_00376A60 * self, int rank)
         return false;
     } else {
         int n = (int)a150_zx(a150_min(5, D_01E3CD44.GetNumberRankRecords()));
-        int row = 2;
-        goto test;
-    body:
-        {
-            UnkStruct_00376A60_rB * const rowB = (UnkStruct_00376A60_rB *)((char *)self + row * 20);
-            char * const rowC = (char *)self + row * 400;
-            UnkStruct_00376A60_rA * const rowA = (UnkStruct_00376A60_rA *)((char *)self + row * 60);
-            UnkStruct_00376A60_rD * const rowD = (UnkStruct_00376A60_rD *)((char *)self + row * 32);
+        for (int row = 2; row < n + 2; row++, rank++) {
             char buf[0x20];
-            int col = 0;
-            CGtLobbyPS2DirtySock * const lobby = &D_01E3CD44;
-            col = 0;
-            do {
+            for (int col = 0; col < 5; col++) {
+                CGtLobbyPS2DirtySock * lobby = &D_01E3CD44;
                 if (col == 0) {
                     lobby->GetRankingData(rank, 0, buf, 0x20);
                     if (strcmp(buf, (const char *)&D_004C9028) == 0) {
-                        for (int c = 0; c < 5; c++) *(u_long128 *)(rowC + c * 80 + 0x40) = mgr->field_20;
+                        for (int c = 0; c < 5; c++) ((UnkStruct_00376A60_t0 *)self)->field_0[row][c].field_40 = mgr->field_20;
                     } else {
-                        for (int c = 0; c < 5; c++) *(u_long128 *)(rowC + c * 80 + 0x40) = mgr->field_0;
+                        for (int c = 0; c < 5; c++) ((UnkStruct_00376A60_t0 *)self)->field_0[row][c].field_40 = mgr->field_0;
                     }
-                    ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(buf, rowB->txt[col], 0x20);
-                    rowA->cols[col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
-                    rowA->cols[col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
+                    ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(buf, ((UnkStruct_00376A60_t1 *)self)->field_B10[row][col], 0x20);
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
                 } else if (col == 1) {
-                    func_00376880(self, rank, rowB->txt[col], self->field_F04);
-                    rowA->cols[col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
-                    rowA->cols[col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
+                    func_00376880(self, rank, ((UnkStruct_00376A60_t1 *)self)->field_B10[row][col], self->field_F04);
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
                 } else if (col == 2) {
                     lobby->GetRankingData(rank, -3, buf, 0x20);
-                    ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(buf, rowB->txt[col], 0x20);
-                    rowA->cols[col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
-                    rowA->cols[col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
+                    ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(buf, ((UnkStruct_00376A60_t1 *)self)->field_B10[row][col], 0x20);
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
                 } else if (col == 3) {
                     if (self->field_F04 == 3) {
                         lobby->GetRankingData(rank, 5, buf, 0x20);
@@ -121,31 +110,24 @@ extern "C" bool func_00376A60(UnkStruct_00376A60 * self, int rank)
                     } else {
                         lobby->GetRankingData(rank, 4, buf, 0x20);
                     }
-                    ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(buf, rowB->txt[col], 0x20);
-                    rowA->cols[col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
-                    rowA->cols[col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
+                    ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(buf, ((UnkStruct_00376A60_t1 *)self)->field_B10[row][col], 0x20);
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_0 = (void *)&RenderText__16CGt2dObjectTableFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPUsRC10CGt2dFramePCv;
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_4 = (void *)&GetTextSize__16CGt2dObjectTableFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
                 } else if (col == 4) {
-                    rowD->field_8 = 0;
-                    void ** p1 = &rowA->cols[col].field_0;
-                    *p1 = 0;
-                    void ** p2 = &rowA->cols[col].field_4;
-                    *p2 = 0;
+                    ((UnkStruct_00376A60_t2 *)self)->field_BA0[row].field_8 = 0;
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_0 = 0;
+                    ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_4 = 0;
                     if (lobby->GetRankingData(rank, 3, buf, 0x20) == 2) {
                         int v = atoi(buf);
                         if (v >= 0 && v < 0x43) {
-                            rowD->id = GetRaceVehicleGtID__23CB3HardCodedVehicleListFi(v);
-                            *p1 = (void *)&func_0033F620;
-                            *p2 = (void *)&GetCarIconSize__17CB3TableComponentFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
+                            ((UnkStruct_00376A60_t2 *)self)->field_BA0[row].field_0 = GetRaceVehicleGtID__23CB3HardCodedVehicleListFi(v);
+                            ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_0 = (void *)&func_0033F620;
+                            ((UnkStruct_00376A60_t3 *)self)->field_D38[row][col].field_4 = (void *)&GetCarIconSize__17CB3TableComponentFPQ29GtMathPs26CGtV2dRC10CGt2dFramePCv;
                         }
                     }
                 }
-                col++;
-            } while (col < 5);
-            row++;
-            rank++;
+            }
         }
-    test:
-        if (row < n + 2) goto body;
         RecalculateSize__17CB3TableComponentFv(&D_01E8D450);
         if (self->field_EDC.field_0 >= n) {
             self->field_EDC.field_0 = self->field_EDC.field_0 - 1;
@@ -162,5 +144,3 @@ extern "C" bool func_00376A60(UnkStruct_00376A60 * self, int rank)
         return true;
     }
 }
-
-

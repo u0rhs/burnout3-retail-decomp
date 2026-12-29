@@ -4756,3 +4756,10 @@
 0x433C80,0x738,1,func_00433C80,src/b3/_unclassified/func_00433C80.cpp
 0x467FE0,0x3B8,1,func_00467FE0,src/b3/_unclassified/func_00467FE0.cpp
 0x4556D0,0x424,1,func_004556D0,src/b3/_unclassified/func_004556D0.cpp
+0x39DE20,0x7D0,1,func_0039DE20,src/b3/_unclassified/func_0039DE20.cpp
+0x376A60,0x4FC,1,func_00376A60,src/b3/_unclassified/func_00376A60.cpp
+0x30BB70,0x2A4,1,RequestOnlineGameMode__14CB3MenuChoicesFv,src/b3/_unclassified/RequestOnlineGameMode__14CB3MenuChoicesFv.cpp
+0x3F8040,0x538,1,func_003F8040,src/b3/_unclassified/func_003F8040.cpp
+0x455F60,0x504,1,func_00455F60,src/b3/_unclassified/func_00455F60.cpp
+0x1A12B0,0x664,1,Prepare__13CB3HUDManagerFv,src/b3/_unclassified/Prepare__13CB3HUDManagerFv.cpp
+0x315940,0x3A0,1,UpdateNATData__18CB3OnlineLobbyPageFv,src/b3/_unclassified/UpdateNATData__18CB3OnlineLobbyPageFv.cpp
