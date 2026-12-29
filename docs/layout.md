@@ -5080,3 +5080,10 @@ evidence is per function; the folder evidence is Revenge's file of the same name
 | `src/b3/_unclassified/func_004DD410.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/func_004DD580.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/func_004DD6E0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D5C40.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DB400.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DA310.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DAF00.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DCD10.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D6190.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DD270.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |

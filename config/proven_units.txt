@@ -4817,3 +4817,10 @@
 0x4DD410,0x16C,1,func_004DD410,src/b3/_unclassified/func_004DD410.cpp
 0x4DD580,0xE8,1,func_004DD580,src/b3/_unclassified/func_004DD580.cpp
 0x4DD6E0,0xD0,1,func_004DD6E0,src/b3/_unclassified/func_004DD6E0.cpp
+0x4D5C40,0x138,1,func_004D5C40,src/b3/_unclassified/func_004D5C40.cpp
+0x4DB400,0x88,1,func_004DB400,src/b3/_unclassified/func_004DB400.cpp
+0x4DA310,0x8C,1,func_004DA310,src/b3/_unclassified/func_004DA310.cpp
+0x4DAF00,0xA0,1,func_004DAF00,src/b3/_unclassified/func_004DAF00.cpp
+0x4DCD10,0x184,1,func_004DCD10,src/b3/_unclassified/func_004DCD10.cpp
+0x4D6190,0x994,1,func_004D6190,src/b3/_unclassified/func_004D6190.cpp
+0x4DD270,0xE8,1,func_004DD270,src/b3/_unclassified/func_004DD270.cpp
