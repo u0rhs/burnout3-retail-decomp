@@ -4794,3 +4794,7 @@ cp build/mw/LaneIsUndesirable__11CB3AITargetCFPC9CB3AILaneUsUs.o build/assembly/
 cp build/mw/SortFree__15CGtFreeListPoolFv.o build/assembly/asm/b3/_unclassified/SortFree__15CGtFreeListPoolFv.o
 cp build/mw/Construct__15CGtFreeListPoolFUiUiUiPCvPvUi.o build/assembly/asm/b3/_unclassified/Construct__15CGtFreeListPoolFUiUiUiPCvPvUi.o
 cp build/mw/func_00366980.o build/assembly/asm/b3/_unclassified/func_00366980.o
+cp build/mw/func_002FB890.o build/assembly/asm/b3/_unclassified/func_002FB890.o
+cp build/mw/func_001364B0.o build/assembly/asm/b3/_unclassified/func_001364B0.o
+cp build/mw/func_0013B820.o build/assembly/asm/b3/_unclassified/func_0013B820.o
+cp build/mw/func_00138D60.o build/assembly/asm/b3/_unclassified/func_00138D60.o

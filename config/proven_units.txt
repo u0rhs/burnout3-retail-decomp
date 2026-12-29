@@ -4866,3 +4866,7 @@
 0x2B6E20,0x98,1,SortFree__15CGtFreeListPoolFv,src/b3/_unclassified/SortFree__15CGtFreeListPoolFv.cpp
 0x2B6EF0,0xF8,1,Construct__15CGtFreeListPoolFUiUiUiPCvPvUi,src/b3/_unclassified/Construct__15CGtFreeListPoolFUiUiUiPCvPvUi.cpp
 0x366980,0x6B4,1,func_00366980,src/b3/_unclassified/func_00366980.cpp
+0x2FB890,0x298,1,func_002FB890,src/b3/_unclassified/func_002FB890.cpp
+0x1364B0,0x948,1,func_001364B0,src/b3/_unclassified/func_001364B0.cpp
+0x13B820,0x944,1,func_0013B820,src/b3/_unclassified/func_0013B820.cpp
+0x138D60,0xA28,1,func_00138D60,src/b3/_unclassified/func_00138D60.cpp

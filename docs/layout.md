@@ -5129,3 +5129,7 @@ evidence is per function; the folder evidence is Revenge's file of the same name
 | `src/b3/_unclassified/SortFree__15CGtFreeListPoolFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
 | `src/b3/_unclassified/Construct__15CGtFreeListPoolFUiUiUiPCvPvUi.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
 | `src/b3/_unclassified/func_00366980.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_002FB890.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_001364B0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_0013B820.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_00138D60.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |

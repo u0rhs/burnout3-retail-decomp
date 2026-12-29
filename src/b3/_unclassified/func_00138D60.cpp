@@ -1,13 +1,3 @@
-// NONMATCHING: func_00138D60 -- retail 650 / ours 650 instructions, 276 in changed runs
-// a100: 650/650 instrs, 276 changed, all inside the memberwise gCalculatedData 0x0..0x113 restore from +0x3F0 (0x258-0x690): register allocation/scheduling (retail reuses t3/t4 so field_4's load waits for the third byte store and runs one load ahead; ours loads field_4 first into t2). Unlock-state restore, profile loops and inlined func_00139F20 tail match. Tried: struct assign vs explicit field copies, nested 20-byte records, separate bytes, one container object for D_0051BFA0+gCalculatedData (worse).
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// D_0051BFA0 is one unlock-state object [L]: func_0013C4B0 clears exactly these arrays (67, 20, 73, 100, 36, 10, 10,
-// 20, 10, 5, 3 bytes) and func_0013C400(&D_0051BFA0) reaches gCalculatedData at +0x164 [C: 0x51BFA0 + 0x164 = 0x51C104].
-// gCalculatedData+0x11C (= D_0051BFA0+0x280) holds a copy of it. Each array is copied as a char-array struct (a90),
-// the 67-byte head with the memcpy intrinsic (a100: the lq loop + lh/lbu tail through the advanced pointers).
 struct UnkStruct_0051BFA0_43 { signed char b[20]; };
 struct UnkStruct_0051BFA0_57 { signed char b[73]; };
 struct UnkStruct_0051BFA0_A0 { signed char b[100]; };
@@ -29,6 +19,7 @@ struct UnkStruct_0051BFA0_ud {
     UnkStruct_0051BFA0_15A field_15A;
     UnkStruct_0051BFA0_15F field_15F;
 };
+struct UnkStruct_f4 { float field_0[4]; };
 struct UnkStruct_gCalculatedData_hd {
     int field_0;
     int field_4;
@@ -46,57 +37,27 @@ struct UnkStruct_gCalculatedData_hd {
     int field_34;
     int field_38;
     int field_3C;
-    float field_40;
-    float field_44;
-    float field_48;
-    float field_4C;
+    UnkStruct_f4 field_40;
     int field_50;
-    float field_54;
-    float field_58;
-    float field_5C;
-    float field_60;
+    UnkStruct_f4 field_54;
     int field_64;
-    float field_68;
-    float field_6C;
-    float field_70;
-    float field_74;
+    UnkStruct_f4 field_68;
     int field_78;
-    float field_7C;
-    float field_80;
-    float field_84;
-    float field_88;
+    UnkStruct_f4 field_7C;
     int field_8C;
     int field_90;
     int field_94;
-    float field_98;
-    float field_9C;
-    float field_A0;
-    float field_A4;
+    UnkStruct_f4 field_98;
     int field_A8;
-    float field_AC;
-    float field_B0;
-    float field_B4;
-    float field_B8;
+    UnkStruct_f4 field_AC;
     int field_BC;
-    float field_C0;
-    float field_C4;
-    float field_C8;
-    float field_CC;
+    UnkStruct_f4 field_C0;
     int field_D0;
-    float field_D4;
-    float field_D8;
-    float field_DC;
-    float field_E0;
+    UnkStruct_f4 field_D4;
     int field_E4;
-    float field_E8;
-    float field_EC;
-    float field_F0;
-    float field_F4;
+    UnkStruct_f4 field_E8;
     int field_F8;
-    float field_FC;
-    float field_100;
-    float field_104;
-    float field_108;
+    UnkStruct_f4 field_FC;
     int field_10C;
     int field_110;
 };
