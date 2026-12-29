@@ -1,18 +1,3 @@
-// NONMATCHING: func_00445310 -- retail 133 / ours 131 instructions, 2 in changed runs
-// near8: sibling func_003C96F0 shape (Back 'goto r', f330 'if (!F) goto r', trailing return + r: return) -> 2 off: one separate 'b exit; nop' relay block for the f330-true path is missing (MWCC merges it with the Down-false return; dead-assignment/empty-block/extra-label forms all merged or dropped the test)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: func_00445310 -- retail 133 / ours 129 instructions, 4 in changed runs
-// a251: sibling of func_003C96F0 (same menu update + extra func_0022CC60 branch); same 4 off: missing 'beqz exit' + dead 'b exit' after final Down/func_00319330 empty-then
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// func_00445310 -- tiny-function batch (tools/tiny_batch.py, lifted).
-// Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
-// _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
-// widths); `self` is whatever a0 points to.
-
 enum EB3MenuFlowFSMEvents {};
 
 class CB3InputManager;
@@ -28,7 +13,6 @@ public:
     int GetMenuBack(signed char);
     int GetMenuUp(signed char);
     int GetMenuDown(signed char);
-
     unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
 };
 
@@ -80,48 +64,49 @@ extern "C" int func_00319330(void *);
 extern "C" int func_00319360(void *);
 
 // 0x003C96F0
+static inline void inl_pv965(int pv899, UnkStruct_00445310 * self)
+{
+    if (!(0 == (self->field_4C) || 0 == (self->field_42[pv899]))) return;
+
+            self->field_8 = pv899;
+            StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)0, 0);
+}
 extern "C" void func_00445310(UnkStruct_00445310 * self)
 {
-    int r0 = func_0022D1E0(&D_004F50C0);
-    if ((((signed char)r0) < 2) != self->field_4C) {
-        self->field_4C = (((signed char)r0) < 2);
+    int i;
+    int pv246;
+    pv246 = func_0022D1E0(&D_004F50C0);
+    if ((((signed char)pv246) < 2) != self->field_4C) {
+        self->field_4C = (((signed char)pv246) < 2);
+
+        int i;
         for (int i = 0; (i < self->field_4); i++) {
-            unsigned char t0 = self->field_42[i];
+            const unsigned char t0 = self->field_42[i];
             if (t0 != 0) {
                 int v1 = self->field_4C != 0;
                 if (v1) v1 = t0 != 0;
                 if (!v1) v1 = self->field_38[i] != 0;
-                SetItemEnabled__19CB3VSelectComponentFib(&D_01E89544, i, (v1 ^ 1));
+                { SetItemEnabled__19CB3VSelectComponentFib(&D_01E89544, i, (v1 ^ 1)); }
             }
         }
     }
-    if (D_01E90424.field_0 == 5) {
-        if (func_0022CC60(&D_004F50C0, 0) != 0) {
+
+    if (!(D_01E90424.field_0 == 5)) return;
+
+        if (0 != (func_0022CC60(&D_004F50C0, 0))) {
             StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)62, 0);
             return;
         }
-        if (D_004F50C0.GetMenuConfirm(0) == 0) {
-            if (D_004F50C0.GetMenuBack(0) != 0) {
-                StartLeadOutFore__18CB3MenuPageManagerF20EB3MenuFlowFSMEventsb(&D_01E90240, (EB3MenuFlowFSMEvents)3, 0);
-                goto r;
-            }
-            if (D_004F50C0.GetMenuUp(0) != 0 && func_00319360(((char *)self + 0x4E)) != 0) {
-                return;
-            }
-            if (D_004F50C0.GetMenuDown(0) != 0) {
-                if (!(func_00319330(((char *)self + 0x4E)) != 0)) goto r;
-            }
-            return;
-        r:
-            return;
+    if (D_004F50C0.GetMenuConfirm(0) != 0) {
+        const int k = self->field_4E;
+        if (self->field_58[k].field_0 == 0) {
+            inl_pv965(k, self);
         }
-        int t1 = self->field_4E;
-        if (self->field_58[t1].field_0 != 0) {
-            return;
-        }
-        if (self->field_4C == 0 || self->field_42[t1] == 0) {
-            self->field_8 = t1;
-            StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)0, 0);
-        }
+        return;
     }
+    if (D_004F50C0.GetMenuBack(0) != 0) {
+        StartLeadOutFore__18CB3MenuPageManagerF20EB3MenuFlowFSMEventsb(&D_01E90240, (EB3MenuFlowFSMEvents)3, 0);
+        return;
+    }
+    if ((D_004F50C0.GetMenuUp(0) != 0 && func_00319360((char *)self + 0x4E) != 0) || (D_004F50C0.GetMenuDown(0) != 0 && func_00319330((char *)self + 0x4E) != 0)) { return; }
 }

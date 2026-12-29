@@ -4764,3 +4764,11 @@ cp build/mw/BeginRender__16CB3TrailRendererFv.o build/assembly/asm/b3/_unclassif
 cp build/mw/CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi.o build/assembly/asm/b3/_unclassified/CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi.o
 cp build/mw/FindStageIDFromProgressionIndex__10CB3ProfileFi.o build/assembly/asm/b3/_unclassified/FindStageIDFromProgressionIndex__10CB3ProfileFi.o
 cp build/mw/ezNetCnfGetProperties.o build/assembly/asm/b3/_unclassified/ezNetCnfGetProperties.o
+cp build/mw/func_003A5A00.o build/assembly/asm/b3/_unclassified/func_003A5A00.o
+cp build/mw/SetupTable__26CB3OnlineOptimatchMenuPageFv.o build/assembly/asm/b3/_unclassified/SetupTable__26CB3OnlineOptimatchMenuPageFv.o
+cp build/mw/SetupTable__21CB3OnlineJoinGamePageFv.o build/assembly/asm/b3/_unclassified/SetupTable__21CB3OnlineJoinGamePageFv.o
+cp build/mw/func_003F7AE0.o build/assembly/asm/b3/_unclassified/func_003F7AE0.o
+cp build/mw/func_00432AB0.o build/assembly/asm/b3/_unclassified/func_00432AB0.o
+cp build/mw/func_00468850.o build/assembly/asm/b3/_unclassified/func_00468850.o
+cp build/mw/func_003C96F0.o build/assembly/asm/b3/_unclassified/func_003C96F0.o
+cp build/mw/func_00445310.o build/assembly/asm/b3/_unclassified/func_00445310.o

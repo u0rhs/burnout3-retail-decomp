@@ -4836,3 +4836,11 @@
 0x2649D0,0x254,1,CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi,src/b3/_unclassified/CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi.cpp
 0x13B770,0xAC,1,FindStageIDFromProgressionIndex__10CB3ProfileFi,src/b3/_unclassified/FindStageIDFromProgressionIndex__10CB3ProfileFi.cpp
 0x345520,0x134,1,ezNetCnfGetProperties,src/b3/_unclassified/ezNetCnfGetProperties.cpp
+0x3A5A00,0x25C,1,func_003A5A00,src/b3/_unclassified/func_003A5A00.cpp
+0x37A500,0x404,1,SetupTable__26CB3OnlineOptimatchMenuPageFv,src/b3/_unclassified/SetupTable__26CB3OnlineOptimatchMenuPageFv.cpp
+0x327AF0,0x404,1,SetupTable__21CB3OnlineJoinGamePageFv,src/b3/_unclassified/SetupTable__21CB3OnlineJoinGamePageFv.cpp
+0x3F7AE0,0x560,1,func_003F7AE0,src/b3/_unclassified/func_003F7AE0.cpp
+0x432AB0,0x774,1,func_00432AB0,src/b3/_unclassified/func_00432AB0.cpp
+0x468850,0x440,1,func_00468850,src/b3/_unclassified/func_00468850.cpp
+0x3C96F0,0x1E0,1,func_003C96F0,src/b3/_unclassified/func_003C96F0.cpp
+0x445310,0x214,1,func_00445310,src/b3/_unclassified/func_00445310.cpp

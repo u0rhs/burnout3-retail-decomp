@@ -1,10 +1,3 @@
-// NONMATCHING: func_003F7AE0 -- retail 344 / ours 342 instructions, 32 in changed runs
-// 342/344, 32 changed: logic/layout/frame/slots exact; remaining = i/menu s1/s2 swap (retail menu s1,i s2; no decl-order/permutation/const/scoped fix works, 120 perms tried) and idx-first addu in flag branch + one nop; 5 vfunc_EC out-slots follow source order (flag site, flag loop2, B-site(mode0), A-site(mode1), loop2); loop2 written twice, not an inline; no-pad entry struct (pad_2A removed to avoid padding copy)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// func_003F7AE0 -- race-results entry collection (sibling of func_003F8040 AddRaceTimes) [G]
 #include "b3/_unclassified/B3NetworkManager.h"
 
 struct UnkStruct_3F7AE0_s3 {
@@ -150,16 +143,18 @@ extern "C" int GetMyPlayerID__23CGtNetworkPlayerManagerCFv(void *);
 extern "C" void func_003F7AE0(UnkStruct_3F7AE0_self * self, UnkStruct_3F7AE0_page * page, int flag)
 {
     UnkStruct_3F7AE0_s3 * s3;
-    UnkStruct_3F7AE0_menu * menu = D_0051BA88.field_0->field_1B4;
     int i;
     int n;
+    UnkStruct_3F7AE0_menu * menu = D_0051BA88.field_0->field_1B4;
     UnkStruct_3F7AE0_e e;
     if (flag != 0) {
         UnkStruct_3F7AE0_pl * const pl = &D_0064D3B0;
+        int idx = pl->field_19AC;
         s3 = &pl->field_16C0;
         int a1 = s3->field_8 != 0;
-        unsigned char * s0 = &self->field_18[pl->field_19AC];
-        if (a1 != 0 && *s0 == 0) {
+        if (a1 != 0) {
+          unsigned char * s0 = (unsigned char *)((int)idx + (int)self) + 0x18;
+          if (*s0 == 0) {
             int out;
             func_00272DD0(&e, s3);
             menu->vfunc_EC(GetMyPlayerID__23CGtNetworkPlayerManagerCFv(&D_01E32AE0), s3, &out);
@@ -168,8 +163,9 @@ extern "C" void func_003F7AE0(UnkStruct_3F7AE0_self * self, UnkStruct_3F7AE0_pag
             e.field_30 = menu->vfunc_F0();
             page->vfunc_10(&e);
             *s0 = 1;
+          }
         }
-        for (i = 0; i < D_01E32B08.field_0; i++) {
+        for (int i = 0; i < D_01E32B08.field_0; i++) {
             void * pl = func_002366D0(&D_01E32AE0, i);
             if (pl != 0) {
                 UnkStruct_3F7AE0_rec * rec = (UnkStruct_3F7AE0_rec *)D_01E32AE0.GetPlayerRecordByID(func_0022FBB0(pl));
@@ -183,7 +179,6 @@ extern "C" void func_003F7AE0(UnkStruct_3F7AE0_self * self, UnkStruct_3F7AE0_pag
                 }
             }
         }
-
     } else {
         n = D_0064D37C.field_0;
         for (i = 0; i < n; i++) {
@@ -191,9 +186,7 @@ extern "C" void func_003F7AE0(UnkStruct_3F7AE0_self * self, UnkStruct_3F7AE0_pag
             int a1 = p->field_16C0.field_8 != 0;
             s3 = &p->field_16C0;
             int mode = p->field_1914;
-            if (mode == 0) {
-                unsigned char * s0 = &self->field_18[i];
-                if (a1 != 0 && *s0 == 0) {
+            if (mode == 0 && a1 != 0 && self->field_18[i] == 0) {
                     int out;
                     UnkStruct_3F7AE0_i * const pg = &D_01E3D558;
                     if (s3->field_3C > 10000.0f) s3->field_3C = s3->field_C;
@@ -203,8 +196,7 @@ extern "C" void func_003F7AE0(UnkStruct_3F7AE0_self * self, UnkStruct_3F7AE0_pag
                     e.field_2C = out;
                     e.field_30 = menu->vfunc_F0();
                     page->vfunc_10(&e);
-                    *s0 = 1;
-                }
+                    self->field_18[i] = 1;
             }
             else if (mode == 1 && a1 != 0) {
                 unsigned char * s0 = &self->field_18[i];
@@ -220,7 +212,7 @@ extern "C" void func_003F7AE0(UnkStruct_3F7AE0_self * self, UnkStruct_3F7AE0_pag
                 }
             }
         }
-        for (i = 0; i < D_01E32B08.field_0; i++) {
+        for (int i = 0; i < D_01E32B08.field_0; i++) {
             void * pl = func_002366D0(&D_01E32AE0, i);
             if (pl != 0) {
                 UnkStruct_3F7AE0_rec * rec = (UnkStruct_3F7AE0_rec *)D_01E32AE0.GetPlayerRecordByID(func_0022FBB0(pl));
@@ -234,6 +226,5 @@ extern "C" void func_003F7AE0(UnkStruct_3F7AE0_self * self, UnkStruct_3F7AE0_pag
                 }
             }
         }
-
     }
 }

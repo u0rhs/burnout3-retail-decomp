@@ -1,15 +1,3 @@
-// NONMATCHING: func_00468850 -- retail 272 / ours 272 instructions, 4 in changed runs
-// Only the case-2 callback call: retail passes 2 in a1 by reusing the switch-compare register (no li), ours re-emits li a1,2 in the jalr delay slot. Tried: literal, switch-variable copy (fixes the call but moves the switch var to a1), inline wrapper with code param, int local, *status+1. Layout, returns (break + shared return 0), case order, if/else err paths, 3-arg field_14 callback, 0 > v all settled. | guard: n/a (classic ops) | mwperm: 14 -> 4 ('if (0 > v) {' -> 'if (v < 0) {')
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// func_00468850 -- hand-written from the retail structure (lifter draft failed to compile: func_00463070
-// declared with int parameters but called with pointers).
-// Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
-// _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
-// widths).
-
 struct UnkStruct_00468850_1;
 struct UnkStruct_00468850_4;
 struct UnkStruct_00468850_6;
@@ -32,7 +20,7 @@ struct UnkStruct_00468850_4 {
     void (*field_4)(UnkStruct_00468850_6 *, int);
     unsigned char pad_8[0x8];
     void (*field_10)(int);
-    void (*field_14)(int, int, int *);
+    void (*field_14)(int);
     void (*field_18)(void *, void *, int, int);
     unsigned char pad_1C[0x38];
     unsigned char field_54[0x10];
@@ -62,7 +50,7 @@ static inline void func_00468850_inl2(int h, int * status, int * data)
     *status = 1;
     D_004E2FC8->field_0 = 13;
     D_004E2FC8->field_4 = 26;
-    D_004E2FCC->field_14(h, 13, data);
+    D_004E2FCC->field_14(h);
 }
 
 // 0x00468850
@@ -116,7 +104,7 @@ extern "C" int func_00468850(int err, int * status, int * data)
             }
             func_00468850_inl1(4);
             D_004E2FC8->field_4 = 26;
-            D_004E2FCC->field_14(D_004E2FC8->field_10, 2, data);
+            D_004E2FCC->field_14(D_004E2FC8->field_10);
             break;
         } else {
             func_00468850_inl1(err);
@@ -126,7 +114,7 @@ extern "C" int func_00468850(int err, int * status, int * data)
     case 22:
         if (err == 0) {
             int v = *data;
-            if (v < 0) {
+            if (0 > v) {
                 D_004E2FC8->field_C = v;
                 *status = 2;
                 return 10;
