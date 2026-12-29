@@ -5005,3 +5005,8 @@ evidence is per function; the folder evidence is Revenge's file of the same name
 | `src/b3/_unclassified/func_003FACC0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/Create__17CB3TrafficVehicleF25ETrafficVehicleCategoriesUc.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
 | `src/b3/_unclassified/Prepare__18CB3OnlineLobbyPageFPc.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/Construct__21CGtSoundStreamManagerFP13RwaSPU2Outputii.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/OnTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/func_00155F00.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_00354FD0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/UpdateCrashingVehicleEffectsPoints__17CB3EffectsManagerFP17CB3VehiclePhysicsRCQ217CB3EffectsManager9CLighting.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |

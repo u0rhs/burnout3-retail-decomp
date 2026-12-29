@@ -1,19 +1,3 @@
-// NONMATCHING: OnTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb -- retail 75 / ours 75 instructions, 5 in changed runs
-// near16: scoped opt_repositioncode off [G] + goto-form out-of-line 2nd AddBurn + 'goto r1' shared return (12 -> 5, 75/75). Left: a (self->field_13F4) / ta (field_1914) swap a0<->a2 only; decl/def-order, char*, const-pun, sreg perm tried
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: OnTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb -- retail 75 / ours 80 instructions, 12 in changed runs
-// a246: lifter draft was garbled (bool return always 1, block struct at +0x10C0 with fields C/5C0/5EC/5F0 fixed the first 50 instrs). Left: horn-blast tail layout (retail keeps redundant ta==1 test after failed ta==0 inner test; a2=1914,a0=ptr) 12 changed, 80 vs 75
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// lifter variant 0
-// CB3Score::OnTradePaint(CB3RaceCarPhysics*,CB3RaceCarPhysics*,float,bool) -- tiny-function batch (tools/tiny_batch.py, lifted).
-// [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3Score.cpp.
-// Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
-// what this function touches; field names are placeholders and every type is [G] (instruction widths).
-
 class CB3RaceCarPhysics;
 enum EAggressiveHornBlashReason {};
 
@@ -57,7 +41,6 @@ public:
     bool OnTradePaint(CB3RaceCarPhysics* p0, CB3RaceCarPhysics* p1, float p2, bool p3);
     int CalculateSlamType(CB3RaceCarPhysics*, CB3RaceCarPhysics*, float);
     static float gmrTradingPaintBurnValue;
-
     unsigned char pad_0[0x13F4];
     UnkStruct_00155910_3 * field_13F4;
 };
@@ -70,6 +53,8 @@ extern "C" void func_00368D20(void *, UnkStruct_00155910_4 *, bool);
 // N182 [G]
 #pragma push
 #pragma opt_repositioncode off
+#pragma push
+#pragma opt_propagation off // [G] N182
 bool CB3Score::OnTradePaint(CB3RaceCarPhysics* p0, CB3RaceCarPhysics* p1, float p2, bool p3)
 {
     UnkStruct_00155910_blk * t0 = (UnkStruct_00155910_blk *)((char *)field_13F4 + 0x10C0);
@@ -95,7 +80,8 @@ back:
                 goto r1;
             }
         }
-        if (ta == 1) {
+        int t2 = ta;
+        if (t2 == 1) {
             if (p0->field_13F4->field_1914 == 0) {
                 DoAggressiveHornBlast__24CB3AIAggressionBehaviourF26EAggressiveHornBlashReason((char *)a + 0x1B60, (EAggressiveHornBlashReason)1);
             }
@@ -107,5 +93,6 @@ burn:
     AddBurn__7CB3BurnFf((char *)t1 + 0xCC, CB3Score::gmrTradingPaintBurnValue);
     goto back;
 }
+#pragma pop
 
 #pragma pop

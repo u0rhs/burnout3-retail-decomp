@@ -1,19 +1,3 @@
-// NONMATCHING: func_00155F00 -- retail 96 / ours 97 instructions, 3 in changed runs
-// 6->3: UnkEnum_00155F00 local with if(==0) v=1 else v=0 gives retail's index diamond; left: retail hoists lui/lw D_0051BA88 above bnez p0 (ours tests first). Moving the load into an inner block fixes that but changes the return-0 block layout (6)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: func_00155F00 -- retail 96 / ours 97 instructions, 6 in changed runs
-// 6 instrs: (1) index 0/1 from p1->field_19AC: retail branches bnez->v=0 / fallthrough b+li 1; every if/else/ternary form is if-converted (sltiu), a one-case switch keeps branches but inverts them. (2) retail hoists lui/lw D_0051BA88 above the bnez p0 test; ours tests p0 first. Tail/layout and swaps match.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// lifter variant 0
-// func_00155F00 -- tiny-function batch (tools/tiny_batch.py, lifted).
-// Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
-// _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
-// widths); `self` is whatever a0 points to.
-
 struct UnkStruct_00155F00;
 struct UnkStruct_00155F00_10;
 struct UnkStruct_00155F00_11;
@@ -202,7 +186,6 @@ struct UnkStruct_00155F00_15 {
     unsigned char field_6;
 };
 
-
 extern UnkStruct_D_0051BA88 D_0051BA88;
 extern UnkStruct_00155F00_7 * D_0064D388[];  // [G] element count unknown
 
@@ -214,9 +197,11 @@ extern "C" int func_00155F00(UnkStruct_00155F00 * self, int p0, UnkStruct_00155F
     UnkEnum_00155F00 v;
     if (p1->field_19AC == 0) v = UnkEnum_00155F00_1; else v = UnkEnum_00155F00_0;
     UnkStruct_00155F00 *o = &D_0064D388[v]->field_16C0;
-    if (D_0051BA88.field_0->field_1B4->vfunc_9C() == 4 && p0 == 0 && D_0051BA88.field_0->field_1B4->field_73 == 0) return 0;
+    int t0 = D_0051BA88.field_0->field_1B4->vfunc_9C();
+    if (t0 == 4) { UnkStruct_00155F00_2 * t1 = D_0051BA88.field_0->field_1B4;
+    if (!p0 && (t1->field_73 == 0)) return 0; }
     if (o->field_8 != 0 && (self->field_95 != 0 || o->field_95 != 0)) {
-    { int t = self->field_84; self->field_84 = o->field_84; o->field_84 = t; } { int t = self->field_90; self->field_90 = o->field_90; o->field_90 = t; } { unsigned char t = self->field_94; self->field_94 = o->field_94; o->field_94 = t; } { int t = self->field_8C; self->field_8C = o->field_8C; o->field_8C = t; } { int t = self->field_98; self->field_98 = o->field_98; o->field_98 = t; } { unsigned char t = self->field_95; self->field_95 = o->field_95; o->field_95 = t; }
+     int t = self->field_84; self->field_84 = o->field_84; o->field_84 = t;  { int t = self->field_90; self->field_90 = o->field_90; o->field_90 = t; } { unsigned char t = self->field_94; self->field_94 = o->field_94; o->field_94 = t; } { int t = self->field_8C; self->field_8C = o->field_8C; o->field_8C = t; } { int t = self->field_98; self->field_98 = o->field_98; o->field_98 = t; } { unsigned char t = self->field_95; self->field_95 = o->field_95; o->field_95 = t; }
         D_0051BA88.field_0->field_1B4->field_6 = 1;
         return 1;
     }

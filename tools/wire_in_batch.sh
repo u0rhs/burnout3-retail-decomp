@@ -4670,3 +4670,8 @@ cp build/mw/func_00450EF0.o build/assembly/asm/b3/_unclassified/func_00450EF0.o
 cp build/mw/func_003FACC0.o build/assembly/asm/b3/_unclassified/func_003FACC0.o
 cp build/mw/Create__17CB3TrafficVehicleF25ETrafficVehicleCategoriesUc.o build/assembly/asm/b3/_unclassified/Create__17CB3TrafficVehicleF25ETrafficVehicleCategoriesUc.o
 cp build/mw/Prepare__18CB3OnlineLobbyPageFPc.o build/assembly/asm/b3/_unclassified/Prepare__18CB3OnlineLobbyPageFPc.o
+cp build/mw/Construct__21CGtSoundStreamManagerFP13RwaSPU2Outputii.o build/assembly/asm/b3/_unclassified/Construct__21CGtSoundStreamManagerFP13RwaSPU2Outputii.o
+cp build/mw/OnTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o build/assembly/asm/b3/_unclassified/OnTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o
+cp build/mw/func_00155F00.o build/assembly/asm/b3/_unclassified/func_00155F00.o
+cp build/mw/func_00354FD0.o build/assembly/asm/b3/_unclassified/func_00354FD0.o
+cp build/mw/UpdateCrashingVehicleEffectsPoints__17CB3EffectsManagerFP17CB3VehiclePhysicsRCQ217CB3EffectsManager9CLighting.o build/assembly/asm/b3/_unclassified/UpdateCrashingVehicleEffectsPoints__17CB3EffectsManagerFP17CB3VehiclePhysicsRCQ217CB3EffectsManager9CLighting.o

@@ -1,9 +1,3 @@
-// NONMATCHING: func_00354FD0 -- retail 72 / ours 72 instructions, 3 in changed runs
-// near14: CGtV2d a with SetX/SetY/SetY(0.75f*a.Y()) (gives retail's addiu v1 pointer store) + .lit4 deg->rad literal: 9 -> 3. Left: else-arm div.s operand registers (a.x reload f1 vs f2, field_74 f2 vs f1). draftAL (2026-11-01): LOGIC FIX -- returns the float of its tail call (func_00353C00 / func_00353E10 both return f0; func_003550F0 uses it as the rig score); the older draft returned void; same 72 instrs, 3 changed
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: [L] reviewed by draftAL against the retail asm: both arms' argument lists (a2 = p0+0x70 also to func_00353C00, which overwrites it: kept for call identity), the float return through f0
-
 #include "b3/GtMathPs2.h"
 using namespace GtMathPs2;
 // func_00354FD0 -- tiny-function batch (tools/tiny_batch.py, lifted).
@@ -78,15 +72,14 @@ extern "C" float func_00354FD0(UnkStruct_00354FD0 * self, UnkStruct_00354FD0_a1 
         a.SetY(0.75f * a.Y());
     } else {
         a.marValues[0] = tanf(0.017453292f * (0.5f * p0->field_B8));
-        a.marValues[1] = 0.75f * (a.marValues[0] / self->field_14->field_30->field_74);
+        a.marValues[1] = 0.75f * (a.marValues[0] / (float)self->field_14->field_30->field_74);
     }
-    ConstructPerspective__17CGtFrustumBuilderFP10CGtFrustumRCQ29GtMathPs212CGtMatrix3x4RCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dff((CGtFrustum*)&fr, ((char *)p0 + 0x40), &a, &b, self->field_14->field_30->field_84, self->field_14->field_30->field_88);
+    ConstructPerspective__17CGtFrustumBuilderFP10CGtFrustumRCQ29GtMathPs212CGtMatrix3x4RCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dff((CGtFrustum*)&fr, (char *)p0 + 0x40, &a, &b, self->field_14->field_30->field_84, self->field_14->field_30->field_88);
     float r;
     if (p2 != 0) {
-        r = func_00353C00(self->field_8, &fr, ((char *)p0 + 0x70));
+        r = func_00353C00(self->field_8, &fr, (char *)p0 + 0x70);
     } else {
-        r = func_00353E10(self->field_8, &fr, ((char *)p0 + 0x70), a.X());
+        r = func_00353E10(self->field_8, &fr, (char *)p0 + 0x70, a.X());
     }
     return r;
 }
-
