@@ -4712,3 +4712,6 @@ cp build/mw/func_0044D400.o build/assembly/asm/b3/_unclassified/func_0044D400.o
 cp build/mw/DynamisePropBody__17CB3PhysicsManagerFP13CB3ActiveBody.o build/assembly/asm/b3/_unclassified/DynamisePropBody__17CB3PhysicsManagerFP13CB3ActiveBody.o
 cp build/mw/func_003BB610.o build/assembly/asm/b3/_unclassified/func_003BB610.o
 cp build/mw/func_003BB460.o build/assembly/asm/b3/_unclassified/func_003BB460.o
+cp build/mw/func_0045D0B0.o build/assembly/asm/b3/_unclassified/func_0045D0B0.o
+cp build/mw/func_00447E50.o build/assembly/asm/b3/_unclassified/func_00447E50.o
+cp build/mw/UpdateCollisionEffects__17CB3EffectsManagerFv.o build/assembly/asm/b3/_unclassified/UpdateCollisionEffects__17CB3EffectsManagerFv.o

@@ -4784,3 +4784,6 @@
 0x1B4530,0x2D4,1,DynamisePropBody__17CB3PhysicsManagerFP13CB3ActiveBody,src/b3/_unclassified/DynamisePropBody__17CB3PhysicsManagerFP13CB3ActiveBody.cpp
 0x3BB610,0x190,1,func_003BB610,src/b3/_unclassified/func_003BB610.cpp
 0x3BB460,0x1B0,1,func_003BB460,src/b3/_unclassified/func_003BB460.cpp
+0x45D0B0,0x2580,1,func_0045D0B0,src/b3/_unclassified/func_0045D0B0.cpp
+0x447E50,0x290,1,func_00447E50,src/b3/_unclassified/func_00447E50.cpp
+0x25CA50,0x30C,1,UpdateCollisionEffects__17CB3EffectsManagerFv,src/b3/_unclassified/UpdateCollisionEffects__17CB3EffectsManagerFv.cpp
