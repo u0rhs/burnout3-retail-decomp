@@ -4804,3 +4804,5 @@ cp build/mw/func_003B9880.o build/assembly/asm/b3/_unclassified/func_003B9880.o
 cp build/mw/func_003FD850.o build/assembly/asm/b3/_unclassified/func_003FD850.o
 cp build/mw/func_003B9B60.o build/assembly/asm/b3/_unclassified/func_003B9B60.o
 cp build/mw/func_003B90E0.o build/assembly/asm/b3/_unclassified/func_003B90E0.o
+cp build/mw/func_003BFEE0.o build/assembly/asm/b3/_unclassified/func_003BFEE0.o
+cp build/mw/func_0043B770.o build/assembly/asm/b3/_unclassified/func_0043B770.o
