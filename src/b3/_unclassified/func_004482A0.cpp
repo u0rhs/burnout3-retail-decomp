@@ -1,13 +1,3 @@
-// NONMATCHING: func_004482A0 -- retail 420 / ours 420 instructions, 28 in changed runs
-// near29: D_004E2F98 / D_004E2FA0 are .sbss CGtV2d statics: 'extern CGtV2d D_x;' + '*(CGtV2d *)&row.field_30 = D_x;' makes the 5-row loop exact (39 -> 28). Left only the two out-of-line title blocks ta/tb: our 'move t0,v0' (ttl) is scheduled first, retail after the pos/anchor setup, which shifts temps (retail t4 = field_88, a0 = 320.0f bits)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: func_004482A0 -- retail 420 / ours 420 instructions, 39 in changed runs
-// a179: 420/420 instrs, 39 changed (all scheduling/float-reg): (1) final 5-iteration loop: retail loads D_004E2F98 into f1 and D_004E2F9C into f0 (first load = f1) before the address arithmetic, ours f0/f1 and address calcs earlier; same for D_004E2FA0/A4 (stores 0x3B0/0x3B4 swapped f1/f0); (2) the two out-of-line title blocks (ta/tb): retail does 'daddu t0,v0' after the pos temp setup and uses t4 for the frame ptr, ours move t0,v0 first. Solved: the A/B/main stack-temp order needs the temps as TOP-DECLARED named CGtV2d locals (pa,aa,pb,ab) declared before the date locals; date/time locals declared d1,d2,d0,hrs,mins,stamp,tm at the top (first declared = highest address); goto ta/tb layout (out-of-line title blocks); col declared before zero.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
 #include "b3/GtMathPs2.h"
 using namespace GtMathPs2;
 struct UnkStruct_004482A0_fr { float field_0; float field_4; };
@@ -80,7 +70,7 @@ extern CGtV2d D_004E2FA0;
 extern int D_00665ED0[4];
 extern "C" UnkStruct_004482A0_prof * func_00420FE0(void *, int);
 extern "C" const unsigned short * func_00271A00(void *, int);
-extern "C" void func_002F9690(void *, const CGtV2d &, const CGtV2d &, const void *, const unsigned short *, void *, int, int, float);
+extern "C" void func_002F9690(void *, const CGtV2d &, float, const CGtV2d &, CGtV4d, const unsigned short *, void *, int, int);
 extern "C" float func_0013A560(unsigned int *, void *);
 extern "C" void func_00436140(UnkStruct_004482A0_time *, unsigned int);
 extern "C" const unsigned short * func_0013B730(void *);
@@ -103,21 +93,25 @@ extern "C" void func_004482A0(UnkStruct_004482A0 *self, int p1)
     int d1, d2, d0, hrs, mins;
     unsigned int stamp;
     UnkStruct_004482A0_time tm;
-    CGtV2d pa, aa, pb, ab;
-    const unsigned short *ttl;
-    const unsigned short *ttl2;
     CGtV4d col;
     CGtV4d zero(0.0f, 0.0f, 0.0f, 0.0f);
     if (D_01E8D45A.field_0 != 0) ((UnkStruct_D_vt *)&D_01E8D450)->vfunc_C();
     col = mgr->field_10;
     UnkStruct_004482A0_prof *prof = func_00420FE0(&D_01ECD520, p1);
     void *cur = D_01E90430.field_0;
-    if (cur == &D_01E96418) goto ta;
-    if (cur == &D_01E96424) goto tb;
-    if (cur == &D_01E96450) goto tb;
-main:
+    if (cur == &D_01E96418) {
+        if (prof->field_49B != 0) {
+            const unsigned short * t = func_00271A00(&D_0051BA44, 0x8C6);func_002F9690(self->field_8C, CGtV2d(320.0f, self->field_F4 / 2.0f + self->field_88->field_4), D_004D30C0.field_0, CGtV2d(0.5f, 0.5f), mgr->field_0, t, self->field_70, 3, 0);
+            return;
+        }
+    } else if (cur == &D_01E96424 || cur == &D_01E96450) {
+        if (prof->field_49B != 0) {
+            const unsigned short * t = func_00271A00(&D_0051BA44, 0x8C6);func_002F9690(self->field_8C, CGtV2d(320.0f, self->field_F4 / 2.0f + self->field_88->field_4), D_004D30C0.field_0, CGtV2d(0.5f, 0.5f), mgr->field_0, t, self->field_70, 3, 0);
+            return;
+        }
+    }
     const unsigned short *title = func_00271A00(&D_0051BA44, 0x8C6);
-    func_002F9690(self->field_8C, CGtV2d(320.0f, self->field_F4 / 2.0f + self->field_88->field_4), CGtV2d(0.5f, 0.5f), &zero, title, self->field_70, 3, 0, D_004D30C0.field_0);
+    func_002F9690(self->field_8C, CGtV2d(320.0f, self->field_F4 / 2.0f + self->field_88->field_4), D_004D30C0.field_0, CGtV2d(0.5f, 0.5f), zero, title, self->field_70, 3, 0);
     self->field_100 = 5;
     self->field_104 = 2;
     self->field_108 = self->field_118;
@@ -193,19 +187,4 @@ main:
     }
     Prepare__17CB3TableComponentFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dPC20CGt2dObjectTableDatabb(&D_01E8D450, CGtV2d(320.0f, self->field_F4 / 2.0f + self->field_88->field_4), CGtV2d(0.5f, 0.5f), CGtV2d(2.0f * (float)m, (float)(n * 5)), &self->field_F8, false, true);
     RecalculateSize__17CB3TableComponentFv(&D_01E8D450);
-    return;
-ta:
-    if (prof->field_49B == 0) goto main;
-    ttl = func_00271A00(&D_0051BA44, 0x8C6);
-    aa.Set(0.5f, 0.5f);
-    pa.Set(320.0f, self->field_F4 / 2.0f + self->field_88->field_4);
-    func_002F9690(self->field_8C, pa, aa, mgr, ttl, self->field_70, 3, 0, D_004D30C0.field_0);
-    return;
-tb:
-    if (prof->field_49B == 0) goto main;
-    ttl2 = func_00271A00(&D_0051BA44, 0x8C6);
-    ab.Set(0.5f, 0.5f);
-    pb.Set(320.0f, self->field_F4 / 2.0f + self->field_88->field_4);
-    func_002F9690(self->field_8C, pb, ab, mgr, ttl2, self->field_70, 3, 0, D_004D30C0.field_0);
 }
-
