@@ -4759,3 +4759,8 @@ cp build/mw/PrepareHardware__7CB3GameFv.o build/assembly/asm/b3/_unclassified/Pr
 cp build/mw/func_002C0DF0.o build/assembly/asm/b3/_unclassified/func_002C0DF0.o
 cp build/mw/func_003D1CA0.o build/assembly/asm/b3/_unclassified/func_003D1CA0.o
 cp build/mw/func_001AB090.o build/assembly/asm/b3/_unclassified/func_001AB090.o
+cp build/mw/func_002E7610.o build/assembly/asm/b3/_unclassified/func_002E7610.o
+cp build/mw/BeginRender__16CB3TrailRendererFv.o build/assembly/asm/b3/_unclassified/BeginRender__16CB3TrailRendererFv.o
+cp build/mw/CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi.o build/assembly/asm/b3/_unclassified/CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi.o
+cp build/mw/FindStageIDFromProgressionIndex__10CB3ProfileFi.o build/assembly/asm/b3/_unclassified/FindStageIDFromProgressionIndex__10CB3ProfileFi.o
+cp build/mw/ezNetCnfGetProperties.o build/assembly/asm/b3/_unclassified/ezNetCnfGetProperties.o

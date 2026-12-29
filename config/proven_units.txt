@@ -4831,3 +4831,8 @@
 0x2C0DF0,0x4B8,1,func_002C0DF0,src/b3/_unclassified/func_002C0DF0.cpp
 0x3D1CA0,0x258,1,func_003D1CA0,src/b3/_unclassified/func_003D1CA0.cpp
 0x1AB090,0x90,1,func_001AB090,src/b3/_unclassified/func_001AB090.cpp
+0x2E7610,0x1F8,1,func_002E7610,src/b3/_unclassified/func_002E7610.cpp
+0x2F38B0,0x1A4,1,BeginRender__16CB3TrailRendererFv,src/b3/_unclassified/BeginRender__16CB3TrailRendererFv.cpp
+0x2649D0,0x254,1,CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi,src/b3/_unclassified/CopyToScreen__8CB3BloomFUiUiUiUiUiUiUiUi.cpp
+0x13B770,0xAC,1,FindStageIDFromProgressionIndex__10CB3ProfileFi,src/b3/_unclassified/FindStageIDFromProgressionIndex__10CB3ProfileFi.cpp
+0x345520,0x134,1,ezNetCnfGetProperties,src/b3/_unclassified/ezNetCnfGetProperties.cpp
