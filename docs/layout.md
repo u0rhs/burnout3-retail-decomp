@@ -5146,3 +5146,4 @@ evidence is per function; the folder evidence is Revenge's file of the same name
 | `src/b3/_unclassified/func_00451950.cpp` | placed + proven 2026-12-30 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/func_00441D70.cpp` | placed + proven 2026-12-30 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/func_003F8C30.cpp` | placed + proven 2026-12-30 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_00466A10.cpp` | placed + proven 2026-12-30 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |

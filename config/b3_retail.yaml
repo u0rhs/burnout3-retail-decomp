@@ -5243,7 +5243,7 @@ segments:
       - [0x366850, asm, b3/_unclassified/func_00466850]
       - [0x366970, asm, b3/_unclassified/func_00466970]
       - [0x3669E0, asm, b3/_unclassified/func_004669E0]
-      - [0x366A10, asm, game/unit_00466A10]
+      - [0x366A10, asm, b3/_unclassified/func_00466A10]
       - [0x366DA0, asm, b3/_unclassified/func_00466DA0]
       - [0x366E70, asm, b3/_unclassified/func_00466E70]
       - [0x366E80, asm, b3/_unclassified/func_00466E80]
