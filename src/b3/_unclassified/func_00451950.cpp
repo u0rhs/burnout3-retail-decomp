@@ -1,18 +1,3 @@
-// NONMATCHING: func_00451950 -- retail 389 / ours 389 instructions, 22 in changed runs
-// near33: 48->22, 389=389. 'float f = 20.0f; f += field_0;' (FP numbering); g += field_0 + z*field_8 (named z, no extra add -> adda/madd); ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi via 'buf = Alloc(); src = x + 4; x = buf; ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(src, buf, 16)'; pos.x as 'g + o' with 'float o = -30.0f'. Left: PrepareCommonData arg scheduling only -- retail stores anchor (1.0/0.5) and pos.y before loading col (lq a0 from s4, sq 0xC0 last); ours loads col (named copy 'col = *pc') first into t0. Passing *pc directly elides the copy (frame -0x10; with an N140 pad 29 off); CGtV4d(*pc) temp adds 6 instrs. NB: the archive's UnkStruct_00451950_pad is a real struct (field_1B4) -- rename it (e.g. _gm) before adding any N140 pad
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-// w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
-
-// NONMATCHING: func_00451950 -- retail 389 / ours 390 instructions, 48 in changed runs
-// a227: 48 off (was 63). N186 fix: the CGtV2d scale result goes through a static inline with a local r (inl2(dst,a,b){CGtV2d r=a/b; dst=r;}) -> frame slots now match retail. left: 20.0f/x0 float reg order, move a1,v0/move s2,v0 order, PrepareCommonData arg scheduling
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// NONMATCHING: func_00451950 -- retail 389 / ours 390 instructions, 63 in changed runs
-// a179: logic complete, 389 vs 390 instrs, 63 changed. Left: frame slot of scale-CGtV2d result temp (retail D8 beside inline local r at D0 below the image temps; ours 0x108 in arg-temp order), f20 20.0f/x0 float reg order (f1/f0), ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi 'move a1,v0; move s2,v0' order, PCD col lq reg (a0 vs t0). s6 is bool np + separate int id; online is int; x uninitialised char* shared by rec/str
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
 #include "b3/GtMathPs2.h"
 using namespace GtMathPs2;
 class CGtNetworkPlayerManager {
@@ -91,6 +76,7 @@ struct UnkStruct_00451950_txt {
     unsigned char pad_10[0x1C];
     int field_2C;
     CGtV2d field_30;
+    inline void func_00451950_inl4(const CGtV2d & pos, const CGtV2d & align, float size, CGtV4d col, void * font, const void * str, const CGtV2d & scale, int n);
 };
 struct UnkStruct_00451950_row {
     UnkStruct_00451950_fr * field_0;
@@ -114,7 +100,7 @@ struct UnkStruct_00451950 {
     int field_1A0[8];
     signed char field_1C0[8];
 };
-extern UnkStruct_D_0051BA88 D_0051BA88;
+
 extern CGtNetworkPlayerManager D_01E32AE0;
 extern "C" void func_00453680(void *, int, int, int);
 extern "C" void *func_002366D0(void *, int);
@@ -127,11 +113,17 @@ struct UnkStruct_D_byte { unsigned char field_0; unsigned char pad_1[0xF]; };
 extern UnkStruct_D_byte D_01E65499;
 extern UnkStruct_D_byte D_01ECDAC9;
 extern int D_01EA4B80[];
-extern int D_0051BA00[];
-extern int D_0051B9E0[];
+
 struct UnkStruct_Pad16 { unsigned char pad_0[0x10]; };
-extern UnkStruct_Pad16 D_0051B988;
-extern UnkStruct_Pad16 D_0051BA44;
+
+union UnkStruct_gg_004EE040 {
+    struct { char p[0x2D948]; UnkStruct_Pad16 m; } u2D948;
+    struct { char p[0x2D9A0]; int m[1]; } u2D9A0;
+    struct { char p[0x2D9C0]; int m[1]; } u2D9C0;
+    struct { char p[0x2DA04]; UnkStruct_Pad16 m; } u2DA04;
+    struct { char p[0x2DA48]; UnkStruct_D_0051BA88 m; } u2DA48;
+};
+extern UnkStruct_gg_004EE040 D_004EE040;
 extern UnkStruct_Pad16 D_01E903E0;
 extern UnkStruct_Pad16 D_01E90438;
 extern CGtV4d D_01E903C0;
@@ -157,29 +149,44 @@ extern "C" int GetMyPlayerID__23CGtNetworkPlayerManagerCFv(void *);
 
 static inline CGtV2d func_00451950_inl1(const CGtV2d &a, const CGtV2d &b)
 {
-    CGtV2d r = a / b;
-    return r;
+    return (a / b);
 }
 static inline void func_00451950_inl2(CGtV2d &dst, const CGtV2d &a, const CGtV2d &b)
 {
-    CGtV2d r = a / b;
+    CGtV2d r;
+    r = a / b;
     dst = r;
 }
-// 0x00451950
+static inline void func_00451950_inl9(UnkStruct_00451950 * self, int j, int k)
+{
+    self->field_180[j] = self->field_1A0[j] - D_004EE040.u2D9A0.m[k];
+}
+static inline float func_00451950_add(float a, float b) { return a + b; }
+static inline void func_00451950_inl3(UnkStruct_00451950_txt * t, const CGtV2d & pos, const CGtV2d & align, float size, CGtV4d col, void * font, const void * str, const CGtV2d * scale, int n)
+{
+    PrepareCommonData__21CGt2dObjectItalicTextFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dfQ29GtMathPs26CGtV4dPC9CGt2dFontPCUsPFRCQ211CGt2dObject16CGt2dObjectSpacePCv_v(t, pos, align, size, col, font, str, (void *)func_00453980);
+    t->field_30 = func_00451950_inl1(*scale, t->field_8);
+    t->field_2C = n;
+}
+inline void UnkStruct_00451950_txt::func_00451950_inl4(const CGtV2d & pos, const CGtV2d & align, float size, CGtV4d col, void * font, const void * str, const CGtV2d & scale, int n)
+{
+    PrepareCommonData__21CGt2dObjectItalicTextFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dfQ29GtMathPs26CGtV4dPC9CGt2dFontPCUsPFRCQ211CGt2dObject16CGt2dObjectSpacePCv_v(this, pos, align, size, col, font, str, (void *)func_00453980);
+    this->field_30 = func_00451950_inl1(scale, this->field_8);
+    this->field_2C = n;
+}
 extern "C" void func_00451950(UnkStruct_00451950 *self, int i, int j, int k)
 {
-    CGtV4d col;
     func_00453680(self, i, 6, 4);
     int online = D_01E65499.field_0;
     bool np = true;
-    int id;
+    float g;
     char *x;
     int s1;
-    if (online != 0) {
-        UnkStruct_00451950_vo *vo = D_0051BA88.field_0->field_1B4;
+    if (online) {
+        UnkStruct_00451950_vo *vo = D_004EE040.u2DA48.m.field_0->field_1B4;
         void *pl = func_002366D0(&D_01E32AE0, k);
         if (pl != 0) {
-            id = func_0022FBB0(pl);
+            int id = func_0022FBB0(pl);
             x = (char *)GetPlayerRecordByID__17CB3NetworkManagerFi(&D_01E32AE0, id);
             if (x == 0) {
                 s1 = D_01EA4B80[k];
@@ -195,26 +202,25 @@ extern "C" void func_00451950(UnkStruct_00451950 *self, int i, int j, int k)
         }
         int *pk = &D_01EA4B80[k];
         self->field_180[j] = *pk;
-        if (s1 != 0) {
-            self->field_1A0[j] = s1;
-        } else {
+        if (!(s1 != 0)) {
             self->field_1A0[j] = self->field_180[j];
+        } else {
+            self->field_1A0[j] = s1;
         }
         *pk = self->field_1A0[j];
     } else {
-        self->field_1C0[j] = func_003C28A0(&D_0051B988, k);
-        self->field_1A0[j] = D_0051BA00[k];
-        self->field_180[j] = self->field_1A0[j] - D_0051B9E0[k];
+        self->field_1C0[j] = func_003C28A0(&D_004EE040.u2D948.m, k);
+        self->field_1A0[j] = D_004EE040.u2D9C0.m[k];
+        func_00451950_inl9(self, j, k);
     }
     func_0044CF90(self, j, 0.0f);
     UnkStruct_00451950_row *e = &self->field_C[i];
     float f = 20.0f;
     f += e->field_0->field_0;
-    e->field_10 = ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E903E0, self->field_8 + 2, e->field_8);
-    const unsigned short *str = (const unsigned short *)func_00271A00(&D_0051BA44, j + 0x260);
-    const CGtV4d * const pc = &D_01E903C0;
+    e->field_10 = ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E903E0, (unsigned int)(self->field_8) + 2, e->field_8);
+    const unsigned short *str = (const unsigned short *)func_00271A00(&D_004EE040.u2DA04.m, 0x260 + j);
+    CGtV4d * const pc = &D_01E903C0;
     func_0033D4E0(e->field_10, CGtV2d(f, 0.0f), CGtV2d(0.0f, 0.5f), 28.0f, pc, (void *)(D_00665ED0[0]), str, &D_004D3130.field_0, 2);
-    float g;
     int sid;
     if (D_01ECDAC9.field_0 != 0) {
         g = 60.0f;
@@ -223,19 +229,20 @@ extern "C" void func_00451950(UnkStruct_00451950 *self, int i, int j, int k)
         sid = k + 0x309;
         g = 60.0f;
     }
-    if (online != 0) {
+    if (online) {
         if (np) {
             x = (char *)&D_0064ED24;
         } else if (x != 0) {
+            char *src;
             char *buf = (char *)AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 16);
-            char *src = x + 4;
+            src = x + 4;
             x = buf;
             ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi(src, buf, 16);
         } else {
-            x = (char *)func_00271A00(&D_0051BA44, 0x26B);
+            x = (char *)func_00271A00(&D_004EE040.u2DA04.m, 0x26B);
         }
     } else {
-        x = (char *)func_00271A00(&D_0051BA44, sid);
+        x = (char *)func_00271A00(&D_004EE040.u2DA04.m, sid);
     }
     str = (const unsigned short *)x;
     float z = 0.0f;
@@ -246,16 +253,12 @@ extern "C" void func_00451950(UnkStruct_00451950 *self, int i, int j, int k)
     if (sub != 0) {
         float g = e->field_0->field_0 + e->field_0->field_8;
         e->field_1C = (UnkStruct_00451950_txt *)ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E903E0, self->field_8 + 2, e->field_8);
-        col = *pc;
         float o = -30.0f;
-        UnkStruct_00451950_txt *t = e->field_1C;
-        PrepareCommonData__21CGt2dObjectItalicTextFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dfQ29GtMathPs26CGtV4dPC9CGt2dFontPCUsPFRCQ211CGt2dObject16CGt2dObjectSpacePCv_v(t, CGtV2d(g + o, 0.0f), CGtV2d(1.0f, 0.5f), 36.0f, col, (void *)(D_00665ED0[0]), sub, (void *)func_00453980);
-        func_00451950_inl2(t->field_30, D_004D3130.field_0, t->field_8);
-        t->field_2C = 0;
+        e->field_1C->func_00451950_inl4(CGtV2d(g + o, 0.0f), CGtV2d(1.0f, 0.5f), 36.0f, *pc, (void *)(D_00665ED0[0]), sub, D_004D3130.field_0, 0);
     }
     if (D_01ECDAC9.field_0 != 0) {
         int k2 = k * 2;
-        e->field_20 = ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E903E0, self->field_8 + 2, e->field_8);
+        e->field_20 = ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E903E0, 2 + (self->field_8), e->field_8);
         Prepare__16CGt2dObjectImageFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2dQ29GtMathPs26CGtV4dP10CGtTextureRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26CGtV2d(e->field_20, CGtV2d(270.0f, 0.0f), CGtV2d(0.5f, 0.5f), CGtV2d(80.0f, 40.0f), D_01E90350, (void *)(D_01EA4738[k2]), &D_01EA4790, &D_01EA4798, D_01EA4758[k2]);
         k = k2 + 1;
     }
