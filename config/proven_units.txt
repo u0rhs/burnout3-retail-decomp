@@ -4874,3 +4874,5 @@
 0x3FD1F0,0x660,1,func_003FD1F0,src/b3/_unclassified/func_003FD1F0.cpp
 0x3B9880,0x2DC,1,func_003B9880,src/b3/_unclassified/func_003B9880.cpp
 0x3FD850,0x4AC,1,func_003FD850,src/b3/_unclassified/func_003FD850.cpp
+0x3B9B60,0x794,1,func_003B9B60,src/b3/_unclassified/func_003B9B60.cpp
+0x3B90E0,0x798,1,func_003B90E0,src/b3/_unclassified/func_003B90E0.cpp
