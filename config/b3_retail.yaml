@@ -4677,7 +4677,7 @@ segments:
       - [0x3216A0, asm, b3/_unclassified/B3MemoryCardController_004216A0]
       - [0x321700, asm, b3/_unclassified/func_00421700]
       - [0x321850, asm, b3/_unclassified/func_00421850]
-      - [0x321AF0, asm, game/unit_00421AF0]
+      - [0x321AF0, asm, b3/_unclassified/func_00421AF0]
       - [0x321E40, asm, b3/_unclassified/func_00421E40]
       - [0x321E50, asm, b3/_unclassified/func_00421E50]
       - [0x321F10, asm, b3/_unclassified/func_00421F10]
