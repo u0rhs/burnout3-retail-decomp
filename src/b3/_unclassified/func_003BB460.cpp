@@ -1,12 +1,3 @@
-// NONMATCHING: func_003BB460 -- retail 108 / ours 108 instructions, 26 in changed runs
-// near25: dlmalloc-faithful malloc_consolidate + malloc_init_state static inline, dlmalloc declaration order (29 same); sreg 2 rounds 26: still a 5-value temp rotation (retail raw-size/nextchunk a1, -2 a2, maxfb a3, unsorted t0, size t1; ours -2 takes a1)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-
-// func_003BB460 -- [L] DNAT: malloc_consolidate(malloc_state*) (research/proto/new_names.csv, high); dlmalloc 2.7 malloc_consolidate / malloc_init_state [G]
-
 struct malloc_chunk {
     unsigned int prev_size;
     unsigned int size;
@@ -33,6 +24,7 @@ struct UnkStruct_003BB460_state {
 
 extern "C" void func_003BC240(void);
 
+#define func_003BB460_unlink(P, BK, FD) { FD = P->fd; BK = P->bk; FD->bk = BK; BK->fd = FD; }
 
 static inline void func_003BB460_inl1(UnkStruct_003BB460_state * av)
 {
@@ -85,14 +77,14 @@ extern "C" void func_003BB460(UnkStruct_003BB460_state * av)
                         prevsize = p->prev_size;
                         size += prevsize;
                         p = (malloc_chunk *)((char *)p + -((long)prevsize));
-                        { fwd = p->fd; bck = p->bk; fwd->bk = bck; bck->fd = fwd; }
+                        func_003BB460_unlink(p, bck, fwd);
                     }
                     if (nextchunk != av->top) {
                         nextinuse = ((malloc_chunk *)((char *)nextchunk + nextsize))->size & 1;
                         nextchunk->size = nextsize;
                         if (!nextinuse) {
+                            func_003BB460_unlink(nextchunk, bck, fwd);
                             size += nextsize;
-                            { fwd = nextchunk->fd; bck = nextchunk->bk; fwd->bk = bck; bck->fd = fwd; }
                         }
                         first_unsorted = unsorted_bin->fd;
                         unsorted_bin->fd = p;
@@ -106,7 +98,7 @@ extern "C" void func_003BB460(UnkStruct_003BB460_state * av)
                         p->size = size | 1;
                         av->top = p;
                     }
-                } while ((p = nextp) != 0);
+                } while ((p = nextp));
             }
         } while (fb++ != maxfb);
     } else {
@@ -114,4 +106,3 @@ extern "C" void func_003BB460(UnkStruct_003BB460_state * av)
         func_003BC240();
     }
 }
-

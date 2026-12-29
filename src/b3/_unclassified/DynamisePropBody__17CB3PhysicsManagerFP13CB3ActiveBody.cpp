@@ -1,10 +1,3 @@
-// NONMATCHING: DynamisePropBody__17CB3PhysicsManagerFP13CB3ActiveBody -- retail 181 / ours 181 instructions, 25 in changed runs
-// draftAO (2026-11-01): parameter typed CB3ActiveBody (the placeholder mangled to a different symbol: archive scored 0); slot array as member field_C3900[16] (0x780 stride), bitmask field_E9220; 181/181, calls identical, only the slot-header schedule (9 instrs) differs | Before: logic recovered, 177 vs 181 instrs: s1/s2 (pe vs best) swap, body-search loop pointer regs (a3/a2/a0 element/state/field ptrs), slot-base fold; callee func_001BE3C0 a1 in path1 = &D_00522660+0x128210+ret*4 element ptr [G]
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: [L] written from the asm (0x1B4530..0x1B4800): every call, branch and store checked; returns 1 on both paths
-
-
 struct UnkStruct_001B4530_pe {
     unsigned short field_0;
     unsigned char field_2;
@@ -91,17 +84,15 @@ int CB3PhysicsManager::DynamisePropBody(CB3ActiveBody * p0)
                 best = k;
             }
         }
-        UnkStruct_001B4530_slot * sl;
+        UnkStruct_001B4530_slot *sl;
         int off = best * 0x780;
         char * sb = (char *)this + off;
-        int n = field_1CB70;
-        sl = (UnkStruct_001B4530_slot *)(sb + 0xC3900);
-        for (int j = 0; j < n; j++) {
-            UnkStruct_001B4530_e * e = (UnkStruct_001B4530_e *)((char *)this + j * 0x30);
+        for (int j = 0; j < field_1CB70; j++) {
+            UnkStruct_001B4530_e * e = (UnkStruct_001B4530_e *)((j * 0x30) + (char *)this);
             signed char * st = &e->field_70;
             if (*st == 6) {
                 void ** pp = &e->field_7C;
-                if (e->field_7C == sl) {
+                if (e->field_7C == (UnkStruct_001B4530_slot *)(sb + 0xC3900)) {
                     e->field_71 = 1;
                     *st = 8;
                     *pp = 0;
@@ -118,7 +109,7 @@ int CB3PhysicsManager::DynamisePropBody(CB3ActiveBody * p0)
         pe->field_3 = 2;
         UnkStruct_001B4530_pe * q = (UnkStruct_001B4530_pe *)(D_00522660 + r * 4 + 0x128210);
         q->field_3 = 1;
-        func_001BE3C0(sl, q, (void *)(p0->field_4), (void *)(p0->field_8));
+        func_001BE3C0(sl, q, (void *)p0->field_4, (void *)p0->field_8);
         p0->field_C = (UnkStruct_001B4530_pe *)sl;
         p0->field_2 = best;
     } else {
@@ -127,10 +118,8 @@ int CB3PhysicsManager::DynamisePropBody(CB3ActiveBody * p0)
         field_E9220 |= bit;
         void * r = DynamiseProp__14CB3PropManagerFP7CB3Prop(&D_0064A854, pe);
         UnkStruct_001B4530_slot * sl = &field_C3900[i];
-        func_001BE3C0(sl, r, (void *)(p0->field_4), (void *)(p0->field_8));
+        func_001BE3C0(sl, r, (void *)p0->field_4, (void *)p0->field_8);
         p0->field_C = (UnkStruct_001B4530_pe *)sl;
     }
     return 1;
 }
-
-

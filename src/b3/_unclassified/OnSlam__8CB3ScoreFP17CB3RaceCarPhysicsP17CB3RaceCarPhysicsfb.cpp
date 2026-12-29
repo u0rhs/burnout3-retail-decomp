@@ -1,17 +1,3 @@
-// NONMATCHING: OnSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb -- retail 225 / ours 225 instructions, 61 in changed runs
-// near35: LOGIC FIX -- retail also stores p3 to s4->field_4CC (sb s0,0x4CC(s4) in the first GetSegmentSizeInBurn delay slot); .lit4 D_004E0D6C -> 2.236936331f. Now 225/225, pure saved-register rotation: retail p3/p1/p0 = s0/s1/s2 and scores s3/s4, ours scores s0/s1 and params s2-s4. Score refs, inline getter, decl/def order, car locals, CSE form tried; the N215 void* lever would need extern-C typed-param change (not done)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: OnSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb -- retail 225 / ours 225 instructions, 66 in changed runs
-// a204: lane3 via ((CGtV4d*)&f)->W() fixes frame (0xC0, 0x90 slot); left: saved-reg order (scores s1/s0 vs retail s4/s3) | classic-op fallback | guard: n/a (classic ops) | mwperm: 78 -> 69 ('s4->field_4CC = p3;' -> '')
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// NONMATCHING: OnSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb -- retail 225 / ours 226 instructions, 76 in changed runs
-// a137: 226 vs 225 instrs; logic/layout right. Left: saved-reg order (retail p3=s0,p1=s1,p0=s2, scores s3(c1)/s4(c0), type s5, flag s6; ours scores s0/s1 below the params), frame 0xC0 vs ours 0xB0 (retail has an extra 16-byte slot between the two vectors at 0x90/0xB0 and mul.s f1,f1,f2 operand order), the lq/sq of the lane-3 vector via an address register
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
 #include "b3/GtMathPs2.h"
 using namespace GtMathPs2;
 class CB3RaceCar;
@@ -80,6 +66,7 @@ static inline float a137_lane3(u_long128 q) { union { u_long128 q; float f[4]; }
 #define CAR_B(c, o) (*(unsigned char *)((char *)(c) + (o)))
 bool CB3Score::OnSlam(CB3RaceCarPhysics * p0, CB3RaceCarPhysics * p1, float p2, bool p3)
 {
+    int type;
     CB3Score * s4 = &p0->field_13F4->field_10C0;
     CB3Score * s3 = &p1->field_13F4->field_10C0;
     UnkStruct_V3 pos(p0->field_13F4->field_30);
@@ -106,8 +93,8 @@ bool CB3Score::OnSlam(CB3RaceCarPhysics * p0, CB3RaceCarPhysics * p1, float p2, 
     if (CAR_B(p1->field_13F4, 0x18EB) != 0 || s3->field_C < 3.0f + s3->field_340 || 2.236936331f * (float)((CGtV4d*)&p1->field_B0)->W() < 70.0f) {
         flag = true;
     }
-    int type = CalculateSlamType(p0, p1, p2);
-    OnSlam__13CB3ScoreBonusFP10CB3RaceCar16EB3ScoreSlamTypeb(s4->field_124, p1->field_13F4, (void *)(type), flag);
+    type = CalculateSlamType(p0, p1, p2);
+    OnSlam__13CB3ScoreBonusFP10CB3RaceCar16EB3ScoreSlamTypeb(s4->field_124, p1->field_13F4, (void *)type, flag);
     s4->field_A4++;
     s4->field_4B8 += burn;
     s4->field_4BC = s4->field_C;

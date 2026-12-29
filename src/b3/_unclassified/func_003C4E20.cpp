@@ -1,15 +1,3 @@
-// NONMATCHING: func_003C4E20 -- retail 311 / ours 313 instructions, 13 in changed runs
-// left (13 instrs): in case 2 our second test (func_0026C8C0 -> lead-out) is laid out of line behind a b, and retail's extra 'b epilogue' join block (L5208) after the v / field_4A tail is missing. Inline lead-out helper needs 'int r = vfunc_9C(); if (r == 5 || AmIHost())' (the plain || form puts AmIHost out of line); bool v from a daddiu flag
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// lifter variant 0
-// func_003C4E20 -- tiny-function batch (tools/tiny_batch.py, lifted).
-// Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
-// _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
-// widths); `self` is whatever a0 points to.
-
 enum EB3MenuFlowFSMEvents {};
 
 class CB3InputManager;
@@ -33,7 +21,6 @@ public:
     int GetMenuConfirm(signed char);
     int GetMenuUp(signed char);
     int GetMenuDown(signed char);
-
     unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
 };
 
@@ -262,10 +249,24 @@ struct UnkStruct_003C4E20 {
 
 extern UnkStruct_D_01E65499 D_01E65499;
 extern UnkStruct_D_01E8954E D_01E8954E;
-extern UnkStruct_D_0051BA88 D_0051BA88;
-extern UnkStruct_D_01E898E8 D_01E898E8;
-extern UnkStruct_D_004F509C D_004F509C;
-extern CB3InputManager D_004F50C0;
+
+struct UnkStruct_D_01E88A80 {
+    unsigned char pad_0[0xACE];
+    UnkStruct_D_01E8954E field_ACE;
+    unsigned char pad_ACF[0x39A - sizeof(UnkStruct_D_01E8954E)];
+    UnkStruct_D_01E898E8 field_E68;
+};
+extern UnkStruct_D_01E88A80 D_01E88A80;
+
+struct UnkStruct_D_004EE040 {
+    unsigned char pad_0[0x705C];
+    UnkStruct_D_004F509C field_705C;
+    unsigned char pad_705D[0x24 - sizeof(UnkStruct_D_004F509C)];
+    CB3InputManager field_7080;
+    unsigned char pad_7081[0x269C8 - sizeof(CB3InputManager)];
+    UnkStruct_D_0051BA88 field_2DA48;
+};
+extern UnkStruct_D_004EE040 D_004EE040;
 extern UnkStruct_D_01E90240 D_01E90240;
 extern UnkStruct_D_01E32AE0 D_01E32AE0;
 
@@ -282,45 +283,45 @@ extern "C" int func_0026C8C0(void *);
 extern "C" void func_003C4C70(UnkStruct_003C4E20 *);
 
 // [G] placeholder for an unnamed inline: the network lead-out (also in func_003C1090's shape)
+
 static inline void func_003C4E20_inl1()
 {
-    int r = D_0051BA88.field_0->field_1B4->vfunc_9C();
+    int r = D_004EE040.field_2DA48.field_0->field_1B4->vfunc_9C();
     if (r == 5 || AmIHost__17CB3NetworkManagerFv(&D_01E32AE0) != 0) {
-        func_00390550(D_0051BA88.field_0->field_1B4);
+        func_00390550(D_004EE040.field_2DA48.field_0->field_1B4);
     }
     StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)65, 0);
 }
-
 extern "C" void func_003C4E20(UnkStruct_003C4E20 * self, void *p0_)
 {
     int p0 = (int)p0_;
     if (D_01E65499.field_0 != 0) {
         switch (self->field_38) {
         case 0:
-            func_003C49B0(self, (void *)(p0));
+            func_003C49B0(self, (void *)p0);
             break;
         case 1:
-            if (func_003904E0(D_0051BA88.field_0->field_1B4) != 0) {
+            if (func_003904E0(D_004EE040.field_2DA48.field_0->field_1B4) != 0) {
                 func_003C4E20_inl1();
             }
-            if (func_0032B2C0(&D_01E898E8, 0, 1) == 5) {
+            if (func_0032B2C0(&D_01E88A80.field_E68, 0, 1) == 5) {
                 self->field_38 = 0;
-                ((UnkStruct_D_01E898E8 *)&D_01E898E8)->vfunc_C();
+                ((UnkStruct_D_01E898E8 *)&D_01E88A80.field_E68)->vfunc_C();
             }
-            if (func_0032B2C0(&D_01E898E8, 0, 1) == 4) {
+            if (func_0032B2C0(&D_01E88A80.field_E68, 0, 1) == 4) {
                 StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)66, 0);
             }
             break;
         case 2:
-            if (func_003904E0(D_0051BA88.field_0->field_1B4) != 0) {
+            if (func_003904E0(D_004EE040.field_2DA48.field_0->field_1B4) != 0) {
                 func_003C4E20_inl1();
             }
             if (func_0026C8C0(&D_01E32AE0) != 0) {
                 func_003C4E20_inl1();
             }
-            if (func_0032B2C0(&D_01E898E8, 0, 1) == 5) {
+            if (func_0032B2C0(&D_01E88A80.field_E68, 0, 1) == 5) {
                 StartLeadOutFore__18CB3MenuPageManagerF20EB3MenuFlowFSMEventsb(&D_01E90240, (EB3MenuFlowFSMEvents)69, 0);
-            } else if (func_0032B2C0(&D_01E898E8, 0, 1) == 4) {
+            } else if (func_0032B2C0(&D_01E88A80.field_E68, 0, 1) == 4) {
                 StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)68, 0);
             }
             break;
@@ -331,7 +332,7 @@ extern "C" void func_003C4E20(UnkStruct_003C4E20 * self, void *p0_)
         if (func_0026C8C0(&D_01E32AE0) == 0) {
             return;
         }
-        self->field_3C = self->field_3C + D_004F509C.field_0;
+        self->field_3C = self->field_3C + D_004EE040.field_705C.field_0;
         if (self->field_3C <= 115.0f) {
             return;
         }
@@ -345,19 +346,19 @@ extern "C" void func_003C4E20(UnkStruct_003C4E20 * self, void *p0_)
             StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)1, 0);
         }
     } else {
-        if (self->field_49 != 0 && D_004F50C0.GetMenuBack(0) != 0) {
+        if (self->field_49 != 0 && D_004EE040.field_7080.GetMenuBack(0) != 0) {
             StartLeadOutFore__18CB3MenuPageManagerF20EB3MenuFlowFSMEventsb(&D_01E90240, (EB3MenuFlowFSMEvents)3, self->field_4C);
             return;
         }
         if (D_01E8954E.field_0 != 0) {
-            if (D_004F50C0.GetMenuConfirm(0) != 0) {
+            if (D_004EE040.field_7080.GetMenuConfirm(0) != 0) {
                 StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)self->field_2C[self->field_4], 0);
                 return;
             }
-            if (D_004F50C0.GetMenuUp(0) != 0 && func_00319360((char *)self + 0x4) != 0) {
+            if (D_004EE040.field_7080.GetMenuUp(0) != 0 && func_00319360((char *)self + 0x4) != 0) {
                 return;
             }
-            if (D_004F50C0.GetMenuDown(0) != 0) {
+            if (D_004EE040.field_7080.GetMenuDown(0) != 0) {
                 switch (func_00319330((char *)self + 0x4)) {
                 case 0:
                     break;
@@ -366,9 +367,10 @@ extern "C" void func_003C4E20(UnkStruct_003C4E20 * self, void *p0_)
                 }
             }
         } else {
-            if (D_004F50C0.GetMenuConfirm(0) != 0) {
+            if (D_004EE040.field_7080.GetMenuConfirm(0) != 0) {
                 StartLeadOut__18CB3MenuPageManagerF20EB3MenuFlowFSMEvents(&D_01E90240, (EB3MenuFlowFSMEvents)2, 0);
             }
         }
+        return;
     }
 }

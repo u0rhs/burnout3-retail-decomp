@@ -46,6 +46,7 @@ def norm(ins):
     # aliases spimdisasm and objdump spell differently (same encodings)
     ins = re.sub(r"(?<![a-z0-9_])s8(?![a-z0-9_])", "fp", ins)    # register 30: spimdisasm $fp, objdump s8
     ins = re.sub(r"^not (\w+), ?(\w+)$", r"nor \1,\2,zero", ins)
+    ins = re.sub(r"^dnegu (\w+), ?(\w+)$", r"dsubu \1,zero,\2", ins)
     # COP0 registers: objdump names them (c0_count), spimdisasm numbers them (9) -- same encoding (a166, GetTime)
     ins = re.sub(r"\bc0_(index|random|entrylo0|entrylo1|context|pagemask|wired|badvaddr|count|entryhi|compare|status|"
                  r"cause|epc|prid|config)\b", lambda m: str({"index": 0, "random": 1, "entrylo0": 2, "entrylo1": 3,

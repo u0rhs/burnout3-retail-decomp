@@ -1,12 +1,3 @@
-// NONMATCHING: Update__23CB3SoundGameModeManagerFv -- retail 187 / ours 186 instructions, 7 in changed runs
-// near15: D_0051BA88 as 16-byte struct {ptr field_0} (lui/lw, fixes the prologue) + 'if (m != false)' restores the sltu (7 off). Left: the scan loop's not-found block (sw -1800; b top; addiu j) is laid out at the function end; retail keeps it after the found block. for/while/continue/goto/inline-with-return forms and scoped opt_repositioncode off (79 off) tried
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// a252: logic complete, 11 instrs changed. Open: loop 2 (D_0064D3A0 scan) layout -- retail keeps the else block (sw -1800; b top; addiu j) inline after the then block with a top-tested loop, ours moves it to the function end / rotates the loop; retail also materialises (x&0x200)!=0 via sltu; li v1,3 order at top. += 300 on _gnCurrentReverbLevel and 'if (x <= 10)' ramp forms fixed other hunks; N140 pad needed for frame 0x90
-
-// Hand-written; the lifter refused it (a252).
 class CB3HUDSoundManager { public: void Update(); };
 class CB3SoundTrafficManager { public: void Update(bool); };
 class CB3SoundRaceCarManager { public: void Update(); };
@@ -20,7 +11,16 @@ struct UnkStruct_D_0051BA88 { unsigned char pad_0[0xA0]; int field_A0; };
 struct UnkStruct_Rec1160 { unsigned char pad_0[0x1160]; unsigned short field_1160; };
 struct UnkStruct_D_0051BAA4 { unsigned char field_0; unsigned char pad_1[0xF]; };
 struct UnkStruct_D_0051BA94 { int field_0; unsigned char pad_4[0xC]; };
-struct UnkStruct_D_00522660 { unsigned char pad_0[0x130000]; };
+struct UnkStruct_D_00522660_12D180 { UnkStruct_Rec1160 *field_0; unsigned char pad_4[0x27CC]; };
+struct UnkStruct_D_00522660 {
+    unsigned char pad_0[0x12AD40];
+    int field_12AD40;
+    unsigned char pad_12AD44[0x243C];
+    UnkStruct_D_00522660_12D180 field_12D180[1];  // [G] element count unknown
+};
+enum UnkEnum_00289BF0 { UnkEnum_00289BF0_0 = 0 };
+static inline void operator++(UnkEnum_00289BF0 &e, int) { e = (UnkEnum_00289BF0)(e + 1); }
+
 struct UnkStruct_D_0064D3A0 { int field_0; unsigned char pad_4[0xC]; };
 struct UnkStruct_D_01E77518 { int field_0; unsigned char pad_4[0xC]; };
 
@@ -31,7 +31,6 @@ public:
     void Update();
     void UpdateGameStates();
     void UpdateTakedownPitcher();
-
     unsigned char pad_0[0x10];
     CB3SoundRaceCarManager field_10;
     unsigned char pad_11[0xFBF];
@@ -62,6 +61,7 @@ extern int _gnLastSetRoomLevel;
 extern "C" void func_003FACC0(void *);
 extern "C" void _rwaSPU2OutputSetEnvironment(int, void *);
 
+static inline bool func_00289BF0_inl1(UnkStruct_Rec1160 *p) { if (p->field_1160 & 0x200) return true; return false; }
 static inline int ug_pabsw(int x)
 {
     int r;
@@ -110,20 +110,7 @@ void CB3SoundGameModeManager::Update()
             field_3340.Update();
             field_3500.StartDistortion();
             field_3500.Update();
-            int j = 0;
-            do {
-                if (!(j < D_0064D3A0.field_0)) break;
-                UnkStruct_Rec1160 *rc = *(UnkStruct_Rec1160 **)((char *)&D_00522660 + j * 0x27D0 + 0x12D180);
-                if (rc != 0) {
-                    bool m = (rc->field_1160 & 0x200) != 0;
-                    if (m != false) {
-                        loc.field_0 = -450;
-                        break;
-                    }
-                }
-                loc.field_0 = -1800;
-                j++;
-            } while (true);
+for (int j = 0; j < D_00522660.field_12AD40; j++) { UnkStruct_Rec1160 *rc = D_00522660.field_12D180[j].field_0; if (rc != 0 && func_00289BF0_inl1(rc)) { loc.field_0 = -450; break; } loc.field_0 = -1800; }
             UpdateTakedownPitcher();
         } else {
             loc.field_0 = -10000;

@@ -1,18 +1,6 @@
-// NONMATCHING: func_0044D400 -- retail 180 / ours 180 instructions, 12 in changed runs
-// psweep: scoped #pragma opt_treetransformation off [G] improves 16 -> 12
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-// w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
-
-// func_0044D400 -- hand-written from scratch (the lifter refused it). Unnamed, so a placeholder with C linkage.
-// Layout and types are [G] (instruction widths); the row table and the column-layout inline follow the proven
-// siblings func_004502A0 / func_004516B0 (func_00453380's body inlined).
-
 #include "b3/GtMathPs2.h"
 // [G] N182: scoped optimiser pragma found by the pragma sweep (psweep_all.py)
 #pragma push
-#pragma opt_treetransformation off
 using namespace GtMathPs2;
 
 class CGtTexture;
@@ -79,6 +67,9 @@ static inline void func_0044D400_inl2(UnkStruct_0044D400_row *o)
 static inline void func_0044D400_inl3(UnkStruct_0044D400_row *o) { func_0044D400_inl2(o); }
 
 // 0x0044D400
+static inline int func_0044D400_inl5(const UnkStruct_0044D400 *self) { return self->field_138; }
+static inline UnkStruct_0044D400_row &func_0044D400_inl4(UnkStruct_0044D400 *self, int i) { return self->field_C[i]; }
+
 extern "C" int func_0044D400(UnkStruct_0044D400 *self, int mode)
 {
     int s0;
@@ -97,17 +88,16 @@ extern "C" int func_0044D400(UnkStruct_0044D400 *self, int mode)
     func_0044D6D0(self, mode);
     func_0044D400_inl1(self, s0, self->field_138, 350.0f, 40.0f, -640.0f);
     s0 = self->field_138;
-    s1 = *(const int *)&self->field_138;
+    s1 = func_0044D400_inl5(self);
     func_00453680(self, s0, 5, 2);
     self->field_C[s0].field_0->field_10 = D_004D3140;
-    UnkStruct_0044D400_row *row = &self->field_C[s0];
-    row->field_4 = ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E903E0, self->field_8, self->field_C[s0].field_8);
+    UnkStruct_0044D400_row *row = &func_0044D400_inl4(self, s0);
+    row->field_4 = ConstructObject__10CGt2dSceneFiP10CGt2dFrame(&D_01E903E0, self->field_8, func_0044D400_inl4(self, s0).field_8);
     func_0044D400_inl3(row);
     func_002840D0(&D_01E7A800);
     self->field_138++;
     func_0044D400_inl1(self, s1, self->field_138, 340.0f, 0.0f, 640.0f);
     return 1;
 }
-
 
 #pragma pop

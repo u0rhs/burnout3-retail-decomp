@@ -4700,3 +4700,15 @@ cp build/mw/AddLink__11CGtFreeListFv.o build/assembly/asm/b3/_unclassified/AddLi
 cp build/mw/ConfirmSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o build/assembly/asm/b3/_unclassified/ConfirmSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o
 cp build/mw/func_00390BD0.o build/assembly/asm/b3/_unclassified/func_00390BD0.o
 cp build/mw/ConfirmTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o build/assembly/asm/b3/_unclassified/ConfirmTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o
+cp build/mw/func_001CBD80.o build/assembly/asm/b3/_unclassified/func_001CBD80.o
+cp build/mw/Update__23CB3SoundGameModeManagerFv.o build/assembly/asm/b3/_unclassified/Update__23CB3SoundGameModeManagerFv.o
+cp build/mw/func_0043A990.o build/assembly/asm/b3/_unclassified/func_0043A990.o
+cp build/mw/func_003C4E20.o build/assembly/asm/b3/_unclassified/func_003C4E20.o
+cp build/mw/OnSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o build/assembly/asm/b3/_unclassified/OnSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o
+cp build/mw/MoveToSegmentCentre__14CB3TrafficAxleFQ29GtMathPs26CGtV3d.o build/assembly/asm/b3/_unclassified/MoveToSegmentCentre__14CB3TrafficAxleFQ29GtMathPs26CGtV3d.o
+cp build/mw/_GetRequiredMemory__15CGtFreeListPoolFUiUiUi.o build/assembly/asm/b3/_unclassified/_GetRequiredMemory__15CGtFreeListPoolFUiUiUi.o
+cp build/mw/func_0044C7F0.o build/assembly/asm/b3/_unclassified/func_0044C7F0.o
+cp build/mw/func_0044D400.o build/assembly/asm/b3/_unclassified/func_0044D400.o
+cp build/mw/DynamisePropBody__17CB3PhysicsManagerFP13CB3ActiveBody.o build/assembly/asm/b3/_unclassified/DynamisePropBody__17CB3PhysicsManagerFP13CB3ActiveBody.o
+cp build/mw/func_003BB610.o build/assembly/asm/b3/_unclassified/func_003BB610.o
+cp build/mw/func_003BB460.o build/assembly/asm/b3/_unclassified/func_003BB460.o

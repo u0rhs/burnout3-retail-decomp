@@ -1,8 +1,5 @@
-// NONMATCHING: func_003BB610 -- retail 100 / ours 100 instructions, 41 in changed runs
+#define unlink(P, BK, FD) { FD = P->fd; BK = P->bk; FD->bk = BK; BK->fd = FD; }
 // near32: 41 off, temp registers only (a 4-cycle a0/a3/t0/t1 permutation vs retail: -4 const t0, nextchunk t1, max_fast temp a0). Unsorted-bin link written as dlmalloc 2.7 (bck = unsorted_chunks(av); fwd = bck->fd; ...). sreg reached 36 only by reordering the backward unlink (semantically wrong, rejected)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
 
 // a86: 100/100 instrs, 46 in changed runs; logic exact (dlmalloc 2.7 free; 'unsigned mm = p->size & 2' local hoists andi into the first delay slot like retail). Only register colouring differs: retail -4 const in t0 / nextchunk t1 / max_fast temp a0; ours -4 in t1 / nextchunk a0 / temp a3 (declaration order, local forms, const av tried)
 
@@ -33,15 +30,14 @@ extern "C" void func_003BB610(void * mem)
 {
     UnkStruct_003BB610_state * av = &D_01EA50F0;
     malloc_chunk * p;
+    unsigned int size;
+    malloc_chunk ** fb;
     malloc_chunk * nextchunk;
+    unsigned int nextsize;
+    int nextinuse;
+    unsigned int prevsize;
     malloc_chunk * bck;
     malloc_chunk * fwd;
-    malloc_chunk * first_unsorted;
-    malloc_chunk ** fb;
-    unsigned int size;
-    unsigned int nextsize;
-    unsigned int prevsize;
-    int nextinuse;
 
     if (mem != 0) {
         p = (malloc_chunk *)((char *)mem - 8);
@@ -69,11 +65,8 @@ extern "C" void func_003BB610(void * mem)
                 nextinuse = ((malloc_chunk *)((char *)nextchunk + nextsize))->size & 1;
                 nextchunk->size = nextsize;
                 if (!nextinuse) {
+                    unlink(nextchunk, bck, fwd);
                     size += nextsize;
-                    fwd = nextchunk->fd;
-                    bck = nextchunk->bk;
-                    fwd->bk = bck;
-                    bck->fd = fwd;
                 }
                 bck = (malloc_chunk *)((char *)&av->bins[2] - 8);
                 fwd = bck->fd;

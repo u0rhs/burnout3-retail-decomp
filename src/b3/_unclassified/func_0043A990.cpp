@@ -1,15 +1,3 @@
-// NONMATCHING: func_0043A990 -- retail 341 / ours 341 instructions, 22 in changed runs
-// near28: 22 off (was 35). Texture find inline reads D_0051A868 itself with 'int i;' declared before t0 (dic/counter s1/s2 exact); cell loop as natural 'if (j == 0) {A} else {B}' with A's field_30 store before its 't = field_44[i]' (arm order + constant regs right). Left: the j==0 arm's field_44 load placement (retail loads it first) and the t3/t4 row-base pair swapped
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-// w64 (2026-11-02): 64-bit hard-coded-list ids / prompt flags typed 64-bit in prototypes and locals (retail moves them in full 64-bit registers; docs/known.md N293); behaviour_audit quiet.
-
-// NONMATCHING: func_0043A990 -- retail 341 / ours 341 instructions, 35 in changed runs
-// L265: table-page setup (cf. proven func_003774D0) logic complete, 341/341. Left: (1) the 6x2 cell loop's j==0/j!=0 arms -- natural 'if (j == 0)' order (l265dg, 48 off) gets the block order right but the temp registers rotated; 'if (j != 0) {B} else {A}' (this file) gets the registers but swaps the arm order/temp slots; (2) the texture find at the end: dic/counter s1/s2 swapped. Helped: buf as char[12] (8-byte slot class; now [13], the bytes written), field_5C[5] into a local before the PrintString call, &D_01E90240 const pointer declared after the first store, vfunc_C via cast (else devirtualised).
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// func_0043A990 -- hand-written (L265; lifter refused): a CB3TableComponent-style table setup (cf. func_003774D0).
 #include "b3/GtMathPs2.h"
 using GtMathPs2::CGtV2d;
 
@@ -181,7 +169,7 @@ extern "C" void func_0043A990(UnkStruct_0043A990 * self)
     d8 = 0xAD;
     dc = self->field_2C + self->field_30;
     unsigned short * p5 = self->field_5C[5];
-    func_00322620(p5, (void *)(func_00271A00(&D_0051BA44, 0x3CA)), &dc, &d8);
+    func_00322620(p5, (void *)func_00271A00(&D_0051BA44, 0x3CA), &dc, &d8);
     self->field_4E8 = 6;
     self->field_4EC = 2;
     self->field_4F0 = self->field_500;
@@ -199,8 +187,9 @@ extern "C" void func_0043A990(UnkStruct_0043A990 * self)
         for (j = 0; j < 2; j++) {
             int t;
             if (j == 0) {
-                self->field_80[i][j].field_30 = CGtV2d(0.0f, 0.5f);
-                t = self->field_44[i];
+                const int row = i;
+                t = self->field_44[row];
+                self->field_80[row][j].field_30 = CGtV2d(0.0f, 0.5f);
             } else {
                 t = (int)self->field_5C[i];
                 self->field_80[i][j].field_30 = CGtV2d(1.0f, 0.5f);
@@ -256,5 +245,3 @@ extern "C" void func_0043A990(UnkStruct_0043A990 * self)
     }
     func_0033FCF0(&D_01E8D450, CGtV2d(256.0f, 96.0f), CGtV2d(0.0f, 0.0f), CGtV2d(352.0f, 272.0f), &self->field_4E0, self->field_608, self->field_5F0);
 }
-
-
