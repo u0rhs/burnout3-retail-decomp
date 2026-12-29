@@ -1,9 +1,3 @@
-// NONMATCHING: BarUpdate__14CB3HUDBoostBarFf -- retail 628 / ours 628 instructions, 7 in changed runs
-// pass3c: first full draft (was never archived); 7 off: retail 1.0/field_100 on f1/f2 (ours f2/f1), extra andi 0xFF after the materialised field_104>=field_110 flag, retail reloads field_104 after the join. SinCosFast via a local stand-in with int-local trig constants (VU region exact), XAxisType temp avoided (frame exact).
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
 #include "b3/GtMathPs2.h"
 #include "b3/GtMathPs2Trig.h"
 #include "b3/GtMath.h"
@@ -211,19 +205,18 @@ static inline float func_001A4900_inl3(u_long128 a, float f)
 
 // [G] a materialised `field_104 >= field_110` test (retail: li 1; c.lt; move 0; bnez): an inline returning from each
 // arm puts the pointer in a0 and the flag in v1 as retail; retail also reloads field_104 after the join (open).
-static inline int func_001A4900_inl4(UnkStruct_001A4900_c *p)
+static inline int func_001A4900_inl4(UnkStruct_001A4900_c * const p)
 {
-    if (p->field_104 >= p->field_110) {
-        return 1;
-    }
-    return 0;
+    int r = 1;
+    if (p->field_104 < p->field_110) r = 0;
+    return r;
 }
-
-// 0x001A4900
 void CB3HUDBoostBar::BarUpdate(float dt)
 {
+    int i;
     bool fast = false;
-    float inv = 1.0f / field_68C->field_100;
+    const float mx = field_68C->field_100;
+    float inv = 1.0f / mx;
     float wob = 0.0f;
     field_520 += dt;
     field_539 = field_550.Random();
@@ -245,7 +238,7 @@ void CB3HUDBoostBar::BarUpdate(float dt)
             field_53A = 1;
             b = 0.416666657f;
             a = 0.5f;
-            for (int i = 0; i < 20; i++) {
+            for (i = 0; i < 20; i++) {
                 UnkStruct_001A4900_p &p = field_2A0[i];
                 p.field_10 = a;
                 p.field_0 = lvl;
@@ -281,7 +274,7 @@ void CB3HUDBoostBar::BarUpdate(float dt)
                     func_00285B00(D_01E7A800);
                 }
                 float c = field_534;
-                if (c < 0.7f) {
+                if (c < 0.3f + 0.4f) {
                     float s = c - 0.3f;
                     float amp = 50.0f - 125.0f * s;
                     u_long128 sc = func_001A4900_inl2(62.8318558f * s);
@@ -296,8 +289,7 @@ void CB3HUDBoostBar::BarUpdate(float dt)
     } else {
         field_538 = n;
     }
-    int full = func_001A4900_inl4(field_68C);
-    if (full || field_68C->field_11E != 0) {
+    if (func_001A4900_inl4(field_68C) || field_68C->field_11E != 0) {
         float target = field_524 * (inv * field_68C->field_104);
         if (target > field_528) {
             if (field_53A != 2 || field_534 > 1.2f) {
@@ -365,4 +357,3 @@ void CB3HUDBoostBar::BarUpdate(float dt)
     field_53C = field_68C->field_108;
     *field_560 = field_558 + CGtV2d(wob, 0.0f);
 }
-

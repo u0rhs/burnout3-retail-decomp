@@ -1,14 +1,3 @@
-// NONMATCHING: func_00461A70 -- retail 152 / ours 152 instructions, 3 in changed runs
-// fresh2: 152/152, 3 in changed runs. Scoped opt_repositioncode off [G] + goto-form out-of-line blocks (call, clamp, case-2 reset) in retail order; clamp through a function-scope float *py = &v.marValues[1] (frame 0x50 -> 0x40); SetA split so the qmtc2.ni hoists. Left: cases 1-3 subtract dt from f20 (retail uses the incoming f12 there; f20 only in case 0, which calls). Tried a d0 = dt copy (top / in case 0), -=, opt_lifetimes on/off
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// func_00461A70 -- hand-written from the lifted draft (fresh2).
-// Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
-// _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
-// widths); `self` is whatever a0 points to.
-
 #include "b3/GtMathPs2.h"
 
 using namespace GtMathPs2;
@@ -62,6 +51,7 @@ extern "C" void func_00461A70(UnkStruct_00461A70 * self, float dt)
 {
     float a;
     float * py;
+    const float step = dt;
     switch (self->field_AC) {
     case 0: {
         float k;
@@ -69,8 +59,8 @@ extern "C" void func_00461A70(UnkStruct_00461A70 * self, float dt)
         CGtV2d * p;
         float t = self->field_A0;
         if (t != -1.0f) {
-            self->field_A0 = t - dt;
-            if (t - dt < 0.0f) {
+            self->field_A0 = t - step;
+            if (t - step < 0.0f) {
                 self->field_AC = 1;
                 self->field_A0 = 3.0f;
             }
@@ -78,7 +68,7 @@ extern "C" void func_00461A70(UnkStruct_00461A70 * self, float dt)
         if (self->field_9C <= 0.0f) {
             goto call;
         }
-        self->field_9C = self->field_9C - dt;
+        self->field_9C = self->field_9C - step;
         if (self->field_9C <= 0.0f) {
             self->field_9C = 0.0f;
         }
@@ -87,7 +77,7 @@ extern "C" void func_00461A70(UnkStruct_00461A70 * self, float dt)
         for (i = 0; i < 32; i++) {
             p = (CGtV2d *)self->field_C[i];
             if (p != 0) {
-                CGtV2d v = *p - CGtV2d(0.0f, k * dt);
+                CGtV2d v = *p - CGtV2d(0.0f, k * step);
                 py = &v.marValues[1];
                 if (*py < -128.0f) {
                     goto clamp;

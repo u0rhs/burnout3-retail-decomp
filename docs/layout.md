@@ -5107,3 +5107,8 @@ evidence is per function; the folder evidence is Revenge's file of the same name
 | `src/b3/_unclassified/func_00468850.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/func_003C96F0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/func_00445310.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/Update__15CGtVideoDecoderFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/func_00461A70.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/Prepare__17CB3PhysicsManagerFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/Prepare__17CB3EffectsManagerFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/BarUpdate__14CB3HUDBoostBarFf.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |

@@ -1,11 +1,3 @@
-// NONMATCHING: Prepare__17CB3EffectsManagerFv -- retail 259 / ours 260 instructions, 8 in changed runs
-// 8 instrs: retail keeps two lui 2 for the field_1F848/1F854 stores (ours shares one via move) and reads Y() lane as lwc1 0xA4(sp) (ours addiu v1,sp,164); 2 N140 pads for frame 0x110
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// CB3EffectsManager::Prepare() -- hand-written (fresh6). [C] name: the mangled symbol.
-// Area not evidenced, so _unclassified/ (docs/conventions.md). Field names are placeholders and every type is [G].
 #include "b3/GtMathPs2.h"
 #include "b3/GtMath.h"
 using GtMathPs2::CGtV4d;
@@ -68,39 +60,41 @@ public:
     int field_1F82C;
     CGtTexture *field_1F830[3];
     unsigned char pad_1F83C[0xC];
-    int field_1F848;
+    float field_1F848;
     unsigned char pad_1F84C[0x8];
-    int field_1F854;
+    float field_1F854;
 };
 
 // 0x00262770
 int CB3EffectsManager::Prepare()
 {
-    if (_gnPerfMonEffectsManagerUpdate == -1) _gnPerfMonEffectsManagerUpdate = 0;
+    if (_gnPerfMonEffectsManagerUpdate == (signed char)(-1)) _gnPerfMonEffectsManagerUpdate = 0;
     if (_gnPerfMonEffectsManagerSoundUpdate == -1) _gnPerfMonEffectsManagerSoundUpdate = 0;
     if (_gnPerfMonEffectsManagerRender == -1) _gnPerfMonEffectsManagerRender = 0;
     if (D_004E199C == -1) D_004E199C = 0;
-    if (D_004E19A0 == -1) D_004E19A0 = 0;
+    if ((-1) == D_004E19A0) D_004E19A0 = 0;
     if (D_004E19A8 == -1) D_004E19A8 = 0;
     if (D_004E19A4 == -1) D_004E19A4 = 0;
-    if (D_004E1988 == -1) D_004E1988 = 0;
-    if (_gnPerfMonSpawnPopcorn == -1) _gnPerfMonSpawnPopcorn = 0;
+    if ((int)(D_004E1988 == -1)) D_004E1988 = 0;
+    if ((-1) == _gnPerfMonSpawnPopcorn) _gnPerfMonSpawnPopcorn = 0;
     if (_gnPerfMonSpawnDebris == -1) _gnPerfMonSpawnDebris = 0;
-    field_1F848 = 0;
-    field_1F854 = 0;
+    field_1F848 = 0.0f;
+    field_1F854 = 0.0f;
     {
         UnkStruct_00262770_pad p1, p2;
         float zr = 0.0f;
         CGtV4d c = D_01E85960.field_0;
         float x = c.X();
         float y = c.Y();
+        float pv677 = y;
         float z = c.Z();
-        float s = x + y + z;
+        const float s = z + (x + pv677);
         if (s <= 0.001000000047f) {
             field_1F800 = CGtV4d(zr, zr, zr, 1.0f);
         } else {
-            float r = (x + s) * 0.25f;
-            float g = (y + s) * 0.25f;
+            __typeof__((x + s) * 0.25f) pv1 = 0.25f * ((x + s));
+            float r = pv1;
+            float g = 0.25f * ((y + s));
             float b = (z + s) * 0.25f;
             float m = GtMath::Max(GtMath::Max(r, g), b);
             field_1F800 = CGtV4d(r, g, b, 1.0f);
@@ -112,24 +106,33 @@ int CB3EffectsManager::Prepare()
             field_1F800.SetA(1.0f);
         }
     }
-    for (int i = 0; i < 3; i++) {
+    { int i = 0;
+while (i < 3) {
         field_C[i].Prepare();
         int t2;
         const char *name;
         int j;
         UnkStruct_00262770_4 *t0;
         name = _gaCoronaParams[i].field_4;
+        int pv696 = 0;
         t0 = D_00518688.field_0;
-        for (j = 0; j < t0->field_8; j++) {
-            t2 = t0->field_C[j].field_8;
+        for (j = 0; (!(j >= t0->field_8)); j++) {
+            __typeof__(t0->field_C) &pv487 = t0->field_C;
+            t2 = pv487[j].field_8;
             if (strcasecmp(((UnkStruct_00262770_blk *)(t2 + 0x90))->field_18, name) == 0) goto found;
         }
-        t2 = 0;
+        { t2 = pv696; }
     found:
         field_1F830[i] = (CGtTexture *)t2;
-    }
-    for (int i = 0; i < 4; i++) field_B0[i].Prepare();
-    for (int i = 0; i < 24; i++) field_170[i].Prepare();
+
+i++; } }
+    int i;
+    i = 0;
+if ((!(4 <= i))) { do {field_B0[i].Prepare();
+i++; } while ((!(4 <= i))); }
+    { int i = 0;
+if (((unsigned short)24) > i) { do {field_170[i].Prepare();
+i = i + 1; } while (((unsigned short)24) > i); } }
     for (int i = 0; i < 4; i++) field_20F0[i].Prepare();
     CB3SparkRenderer::Prepare();
     for (int i = 0; i < 6; i++) field_21F0[i].Prepare();
@@ -138,5 +141,5 @@ int CB3EffectsManager::Prepare()
     field_1F82C = 0x2B9D6F8;
     field_1F828 = 0xFD462907;
     func_0039AD50(&D_01EA4BB0);
-    return 1;
+    { int  pv14 = 1; return pv14; }
 }

@@ -4772,3 +4772,8 @@ cp build/mw/func_00432AB0.o build/assembly/asm/b3/_unclassified/func_00432AB0.o
 cp build/mw/func_00468850.o build/assembly/asm/b3/_unclassified/func_00468850.o
 cp build/mw/func_003C96F0.o build/assembly/asm/b3/_unclassified/func_003C96F0.o
 cp build/mw/func_00445310.o build/assembly/asm/b3/_unclassified/func_00445310.o
+cp build/mw/Update__15CGtVideoDecoderFv.o build/assembly/asm/b3/_unclassified/Update__15CGtVideoDecoderFv.o
+cp build/mw/func_00461A70.o build/assembly/asm/b3/_unclassified/func_00461A70.o
+cp build/mw/Prepare__17CB3PhysicsManagerFv.o build/assembly/asm/b3/_unclassified/Prepare__17CB3PhysicsManagerFv.o
+cp build/mw/Prepare__17CB3EffectsManagerFv.o build/assembly/asm/b3/_unclassified/Prepare__17CB3EffectsManagerFv.o
+cp build/mw/BarUpdate__14CB3HUDBoostBarFf.o build/assembly/asm/b3/_unclassified/BarUpdate__14CB3HUDBoostBarFf.o

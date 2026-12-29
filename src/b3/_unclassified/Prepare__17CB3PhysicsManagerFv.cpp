@@ -1,8 +1,3 @@
-// NONMATCHING: Prepare__17CB3PhysicsManagerFv -- retail 650 / ours 650 instructions, 23 in changed runs
-// a159: 650/650 instrs, 23 changed; logic+layout complete (PCID init, goto entry loops, spills). Left: s-register naming in the traffic-body init loops (retail ptr=s5,outer=s2,mid=s3,cnt=s6,idx=s4; ours ptr=s6,outer=s5,mid=s2,cnt=s3; all 720 declaration permutations of ptr/s7/s4/s2/s3/s1 tried) and body-address mult order
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// a159: CB3PhysicsManager::Prepare()
 struct UnkStruct_PP_vt {
     virtual int vfunc_8();
     virtual int vfunc_C();
@@ -153,18 +148,24 @@ public:
     unsigned char field_E9228[4];
 };
 
+#pragma push
+#pragma opt_dead_code off // [G] N182
 int CB3PhysicsManager::Prepare()
 {
+    int i;
     if (D_004E15BC == -1) D_004E15BC = 0;
+    char * car;
+    int pv159;
+    pv159 = 0;
     if (_gnSortingPCID == -1) _gnSortingPCID = 0;
     if (_gnSortAlgPCID == -1) _gnSortAlgPCID = 0;
-    if (_gnIntervalPCID == -1) _gnIntervalPCID = 0;
+    if (_gnIntervalPCID == -1) _gnIntervalPCID = pv159;
     if (_gnWorldCollisionPCID == -1) _gnWorldCollisionPCID = 0;
     if (_gnBodyCollisionPCID == -1) _gnBodyCollisionPCID = 0;
     if (_gnBodyUpdatePCID == -1) _gnBodyUpdatePCID = 0;
-    if (_gnBodyUpdatePlayerCarPCID == -1) _gnBodyUpdatePlayerCarPCID = 0;
+    if (!(_gnBodyUpdatePlayerCarPCID != -1)) _gnBodyUpdatePlayerCarPCID = 0;
     if (_gnBodyUpdateNetworkCarPCID == -1) _gnBodyUpdateNetworkCarPCID = 0;
-    if (_gnBodyUpdateAICarPCID == -1) _gnBodyUpdateAICarPCID = 0;
+    if (_gnBodyUpdateAICarPCID == -1) _gnBodyUpdateAICarPCID = (int)0;
     if (_gnBodyUpdateTrafficCarPCID == -1) _gnBodyUpdateTrafficCarPCID = 0;
     if (_gnBodyUpdatePropPCID == -1) _gnBodyUpdatePropPCID = 0;
     if (_gnBodyUpdateBodyPartsPCID == -1) _gnBodyUpdateBodyPartsPCID = 0;
@@ -183,7 +184,6 @@ int CB3PhysicsManager::Prepare()
     if (D_004E1624 == -1) D_004E1624 = 0;
     if (D_004E161C == -1) D_004E161C = 0;
     if (D_004E1620 == -1) D_004E1620 = 0;
-
     int a;
     int b;
     a = 0;
@@ -193,7 +193,9 @@ int CB3PhysicsManager::Prepare()
     t1: if (a < 2) goto l1;
     a = 0;
     goto t2;
-    l2: for (b = 0; b < 6; b++) field_256A0[a].field_CC8[b] = 0;
+    l2: b = 0;
+for (; b < 6; b++) {field_256A0[a].field_CC8[b] = 0;
+}
     a++;
     t2: if (a < 5) goto l2;
     a = 0;
@@ -219,19 +221,21 @@ int CB3PhysicsManager::Prepare()
     field_E9220 = 0;
     for (int i = 0; i < 0x20; i++) Construct__14CB3PropPhysicsFv(&field_C3900[i]);
     for (int i = 0; i < 0x40; i++) Construct__18CB3BodyPartPhysicsFv(&field_D2900[i]);
-    a = 0;
+    int pv371 = 0;
     goto t4;
     l4:
-    field_60[a] = 0;
-    for (b = 0; b < 6; b++) field_0[a].field_0[b] = 0;
-    a++;
-    t4: if (a < 6) goto l4;
+    field_60[pv371] = 0;
+    b = 0;
+while (b < 6) {field_0[pv371].field_0[b] = 0;
+b++; }
+    pv371++;
+    t4: if (pv371 < 6) goto l4;
     field_E6200 = D_0064D3A0.field_0;
     for (int i = 0; i < field_E6200; i++) {
-        char * car = (char *)&D_00522660[i] + 0x12AD50;
-        AddRaceCar__17CB3PhysicsManagerFP10CB3RaceCari(this, car, i);
-        *(void **)(car + 0x2430) = &field_1CB80[i];
-        field_1CB70 = field_1CB70 + 1;
+        char * pv192 = (char *)&D_00522660[i] + 0x12AD50;
+        AddRaceCar__17CB3PhysicsManagerFP10CB3RaceCari(this, pv192, i);
+        *(void **)(pv192 + 0x2430) = &field_1CB80[i];
+        field_1CB70 = 1 + field_1CB70;
     }
     field_E6204 = D_0064D3A4.field_0;
     for (int i = 0; i < field_E6204; i++) {
@@ -242,15 +246,17 @@ int CB3PhysicsManager::Prepare()
     }
     field_E6208 = D_0064D3A8.field_0;
     for (int i = 0; i < field_E6208; i++) {
-        char * car = (char *)&D_00522660[0] + i * 0x1AA0 + 0x13B2D0;
+        char * car = 0x13B2D0 + ((char *)&D_00522660[0] + i * 0x1AA0);
         AddRaceCar__17CB3PhysicsManagerFP10CB3RaceCari(this, car, i);
-        UnkStruct_PP_ent * en = func_002366D0(&D_01E32AE0, *(signed char *)(car + 0x19AC));
-        en->field_6E0 = (char *)this + i * 0x1560 + 0x2C220;
+
+        UnkStruct_PP_ent *en = func_002366D0(&D_01E32AE0, *(signed char *)(car + 0x19AC));
+        en->field_6E0 = (0x1560 * i) + ((char *)this) + 0x2C220;
         field_1CB70 = field_1CB70 + 1;
     }
-    if (D_0051BA88.field_0->field_1B4->vfunc_B8() == 0) {
-        UnkStruct_PP_a854 * s5 = &D_0064A854;
-        int s2;
+    __typeof__(D_0051BA88.field_0) *pv878 = &D_0051BA88.field_0;
+    if ((*pv878)->field_1B4->vfunc_B8() == 0) {
+        UnkStruct_PP_a854 * const  s5 = &D_0064A854;
+
         int s7;
         int s4;
         if (func_00131E40(&D_004EE040) != 0) {
@@ -260,22 +266,24 @@ int CB3PhysicsManager::Prepare()
             if (idx <= 0) s4 = D_0064C994.field_0->field_54 - 1;
             else s4 = idx - 1;
         } else {
-            s4 = 0;
             s7 = D_0064C994.field_0->field_54;
+            s4 = 0;
         }
-        s2 = 0;
+        int s3;
+        int pv926 = 0;
         goto ts2;
       ls2:
         {
             UnkStruct_PP_a858 * p858 = &D_0064A858;
-            int fp = s4 << 2;
-            UnkStruct_PP_c994 * p994 = &D_0064C994;
-            int * cnt = &field_1CB70;
-            for (int s3 = 0; s3 < s5->field_12; s3++) {
-                int s3x4 = s3 << 2;
-                for (int s1 = 0; s1 < *(unsigned char *)(*(int *)(fp + (int)s5->field_14) + s3); s1++) {
-                    UnkStruct_PP_body * bd = &field_70[*cnt];
-                    UnkStruct_PP_el * e = (UnkStruct_PP_el *)(*(int *)(s3x4 + *(int *)(fp + (int)s5->field_18)) + (s1 << 2));
+
+            UnkStruct_PP_c994 * const  p994 = &D_0064C994;
+
+            for (s3 = 0; s3 < s5->field_12; s3++) {
+                unsigned int s3x4 = s3 << 2;
+                for (int s1 = 0; s1 < *(unsigned char *)(*(int *)((s4 << 2) + (int)s5->field_14) + s3); s1++) {
+                    UnkStruct_PP_el * e = *(UnkStruct_PP_el **)(s3x4 + (int)s5->field_18[s4]) + s1;
+                    UnkStruct_PP_body * bd = &field_70[*(&field_1CB70)];
+
                     bd->field_0 = 5;
                     bd->field_C = e;
                     bd->field_4 = p858->field_0 + (e->field_0 << 6);
@@ -283,15 +291,16 @@ int CB3PhysicsManager::Prepare()
                     bd->field_1 = 0;
                     bd->field_2 = 0;
                     GetIntervals__17CB3PhysicsManagerFP13CB3ActiveBody(this, bd);
-                    *cnt = *cnt + 1;
+                    *(&field_1CB70) = *(&field_1CB70) + 1;
                 }
             }
             s4 = (s4 + 1) % D_0064C994.field_0->field_54;
-            s2++;
+            pv926++;
         }
       ts2:
-        if (s2 < s7) goto ls2;
+        if ((pv926 < s7) != 0) goto ls2;
     }
     for (int i = 0; i < field_1CB70; i++) func_001B7E10(this, i);
-    return 1;
+    { int  pv641 = 1; return pv641; }
 }
+#pragma pop

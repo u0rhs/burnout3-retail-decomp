@@ -4844,3 +4844,8 @@
 0x468850,0x440,1,func_00468850,src/b3/_unclassified/func_00468850.cpp
 0x3C96F0,0x1E0,1,func_003C96F0,src/b3/_unclassified/func_003C96F0.cpp
 0x445310,0x214,1,func_00445310,src/b3/_unclassified/func_00445310.cpp
+0x325030,0x4B8,1,Update__15CGtVideoDecoderFv,src/b3/_unclassified/Update__15CGtVideoDecoderFv.cpp
+0x461A70,0x260,1,func_00461A70,src/b3/_unclassified/func_00461A70.cpp
+0x1B9850,0xA28,1,Prepare__17CB3PhysicsManagerFv,src/b3/_unclassified/Prepare__17CB3PhysicsManagerFv.cpp
+0x262770,0x40C,1,Prepare__17CB3EffectsManagerFv,src/b3/_unclassified/Prepare__17CB3EffectsManagerFv.cpp
+0x1A4900,0x9D0,1,BarUpdate__14CB3HUDBoostBarFf,src/b3/_unclassified/BarUpdate__14CB3HUDBoostBarFf.cpp
