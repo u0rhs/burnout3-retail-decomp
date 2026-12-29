@@ -5053,3 +5053,30 @@ evidence is per function; the folder evidence is Revenge's file of the same name
 | `src/b3/_unclassified/RenderBeforeVehicles__16CB3StreamedTrackFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
 | `src/b3/_unclassified/func_00343A50.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
 | `src/b3/_unclassified/Update__18CB3MenuPageManagerFv.cpp` | placed + proven 2026-12-29 (hand-written) | `[C]` name: retail tables. Area not evidenced. |
+| `src/b3/_unclassified/func_004D5BF0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D6C10.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D6D00.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D7BD0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D8450.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D8A80.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D8B70.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D94D0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D95E0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004D97E0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DA0B0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DA1A0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DA200.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DAC50.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DB0E0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DB660.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DC330.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DC4D0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DC690.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DC980.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DCEA0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DCF80.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DD070.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DD140.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DD410.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DD580.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |
+| `src/b3/_unclassified/func_004DD6E0.cpp` | placed + proven 2026-12-29 (hand-written) | Unnamed (`func_` placeholder, C linkage); file and Area unknown. |

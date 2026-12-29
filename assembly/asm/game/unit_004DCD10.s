@@ -111,36 +111,3 @@ endlabel func_004DCD10
     /* 3DCE98 004DCE98 00000000 */  nop
     /* 3DCE9C 004DCE9C 00000000 */  nop
 
-nonmatching func_004DCEA0, 0x68
-
-glabel func_004DCEA0
-    /* 3DCEA0 004DCEA0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 3DCEA4 004DCEA4 7043043C */  lui        $a0, (0x43700000 >> 16)
-    /* 3DCEA8 004DCEA8 E143033C */  lui        $v1, (0x43E10000 >> 16)
-    /* 3DCEAC 004DCEAC 00A984AF */  sw         $a0, %gp_rel(D_004E2F70)($gp)
-    /* 3DCEB0 004DCEB0 803F043C */  lui        $a0, (0x3F800000 >> 16)
-    /* 3DCEB4 004DCEB4 F0A883AF */  sw         $v1, %gp_rel(D_004E2F60)($gp)
-    /* 3DCEB8 004DCEB8 5743033C */  lui        $v1, (0x43570000 >> 16)
-    /* 3DCEBC 004DCEBC 0000A4AF */  sw         $a0, 0x0($sp)
-    /* 3DCEC0 004DCEC0 F4A883AF */  sw         $v1, %gp_rel(D_004E2F64)($gp)
-    /* 3DCEC4 004DCEC4 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 3DCEC8 004DCEC8 0400A4AF */  sw         $a0, 0x4($sp)
-    /* 3DCECC 004DCECC 0800A4AF */  sw         $a0, 0x8($sp)
-    /* 3DCED0 004DCED0 0C00A4AF */  sw         $a0, 0xC($sp)
-    /* 3DCED4 004DCED4 10A984AF */  sw         $a0, %gp_rel(D_004E2F80)($gp)
-    /* 3DCED8 004DCED8 14A984AF */  sw         $a0, %gp_rel(D_004E2F84)($gp)
-    /* 3DCEDC 004DCEDC 0000A47B */  lq         $a0, 0x0($sp)
-    /* 3DCEE0 004DCEE0 F8A883AF */  sw         $v1, %gp_rel(D_004E2F68)($gp)
-    /* 3DCEE4 004DCEE4 FCA883AF */  sw         $v1, %gp_rel(D_004E2F6C)($gp)
-    /* 3DCEE8 004DCEE8 8843033C */  lui        $v1, (0x43880000 >> 16)
-    /* 3DCEEC 004DCEEC 08A980AF */  sw         $zero, %gp_rel(D_004E2F78)($gp)
-    /* 3DCEF0 004DCEF0 04A983AF */  sw         $v1, %gp_rel(D_004E2F74)($gp)
-    /* 3DCEF4 004DCEF4 ED01033C */  lui        $v1, %hi(D_01ECDEE0)
-    /* 3DCEF8 004DCEF8 0CA980AF */  sw         $zero, %gp_rel(D_004E2F7C)($gp)
-    /* 3DCEFC 004DCEFC E0DE647C */  sq         $a0, %lo(D_01ECDEE0)($v1)
-    /* 3DCF00 004DCF00 0800E003 */  jr         $ra
-    /* 3DCF04 004DCF04 1000BD27 */   addiu     $sp, $sp, 0x10
-endlabel func_004DCEA0
-    /* 3DCF08 004DCF08 00000000 */  nop
-    /* 3DCF0C 004DCF0C 00000000 */  nop
-
