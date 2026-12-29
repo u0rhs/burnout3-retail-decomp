@@ -1,20 +1,3 @@
-// NONMATCHING: Prepare__8CB3ScoreFi -- retail 408 / ours 406 instructions, 27 in changed runs
-// draftAL C-first: finished-score base, race car, burn (boost bar size), score bonus, race state from the game mode's vfunc_C0, every counter/flag/timer reset, start position/lap, eight inlined CB3ScoreCategory::Prepare (E-map name and parameters), race length from UpdateCurrentAILaneSegment; 406/408, 27 changed, calls identical; returns 1 (retail v0); left: three categories' 0.0 stores via a zero FPR (swc1) where ours uses sw zero, frame 0x60 vs 0x50
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: [L] written from the retail asm; all 200+ stores traced to field/value (incl. -1000.0 near-miss times, the five 6/8-element reset loops, the -1 ints vs -1.0 floats), the category arguments (type 0..7, threshold table, count 3/4), the lane-walk arguments and the checkpoint distance difference
-
-// CB3Score::Prepare(int) -- draftAL (C-first draft). 0x15C340, 0x660. [C] name: the mangled symbol in retail's tables (E map:
-// CB3Score::Prepare(int), B3Score.cpp). Written from the retail asm. No Revenge counterpart (stabs_lookup).
-// [C] the eight score categories are set up by an inlined CB3ScoreCategory::Prepare(EScoreCategoryType, const CB3Score*,
-// const float*, int) (E map name and parameter list; which argument lands in which field [L]: the type 0..7 at +0x14, the
-// threshold count at +0x13).
-// What it does [L]: the finished-score base part, the race car (D_0064D388[index]), the burn (boost bar size from the
-// vehicle list), the score bonus; the race state (0 if the game mode's vfunc_C0 says so, else 1), every per-race counter,
-// flag and timer back to its start value (-1.0 = unset, -1000.0 for the near-miss times), the start position / lap
-// (second half of the grid starts one lap behind: field_350 = -1), the eight categories (air, oncoming, drift, speed,
-// near miss, rubbing, tailgate, grinding with their gmarMin* threshold tables), and the race length left from the car's
-// start AI-lane segment (UpdateCurrentAILaneSegment) to the last checkpoint distance. Types and field meanings [G].
 #include "b3/GtMathPs2.h"
 using namespace GtMathPs2;
 
@@ -50,10 +33,12 @@ struct UnkStruct_0015C340_seg { short field_0; unsigned char pad_2[8]; };   // A
 struct UnkStruct_0015C340_ls { unsigned char pad_0[8]; UnkStruct_0015C340_seg * field_8; };
 class CB3AILane {
 public:
-    static void UpdateCurrentAILaneSegment(CB3AILane **, unsigned short *, signed char *, float *, CGtV3d, bool);
     unsigned char pad_0[0x4];
     UnkStruct_0015C340_ls * field_4;
 };
+// [C] retail symbol (CB3AILane::UpdateCurrentAILaneSegment, CGtV3d by value); [G] declared by reference: a by-value class argument is
+// passed by address, and the caller hands over its own local without a second copy (retail frame 0x50)
+extern "C" void UpdateCurrentAILaneSegment__9CB3AILaneFPP9CB3AILanePUsPScPfQ29GtMathPs26CGtV3db(CB3AILane **, unsigned short *, signed char *, float *, const CGtV3d &, bool);
 struct UnkStruct_0015C340_gm {              // the game mode object (vptr at +0)
     virtual void vfunc_8();
     virtual void vfunc_C();
@@ -188,7 +173,7 @@ public:
     float field_3E0;
     float field_3E4;
     unsigned char field_3E8[8];
-    int field_3F0[8];
+    float field_3F0[8];
     unsigned char field_410[8];
     CB3ScoreCategory field_418;                    // near miss
     int field_434;
@@ -221,7 +206,7 @@ public:
     int field_508;
     int field_50C;
     float field_510[6];
-    int field_528[6];
+    float field_528[6];
     float field_540[6];
     unsigned char field_558[6];
     unsigned char field_55E[6];
@@ -250,7 +235,6 @@ public:
     float field_5F4;
     int field_5F8;
     float field_5FC;                               // race length left from the start segment
-
 };
 
 // [L] body (inlined at all eight sites)
@@ -340,7 +324,7 @@ bool CB3Score::Prepare(int idx)
     field_3E4 = -1.0f;
     for (int i = 0; i < 8; i++) {
         field_3E8[i] = 0xFF;
-        field_3F0[i] = 0;
+        field_3F0[i] = 0.0f;
         field_410[i] = 0;
     }
     field_418.Prepare((EScoreCategoryType)6, this, gmarMinNearMiss__8CB3Score, 4);
@@ -364,7 +348,8 @@ bool CB3Score::Prepare(int idx)
     field_4D4 = 0;
     field_5EC = 0;
     field_5F0 = -1.0f;
-    for (int i = 0; i < 6; i++) {
+    int i;
+    for (i = 0; i < 6; i++) {
         field_4D8[i] = -1.0f;
         field_4F0[i] = 0;
         field_4F6[i] = 0;
@@ -379,7 +364,7 @@ bool CB3Score::Prepare(int idx)
     field_50C = 0;
     for (int i = 0; i < 6; i++) {
         field_510[i] = -1.0f;
-        field_528[i] = 0;
+        field_528[i] = 0.0f;
         field_540[i] = -1.0f;
         field_558[i] = 0;
         field_55E[i] = 0;
@@ -409,11 +394,11 @@ bool CB3Score::Prepare(int idx)
     field_5F8 = -1;
     field_A8 = 0;
     CGtV3d lPos = **field_294;
+    CB3AILane * lane = 0;
     unsigned short seg = 0xFF;
     signed char dir = -1;
-    CB3AILane * lane = 0;
     float f = 0.0f;
-    CB3AILane::UpdateCurrentAILaneSegment(&lane, &seg, &dir, &f, lPos, false);
+    UpdateCurrentAILaneSegment__9CB3AILaneFPP9CB3AILanePUsPScPfQ29GtMathPs26CGtV3db(&lane, &seg, &dir, &f, lPos, false);
     field_5FC = D_0064D364.field_0[D_0064D368.field_0 - 1].field_0 - D_0064D364.field_0[lane->field_4->field_8[seg].field_0].field_0;
     D_0051BA88.field_0->field_1B4->field_6 = 0;
     return true;

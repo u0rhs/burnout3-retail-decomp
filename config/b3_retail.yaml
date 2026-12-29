@@ -578,6 +578,7 @@ segments:
       - [0x05AF80, asm, b3/_unclassified/B3Score_0015AF80]
       - [0x05AFC0, asm, b3/_unclassified/B3Score_0015AFC0]
       - [0x05B000, asm, game/unit_0015B000]
+      - [0x05C340, asm, b3/_unclassified/Prepare__8CB3ScoreFi]
       - [0x05C9A0, asm, b3/_unclassified/B3Score_0015C9A0]
       - [0x05CAC0, asm, b3/_unclassified/B3Score_0015CAC0]
       - [0x05CB10, asm, b3/_unclassified/func_0015CB10]
