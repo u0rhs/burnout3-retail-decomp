@@ -4691,3 +4691,12 @@ cp build/mw/func_003F8040.o build/assembly/asm/b3/_unclassified/func_003F8040.o
 cp build/mw/func_00455F60.o build/assembly/asm/b3/_unclassified/func_00455F60.o
 cp build/mw/Prepare__13CB3HUDManagerFv.o build/assembly/asm/b3/_unclassified/Prepare__13CB3HUDManagerFv.o
 cp build/mw/UpdateNATData__18CB3OnlineLobbyPageFv.o build/assembly/asm/b3/_unclassified/UpdateNATData__18CB3OnlineLobbyPageFv.o
+cp build/mw/Apply__23CB3SoundEsmGraphOutputsCFUi.o build/assembly/asm/b3/_unclassified/Apply__23CB3SoundEsmGraphOutputsCFUi.o
+cp build/mw/CalcSeparationAcrossTrack__8CB3AICarFP10CB3RaceCar.o build/assembly/asm/b3/_unclassified/CalcSeparationAcrossTrack__8CB3AICarFP10CB3RaceCar.o
+cp build/mw/ForAllGames__20CGtLobbyPS2DirtySockFiiiPFPciiiiiiiiiiiiPv_bPv.o build/assembly/asm/b3/_unclassified/ForAllGames__20CGtLobbyPS2DirtySockFiiiPFPciiiiiiiiiiiiPv_bPv.o
+cp build/mw/PrepareBorders__22CB3BackgroundComponentFf.o build/assembly/asm/b3/_unclassified/PrepareBorders__22CB3BackgroundComponentFf.o
+cp build/mw/func_0031D340.o build/assembly/asm/b3/_unclassified/func_0031D340.o
+cp build/mw/AddLink__11CGtFreeListFv.o build/assembly/asm/b3/_unclassified/AddLink__11CGtFreeListFv.o
+cp build/mw/ConfirmSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o build/assembly/asm/b3/_unclassified/ConfirmSlam__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o
+cp build/mw/func_00390BD0.o build/assembly/asm/b3/_unclassified/func_00390BD0.o
+cp build/mw/ConfirmTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o build/assembly/asm/b3/_unclassified/ConfirmTradePaint__8CB3ScoreFP17CB3RaceCarPhysicsP17CB3RaceCarPhysicsfb.o

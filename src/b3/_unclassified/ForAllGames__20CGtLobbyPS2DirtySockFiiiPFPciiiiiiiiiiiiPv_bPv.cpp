@@ -1,9 +1,3 @@
-// NONMATCHING: ForAllGames__20CGtLobbyPS2DirtySockFiiiPFPciiiiiiiiiiiiPv_bPv -- retail 137 / ours 137 instructions, 20 in changed runs
-// s313: sreg L-lever (locals declared at function top, assigned in place) 24 -> 20; s-register rotation only (8 saved values: this/i/cb/g; retail g shares p1's s3). Parameter-advance / end-local loop forms no better.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
 typedef int (*GameCB)(char *, int, int, int, int, int, int, int, int, int, int, int, int, int, void *);
 struct UnkStruct_Row { char name[0x64]; };
 struct UnkStruct_Game {
@@ -90,14 +84,14 @@ int CGtLobbyPS2DirtySock::ForAllGames(int p0, int p1, int p2, bool (*p3)(char *,
     int fl;
     char *s;
     bool found;
-    UnkStruct_Game *g;
+    int j, k;
     DispListOrder(field_564);
     for (int i = p0; i < p0 + p1; i++) {
-        g = DispListIndex(field_564, i);
+        UnkStruct_Game *g = DispListIndex(field_564, i);
         if (g == 0)
             continue;
         found = false;
-        for (int k = 0; k < g->field_1BC && !found; k++) {
+        for (k = 0; k < g->field_1BC && !found; k++) {
             if (strcasecmp(g->field_1C4[k].name, field_4A4) == 0)
                 found = true;
         }
@@ -107,7 +101,7 @@ int CGtLobbyPS2DirtySock::ForAllGames(int p0, int p1, int p2, bool (*p3)(char *,
         char buf[0x90];
         memset(vals, 0, 0x24);
         s = g->field_8C;
-        for (int j = 0; j < 9; j++) {
+        for (j = 0; j < 9; j++) {
             strcpy(buf, s);
             func_00128BE8(buf, &D_004C5990);
             vals[j] = atoi(buf);
@@ -122,4 +116,3 @@ int CGtLobbyPS2DirtySock::ForAllGames(int p0, int p1, int p2, bool (*p3)(char *,
     }
     vfunc_14();
 }
-

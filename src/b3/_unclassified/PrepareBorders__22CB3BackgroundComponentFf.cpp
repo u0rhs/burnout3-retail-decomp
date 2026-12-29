@@ -1,16 +1,3 @@
-// NONMATCHING: PrepareBorders__22CB3BackgroundComponentFf -- retail 175 / ours 175 instructions, 2 in changed runs
-// sreg: mgr kept by a live 2nd def (N215, mwmpb25 lineage) derived from scene, fused in the else arm: colour = (mgr = (CB3MenuPageManager *)((char *)scene - 0x1A0))->field_110 -- every register right, 175/175; left: that def is one addiu s4,s3,-416 in a delay slot (retail nop) and the lqc2 reads -144(s3). In the alpha<0 arm instead (sregpb6): 176/175, 1 changed. [G] scene-relative def is a shape lever, not a claim about the source
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: PrepareBorders__22CB3BackgroundComponentFf -- retail 175 / ours 175 instructions, 10 in changed runs
-// a260: s0/s4 swap (mgr vs layer) remains; ~10 more declaration orders tried incl. inline layer, const ptrs
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// DRAFT -- NOT MATCHING, NOT WIRED IN (retail's asm is still linked: game/unit_0031CF30.s). 175/175 instructions, 19 in
-// changed runs, mostly relocation addends: the page manager pointer and the layer have each other's saved registers
-// ($s4/$s0) (docs/known.md N115).
 #include "b3/gamesource/Menu/DebugMenu/Components/B3BackgroundComponent.h"
 #include "b3/gamesource/Menu/DebugMenu/B3MenuPageManager.h"
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dScene.h"
@@ -50,7 +37,8 @@ extern "C" void func_003A6E80(CGt2dObject *obj, const CGtV2d &pos, const CGtV2d 
 void CB3BackgroundComponent::PrepareBorders(float alpha)
 {
     // Declared layer, scene, mgr, root: the closest order (130+ orders and forms tried, N115).
-    CB3MenuPageManager *mgr = &D_01E90240;
+    CB3MenuPageManager * t0 = &D_01E90240;
+    CB3MenuPageManager *mgr = t0;
     CGt2dScene *scene = &D_01E90240.field_1A0;
     CGt2dFrame *root = scene->field_14;
     int i;
@@ -64,7 +52,8 @@ void CB3BackgroundComponent::PrepareBorders(float alpha)
     } else {
         // N114: a default-constructed copy assigned whole, then SetA -- retail's lqc2 / vmulx.w / sqc2.
         CGtV4d colour;
-        colour = (mgr = (CB3MenuPageManager *)((char *)scene - 0x1A0))->field_110;
+        mgr = t0;
+        colour = mgr->field_110;
         colour.SetA(alpha);
         if (field_24[4] == 0)
             field_24[4] = scene->ConstructObject(layer, root);
@@ -80,4 +69,3 @@ void CB3BackgroundComponent::PrepareBorders(float alpha)
     func_003A6E80(field_24[2], CGtV2d(0.0f, 384.0f), CGtV2d(0.0f, 0.0f), CGtV2d(640.0f, 32.0f),
                   alpha, 1.0f, UnkInline_UV0(D_01EA31B0), UnkInline_UV1(D_01EA31B0), 0);
 }
-

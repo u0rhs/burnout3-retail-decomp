@@ -71,3 +71,4 @@ PROVIDE(Prepare__19CB3HeadingComponentF14EGlobalStringsQ219CB3HeadingComponent12
 /* Splat offset alabels inside matched func_00131480 (cf. N299) */
 D_00131584 = 0x00131584;
 D_00131650 = 0x00131650;
+D_01E25C10 = 0x01E25C10; /* [G] menu/network singleton base (Apply__23CB3SoundEsmGraphOutputsCFUi) */

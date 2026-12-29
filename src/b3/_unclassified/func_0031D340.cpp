@@ -1,9 +1,3 @@
-// NONMATCHING: func_0031D340 -- retail 200 / ours 200 instructions, 2 in changed runs
-// sreg: PrepareBorders twin fix -- mgr kept by a live 2nd def derived from scene, colour = (&(mgr = (CB3MenuPageManager *)((char *)scene - 0x1A0))->field_D0)[2], and int i declared last (after layer): every register right, 200/200; left: that def is one addiu s3,s2,-416 in a delay slot (retail nop) and the lqc2 reads -176(s2). [G] scene-relative def is a shape lever. v277: logic exact | near5: PrepareBorders clone (layer, scene, mgr, root order; for-scope i) and a 0xF0 member view struct: 16 off -- the sreg scene-relative def stays best.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
 #include "b3/gamesource/Menu/DebugMenu/Components/B3BackgroundComponent.h"
 #include "b3/gamesource/Menu/DebugMenu/B3MenuPageManager.h"
 #include "b3/GameShared/GameClasses/Graphical/2d/Gt2dScene.h"
@@ -36,7 +30,8 @@ struct UnkStruct_0031D340_view {
 // 0x0031D340 [G] a CB3BackgroundComponent method like PrepareBorders (same unit, same shape); unnamed in every table.
 extern "C" void func_0031D340(UnkStruct_0031D340_view *self, float alpha)
 {
-    CB3MenuPageManager *mgr = &D_01E90240;
+    CB3MenuPageManager *t0 = &D_01E90240;
+    CB3MenuPageManager *mgr = t0;
     CGt2dScene *scene = &D_01E90240.field_1A0;
     CGt2dFrame *root = scene->field_14;
     int layer = self->field_8 + 2;
@@ -50,7 +45,8 @@ extern "C" void func_0031D340(UnkStruct_0031D340_view *self, float alpha)
         alpha = 0.0f;
     } else {
         CGtV4d colour;
-        colour = (&(mgr = (CB3MenuPageManager *)((char *)scene - 0x1A0))->field_D0)[2];
+        mgr = t0;
+        colour = (&mgr->field_D0)[2];
         colour.SetA(alpha);
         if (self->field_38[4] == 0)
             self->field_38[4] = scene->ConstructObject(layer, root);
@@ -68,5 +64,3 @@ extern "C" void func_0031D340(UnkStruct_0031D340_view *self, float alpha)
     func_003A6E80(self->field_38[2], CGtV2d(0.0f, 384.0f), CGtV2d(0.0f, 0.0f), CGtV2d(656.0f, 32.0f),
                   alpha, 1.0f, CGtV2d(0.0625f, 0.0625f), CGtV2d(40.9375f, 1.9375f), 1);
 }
-
-
