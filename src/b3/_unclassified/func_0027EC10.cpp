@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // func_0027EC10 -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -35,7 +32,6 @@ public:
 class CGtSoundVoiceManager {
 public:
     void TriggerVoice(const CGtSoundVoiceParams*);
-
     unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
 };
 
@@ -107,13 +103,14 @@ extern "C" void func_0027EC10(UnkStruct_0027EC10 * self, const UnkStruct_0027EC1
     UnkStruct_0027EC10_a1 pos = *p0;
     UnkStruct_0027EC10_2 params;
     UnkStruct_0027EC10_v v;
-    if (self->field_8DF != 0) return;
-    if (f0 < self->field_5E0) return;
-    if (self->field_8C3 != 0) return;
+    if (self->field_8DF != 0) return; else {
+    if (f0 < self->field_5E0) return; else {
+    if (self->field_8C3 == 0) {
     self->field_8C3 = 4;
     float t = GtMath::Min(GtMath::Max((f0 - self->field_5E0) / (self->field_5E4 - self->field_5E0), 0.0f), 1.0f);
     float vol = self->field_5E8 + t * (self->field_5EC - self->field_5E8);
-    float pitch = self->field_5F0 + t * (self->field_5F4 - self->field_5F0);
+
+    t = self->field_5F0 + t * (self->field_5F4 - self->field_5F0);
     Construct__19CGtSoundVoiceParamsFv(&params);
     *(u_long128 *)&v = pos.field_0;
     params.field_1C = vol;
@@ -125,8 +122,10 @@ extern "C" void func_0027EC10(UnkStruct_0027EC10 * self, const UnkStruct_0027EC1
     self->field_520 = (self->field_520 << 16) + (self->field_520 >> 16);
     self->field_520 += self->field_524;
     self->field_524 += self->field_520;
-    pitch *= (1.0f + 0.1f * (2.0f * (2.3283064e-10f * (float)(unsigned int)self->field_520))) - 0.1f;
-    params.field_24 = pitch * params.field_18->CalcFrequency();
+
+    t *= (1.0f + 0.1f * (2.0f * (2.3283064e-10f * (float)(unsigned int)self->field_520))) - 0.1f;
+    const CGtSoundWave * t7 = params.field_18;
+    params.field_24 = t * t7->CalcFrequency();
     params.field_44 = 3;
     if (func_00131E40(&D_004EE040) != 0) {
         params.field_38 = 105.0f;
@@ -135,4 +134,7 @@ extern "C" void func_0027EC10(UnkStruct_0027EC10 * self, const UnkStruct_0027EC1
         params.field_38 = 35.0f;
     }
     D_01E7569C.TriggerVoice((const CGtSoundVoiceParams*)&params);
+} else { return; }
+}
+}
 }

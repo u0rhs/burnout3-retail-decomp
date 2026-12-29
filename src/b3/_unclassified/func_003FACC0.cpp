@@ -1,14 +1,3 @@
-// NONMATCHING: func_003FACC0 -- retail 267 / ours 268 instructions, 1 in changed runs
-// sig1: 10 -> 1. Tail 'if (f131E40) {} else FC8C0(); return; out0: return;' (explicit return blocks) fixed the epilogue relays; chain 'int c = a0 != 0 && !(D==3 && func_0041E910() != 0);'. func_0041E910 stays int (retail sltu after the call, no andi). Left: one andi v1,0xFF at the chain join (bool-typed && result); int/bool/uchar/int-d forms either add it or move the call block out of line
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// NONMATCHING: func_003FACC0 -- retail 267 / ours 267 instructions, 10 in changed runs
-// 269/267, 2 extra instrs (b; move v1,zero): bool-chain 'd = D_01E900B4==3; if (d) d = f()!=0; c = d^1' -- the 'else d=0' arm in this variant adds the b/move; without else (variant q) MWCC moves the call block out of line (10 changed). Rest exact: JTBL switch w/ explicit case 0/3, six: block placed via 'goto main; six:..return; main: load/unload; tail' order, load/unload/play/rnd inlines | classic-op fallback | guard: n/a (classic ops) | mwperm: 16 -> 10 ('return;' -> 'goto out0;'; +'out0: ;')
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-
-// func_003FA600 -- music stream state machine Update [G] (states 0/11 -> 4 -> 5 -> 6 -> 7 -> 8 -> 13; siblings func_003FA510 (bank load), func_003F8580/8AA0 (track pick))
 struct UnkStruct_99F0_params {
     unsigned char pad_0[0x18];
     int field_18;
@@ -199,7 +188,7 @@ static inline void func_003FACC0_load(UnkStruct_ACC0 * self)
 
 static inline void func_003FACC0_unload(UnkStruct_ACC0 * self)
 {
-    if ((self->field_198 & 0x10) != 0) {
+    if ((self->field_198 & 0x10)) {
         self->field_198 = self->field_198 | 0x20;
     } else if (self->field_164 != 0) {
         UnloadBank__19CGtSoundBankManagerFP12CGtSoundBank(&D_01E75648, self->field_164);
@@ -223,28 +212,32 @@ static inline void func_003FACC0_play(UnkStruct_ACC0 * self, UnkStruct_A600_out 
 // 0x003FACC0
 extern "C" void func_003FACC0(UnkStruct_ACC0 * self)
 {
-    UnkStruct_A600_out out;
-    bool t2 = false;
+    int a0;
+    bool t2;
     bool t1 = false;
-    bool t0 = false;
+    bool t3;
+    UnkStruct_A600_out out;
+
     func_003FA600_rnd();
+    t3 = false;
+    bool t0 = false;
+
     self->field_1AF = 0;
-    int mode = self->field_178;
-    if (mode != 3) {
-        if (self->field_1B0 != 0) t0 = true;
+
+    if ((self->field_178 != 3) && (self->field_1B0 != 0)) t0 = true;
+     if (t0) {
+        if (D_0064D370.field_0 != 0) t3 = true;
     }
-    if (t0) {
-        if (D_0064D370.field_0 != 0) t1 = true;
+    if (t3) {
+        if (self->field_174 == 2) t1 = true;
     }
-    if (t1) {
-        if (self->field_174 == 2) t2 = true;
-    }
-    int a0 = t2;
-    if ((unsigned)(mode - 4) < 3) {
+    a0 = t1;
+    if ((unsigned)(self->field_178 - 4) < 3) {
         if (self->field_160 != 0) a0 = 0;
     }
-    int c = a0 != 0 && !(D_01E900B4.field_0 == 3 && func_0041E910(&D_01E33A8C) != 0);
-    if (c != 0) {
+
+    bool t6 = a0 != 0 && !(D_01E900B4.field_0 == 3 && func_0041E910(&D_01E33A8C) != 0);
+    if (t6) {
         if (func_0022B850(&D_004F50C0) != 0) {
             func_003FACC0_play(self, out);
             self->field_1AF = 1;
@@ -269,18 +262,18 @@ extern "C" void func_003FACC0(UnkStruct_ACC0 * self)
     }
     goto main;
 six:
-    if ((self->field_198 & 0x10) != 0) {
+    if ((self->field_198 & 0x10)) {
         func_003FACC0_load(self);
     }
-    if ((self->field_198 & 0x20) != 0) {
+    if ((self->field_198 & 0x20)) {
         func_003FACC0_unload(self);
     }
     goto out0;
 main:
-    if ((self->field_198 & 0x10) != 0) {
+    if ((self->field_198 & 0x10)) {
         func_003FACC0_load(self);
     }
-    if ((self->field_198 & 0x20) != 0) {
+    if ((self->field_198 & 0x20)) {
         func_003FACC0_unload(self);
     }
     if (func_00131E40(&D_004EE040) != 0) {

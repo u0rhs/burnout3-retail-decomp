@@ -1,10 +1,3 @@
-// NONMATCHING: Prepare__18CB3OnlineLobbyPageFPc -- retail 222 / ours 222 instructions, 7 in changed runs
-// a147: 222/222 instrs, 7 in changed runs, all one register swap: retail keeps ctrl pointer e (D_004F50C0+0xD48 record, used for the final sh zero,0x76) in s1 and the alloc-loop index / k-ref (addiu s0,sp,0x74) in s0; ours has e in s0, i/k in s1. Declaration order of i/e, do-while, const e, short* e76 do not flip it. Frame needs a 0x40 N140-style pad class (UnkStruct_00317D20_pad, ctor/dtor, field_0[0x40]) declared first; sibling UpdateLaunchGame (B3OnlineLobbyPage_00314A30) supplies the id/ref inline; vfunc_CC/BC through a cast pun.
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// Hand-written (a147).
 struct UnkStruct_D_01E3CD44 {
     virtual void vfunc_8(); virtual void vfunc_C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
@@ -131,13 +124,18 @@ static inline unsigned long func_00317D20_inl1(const int & a, const int & b)
     return *(unsigned long *)&t;
 }
 
+#pragma push
+#pragma opt_dead_assignments off // [G] N182
+#pragma opt_dead_code off // [G] N182
 // 0x00317D20
 bool CB3OnlineLobbyPage::Prepare(char * p0)
 {
-    UnkStruct_00317D20_pad pad;  // [G] N140 frame slot (retail frame is 0x40 larger)
+    UnkStruct_00317D20_pad pad;
+    UnkStruct_00316840_ctrl * t2 = &D_004F50C0.field_D48[D_004F6061.field_0];
+
+      // [G] N140 frame slot (retail frame is 0x40 larger)
     UnkStruct_buf buf;
     UnkStruct_Prepare_9 local;
-    UnkStruct_00316840_ctrl * e = &D_004F50C0.field_D48[D_004F6061.field_0];
     Prepare__15CB3MenuPageBaseFb(this, false);
     field_C = 0;
     for (int i = 0; i < 6; i++) {
@@ -173,13 +171,15 @@ bool CB3OnlineLobbyPage::Prepare(char * p0)
     ((UnkStruct_D_01E3CD44 *)&D_01E3CD44)->vfunc_BC(&local);
     int & c = local.field_C;
     int & k = local.field_14;
+    UnkStruct_00316840_ctrl * e = t2;
+    const char * q;
     int & d = local.field_20;
     D_01E900C0.field_0 = k;
     D_01E90198.field_0 = func_00317D20_inl1(c, d);
     D_01E901F0.field_0 = func_00317D20_inl1(local.field_24, local.field_28);
-    D_01E90225.field_0 = ((((unsigned int)local.field_18 >> 16) & 255) == 1);
+    D_01E90225.field_0 = (((unsigned int)local.field_18 >> 16) & 255) == 1;
     if (D_005196A0.IsTrackPointToPoint(func_00317D20_inl1(c, d)) == 0 || (k != 0 && k != 1)) {
-        D_0051B24C.field_0 = (((unsigned int)local.field_1C >> 24) & 255);
+        D_0051B24C.field_0 = ((unsigned int)local.field_1C >> 24) & 255;
     } else {
         D_0051B24C.field_0 = 1;
     }
@@ -194,8 +194,9 @@ bool CB3OnlineLobbyPage::Prepare(char * p0)
     field_13A7 = AmIHost__17CB3NetworkManagerFv(&D_01E32AE0);
     field_1390 = 0;
     buf.field_0[0] = 0;
-    func_003180A0(&buf, (void *)(func_00271A00(&D_0051BA44, 0x3BD)), field_137C);
+    func_003180A0(&buf, (void *)func_00271A00(&D_0051BA44, 0x3BD), field_137C);
     AddNewMessage__23CB3ChatDisplayComponentFPcPCUs(&D_01E8CBE0, D_004C4FE8, &buf);
     e->field_76 = 0;
     return true;
 }
+#pragma pop

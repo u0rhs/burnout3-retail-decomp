@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // Hand-written; the lifter refused it (menu component prepare: three child frames set by CGtV2d temporaries (565 as an int argument: kept cvt.s.w); find-by-name per name as a static inline helper (N113); [2][5] sub-objects prepared by func_00458AD0).
 
 #include "b3/GtMathPs2.h"
@@ -83,6 +80,8 @@ static inline int func_0043DC30_inl1(const char * name)
     return 0;
 }
 
+#pragma push
+#pragma opt_arithtransformation off // [G] N182
 // 0x0043DC30
 extern "C" int func_0043DC30(UnkStruct_0043DC30 * self)
 {
@@ -112,3 +111,4 @@ extern "C" int func_0043DC30(UnkStruct_0043DC30 * self)
     self->field_DC = -1;
     return 1;
 }
+#pragma pop

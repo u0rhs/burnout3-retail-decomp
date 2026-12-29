@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3HUDImpactTime::Prepare(int,EHUDAlign,int) -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3HUDImpactTime.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -61,7 +58,6 @@ struct UnkStruct_D_004EE040 {
 class CB3HUDImpactTime {
 public:
     int Prepare(int p0, EHUDAlign p1, int p2);
-
     unsigned char pad_0[0x20];
     int field_20;
     int field_24;
@@ -88,8 +84,9 @@ extern "C" int func_003E9700(unsigned long);
 
 static inline int func_003D6AB0_inl1()  // [G] placeholder: an inlined find-by-name
 {
+    int i;
     UnkStruct_003D6AB0_2 * t0 = D_00518688.field_0;
-    for (int i = 0; i < t0->field_8; i++) {
+    for (i = 0; i < t0->field_8; i++) {
         int t2 = t0->field_C[i].field_8;
         if (strcasecmp(((UnkStruct_003D6AB0_blk *)(t2 + 0x90))->field_18, &D_004CA848) == 0) {
             return t2;

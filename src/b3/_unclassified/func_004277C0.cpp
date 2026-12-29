@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // GetCarTexture__22CB3ImageReward2dObjectF17EB3MenuCarClassesi -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -25,7 +22,6 @@ struct UnkStruct_D_01EA4710;
 class CB3VehicleList {
 public:
     unsigned long GetCarID(EB3MenuCarClasses, int);
-
     unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
 };
 
@@ -76,8 +72,9 @@ struct UnkStruct_004277C0_blk {
 
 static inline void * func_004277C0_inl1(UnkStruct_004277C0_0 * name)
 {
+    int i;
     UnkStruct_004277C0_2 * t0 = D_0051A868.field_0;
-    for (int i = 0; i < t0->field_8; i++) {
+    for (i = 0; i < t0->field_8; i++) {
         int t2 = t0->field_C[i].field_8;
         if (strcasecmp(((UnkStruct_004277C0_blk *)(t2 + 0x90))->field_18, name) == 0) {
             return (void *)t2;

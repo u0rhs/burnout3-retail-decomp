@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3ScrapeSystem::Render() -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3ScrapeSystem.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -71,7 +68,6 @@ public:
 class CB3ScrapeSystem {
 public:
     void Render();
-
     unsigned char pad_0[0x8A8C];
     CB3ScrapeEmitter * field_8A8C[32];
     int field_8B0C;
@@ -85,10 +81,10 @@ extern "C" int strcasecmp(const char *, const char *);
 // 0x00375AA0
 void CB3ScrapeSystem::Render()
 {
-    UnkStruct_00375AA0_1 * t0 = D_00518688.field_0;
     CB3ScrapeParams * const p = &D_01EA4910;
     int i;
     int t2;
+    UnkStruct_00375AA0_1 * t0 = D_00518688.field_0;
     for (i = 0; i < t0->field_8; i++) {
         t2 = t0->field_C[i].field_8;
         if (strcasecmp(((UnkStruct_00375AA0_blk *)(t2 + 0x90))->field_18, p->field_20) == 0) {

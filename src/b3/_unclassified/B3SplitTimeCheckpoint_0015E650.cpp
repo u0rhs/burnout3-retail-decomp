@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3SplitTimeCheckpoint::Prepare(CB3PlanarTriggerStruct*) -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3SplitTimeCheckpoint.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -35,7 +32,6 @@ struct UnkStruct_D_004B7100 {
 class CB3SplitTimeCheckpoint {
 public:
     bool Prepare(CB3PlanarTriggerStruct* p0);
-
     unsigned char pad_0[0x4];
     void * field_4;
 };
@@ -53,8 +49,9 @@ struct UnkStruct_0015E650_blk {
 
 static inline void * func_0015E650_inl1()
 {
+    int i;
     UnkStruct_0015E650_2 * t0 = D_00518688.field_0;
-    for (int i = 0; i < t0->field_8; i++) {
+    for (i = 0; i < t0->field_8; i++) {
         int t2 = t0->field_C[i].field_8;
         if (strcasecmp(((UnkStruct_0015E650_blk *)(t2 + 0x90))->field_18, &D_004B7100) == 0) {
             return (void *)t2;

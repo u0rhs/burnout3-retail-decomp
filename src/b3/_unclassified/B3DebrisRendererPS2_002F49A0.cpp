@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3DebrisArray::Construct(EDebrisGeometry) -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3DebrisRendererPS2.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -26,7 +23,6 @@ class CB3DebrisArray {
 public:
     void Construct(EDebrisGeometry p0);
     void ConstructGeometryData(EDebrisGeometry);
-
     unsigned char pad_0[0x14];
     int field_14;
     int field_18;
@@ -36,6 +32,8 @@ extern int _gaDebrisArrayParams[];  // [G] element count unknown
 
 extern "C" void * memset(void *, int, unsigned int);
 
+#pragma push
+#pragma opt_propagation off // [G] N182
 // 0x002F49A0
 void CB3DebrisArray::Construct(EDebrisGeometry p0)
 {
@@ -44,7 +42,10 @@ void CB3DebrisArray::Construct(EDebrisGeometry p0)
     int n = *pp << 6;
     int r1 = CB3EffectsManager::Alloc(n, 16);
     memset((void *)r1, 0, n);
-    int t1 = *pp;
+    int * t0;
+    t0 = &_gaDebrisArrayParams[p0];
+    int t1 = *t0;
     field_14 = r1;
     field_18 = t1;
 }
+#pragma pop

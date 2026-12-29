@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // func_00434DD0 -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -120,14 +117,15 @@ extern "C" void SetUVs__16CGt2dObjectImageFRCQ29GtMathPs26CGtV2dRCQ29GtMathPs26C
 // 0x00434DD0
 extern "C" void func_00434DD0(UnkStruct_00434DD0 * self, float f0)
 {
+    int i;
     UnkStruct_D_01E903E0 * const g = &D_01E903E0;
     float step = 3.0f * f0;
     for (int i = 0; i < 2; i++) {
         float * cur = &self->field_24[i];
         float * tgt = &self->field_2C[i];
-        if (!(*tgt <= *cur)) {
+        if (*tgt > *cur) {
             *cur = *cur + step;
-            if (!(*cur <= *tgt)) {
+            if (*cur > *tgt) {
                 *cur = *tgt;
             }
         } else if (*tgt < *cur) {
@@ -137,7 +135,7 @@ extern "C" void func_00434DD0(UnkStruct_00434DD0 * self, float f0)
             }
         }
     }
-    for (int i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         float t4 = D_004D1AA0.field_0;
         float t5 = self->field_24[i];
         float t6 = D_004D1A58.field_0;

@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3StaticTrack::RenderWater(float,const CB3BackdropObject&,const CB3BackdropObject*) -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3StaticTrackPS2.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -116,7 +113,6 @@ struct UnkStruct_0021D550_e6 {
 class CB3StaticTrack {
 public:
     void RenderWater(float p0, const CB3BackdropObject& p1, const CB3BackdropObject* p2);
-
     unsigned char pad_0[0x4];
     UnkStruct_0021D550_5 * field_4;
 };
@@ -150,6 +146,8 @@ static inline void func_0021D550_inl1()
         }
 }
 
+#pragma push
+#pragma opt_arithtransformation off // [G] N182
 // 0x0021D550
 void CB3StaticTrack::RenderWater(float p0, const CB3BackdropObject& p1, const CB3BackdropObject* p2)
 {
@@ -176,3 +174,4 @@ void CB3StaticTrack::RenderWater(float p0, const CB3BackdropObject& p1, const CB
         RenderStaticObject__14CB3StaticTrackFRC20CB3StaticTrackObject(this, &((UnkStruct_0021D550_e6 *)p1.field_4)[i2]);
     }
 }
+#pragma pop

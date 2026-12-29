@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // func_00427080 -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -19,7 +16,6 @@ enum EB3MenuCarClasses {};
 class CB3VehicleList {
 public:
     unsigned long GetCarID(EB3MenuCarClasses, int);
-
     unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
 };
 
@@ -120,6 +116,8 @@ static inline void * func_00427080_inl2(int n0, int p0)
     return v;
 }
 
+#pragma push
+#pragma opt_arithtransformation off // [G] N182
 // 0x00427080
 extern "C" void func_00427080(UnkStruct_00427080 * self, const CGtV2d & p0, const CGtV2d & p1, const CGtV2d & p2, const CGtV4d p3, int p4, int p5, int p6)
 {
@@ -135,3 +133,4 @@ extern "C" void func_00427080(UnkStruct_00427080 * self, const CGtV2d & p0, cons
         self, p0 - p2 * p1, p2, p3, func_004272A0, 64, 24);
     d.field_0 = CGtV2d(1.0f, 1.0f) / self->field_8;
 }
+#pragma pop

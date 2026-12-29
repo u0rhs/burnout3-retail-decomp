@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // func_003EA1D0 -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -58,6 +55,8 @@ extern "C" int FindChallengeIndex__25CB3HardCodedRaceStageListFUl(unsigned long)
 
 // 0x003EA1D0
 // [L] each level walks through a pointer-to-element local; the call result goes through a temp before ==.
+#pragma push
+#pragma opt_propagation off // [G] N182
 extern "C" void * func_003EA1D0(int n0)
 {
     for (int i = 0; i < D_00518690.field_0->field_8; i++) {
@@ -65,7 +64,8 @@ extern "C" void * func_003EA1D0(int n0)
         for (int i1 = 0; i1 < e0->field_4; i1++) {
             UnkStruct_003EA1D0_e1 * e1 = &e0->field_0[i1];
             for (int i2 = 0; i2 < e1->field_14; i2++) {
-                UnkStruct_003EA1D0_e2 * e2 = &e1->field_10[i2];
+                UnkStruct_003EA1D0_e2 * *t0 = &e1->field_10;
+                UnkStruct_003EA1D0_e2 * e2 = &(*t0)[i2];
                 int r = FindChallengeIndex__25CB3HardCodedRaceStageListFUl(e2->field_34->field_8);
                 if (r == n0) {
                     return e2;
@@ -75,3 +75,4 @@ extern "C" void * func_003EA1D0(int n0)
     }
     return 0;
 }
+#pragma pop

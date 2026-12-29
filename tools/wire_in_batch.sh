@@ -4666,3 +4666,7 @@ cp build/mw/ustrFromFloat.o build/assembly/asm/b3/_unclassified/ustrFromFloat.o
 cp build/mw/PrintReal__10CGtUnicodeFPUsfi.o build/assembly/asm/b3/_unclassified/PrintReal__10CGtUnicodeFPUsfi.o
 cp build/mw/AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki.o build/assembly/asm/b3/_unclassified/AcquireBlock__19CB3MemoryManagerPS2F14EB3MemoryBlocki.o
 cp build/mw/GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock.o build/assembly/asm/b3/_unclassified/GetBlockSize__19CB3MemoryManagerPS2CF14EB3MemoryBlock.o
+cp build/mw/func_00450EF0.o build/assembly/asm/b3/_unclassified/func_00450EF0.o
+cp build/mw/func_003FACC0.o build/assembly/asm/b3/_unclassified/func_003FACC0.o
+cp build/mw/Create__17CB3TrafficVehicleF25ETrafficVehicleCategoriesUc.o build/assembly/asm/b3/_unclassified/Create__17CB3TrafficVehicleF25ETrafficVehicleCategoriesUc.o
+cp build/mw/Prepare__18CB3OnlineLobbyPageFPc.o build/assembly/asm/b3/_unclassified/Prepare__18CB3OnlineLobbyPageFPc.o

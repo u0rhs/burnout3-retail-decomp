@@ -1,15 +1,3 @@
-// NONMATCHING: Create__17CB3TrafficVehicleF25ETrafficVehicleCategoriesUc -- retail 199 / ours 198 instructions, 1 in changed runs
-// pass2e: negated Z through static inline func_001864F0_inl3 returning -v->Z() (ZAxisType by value) gives retail's dead 0x70 slot; lane slots now match. Left (1): retail reloads the 0.1f literal (lwc1 gp) in the out-of-line field_120 clamp block, ours reuses f0 (tried literal at each use, field re-read, T& r, clamp inline, fresh temp)
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
-// repair1: compiles again (local ZAxisType operator- dropped: the header's ZAxisType::operator-() is this function's body); 0.2f written at each use, field_173 > 5 && < 11 (slti at), &D_01D9BB10[i] element pointer (lwc1 0x88(v1)), 5 N140 pads for retail's 0x150 frame. Left (5): one dead slot sits above the 169C/16A0 lane copies instead of at sp+0x70 between them and the negated copy (lane slots 0x10 low), and retail reloads the 0.1f literal in the out-of-line field_120 clamp block
-
-// lit4fix: .lit4 externs rewritten as literals; was: a189: 35 instrs differ, logic complete. Left: (1) frame 0x110 vs retail 0x150 (retail has ~4 more 16B slots incl. one at sp+0x70 between the Z-lane copies; N140 pad objects did not change ours), lane slot offsets follow; (2) retail loads the 8 gp D_004E* floats before the swc1 run, ours load/store p
-
-// CB3TrafficVehicle::Create(ETrafficVehicleCategories,unsigned char) -- hand-written (a189); the lifter refused it.
-// [C] name: the mangled symbol in retail's tables. Layout [G] from instruction widths; field names are placeholders.
 #include "b3/GtMathPs2.h"
 
 using namespace GtMathPs2;
@@ -134,7 +122,7 @@ int CB3TrafficVehicle::Create(ETrafficVehicleCategories p0, unsigned char p1)
     field_150 = 0.0f;
     if (field_B0 != 0) {
         float t0 = field_B0->field_18;
-        float t1 = 0.1f;
+        const float t1 = 0.1f;
         field_120 = t0;
         if (t0 < t1) {
             field_120 = 0.1f;
@@ -208,4 +196,3 @@ int CB3TrafficVehicle::Create(ETrafficVehicleCategories p0, unsigned char p1)
     }
     return 1;
 }
-

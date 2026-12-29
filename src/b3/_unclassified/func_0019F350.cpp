@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // func_0019F350 -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -48,8 +45,9 @@ struct UnkStruct_0019F350 {
 // 0x0019F350
 extern "C" void func_0019F350(UnkStruct_0019F350 * self)
 {
+    int i;
     UnkStruct_0019F350_e2* t = &self->field_4[self->field_1C].field_14;
-    for (int i = 0; i < self->field_12; i++) {
+    for (i = 0; i < self->field_12; i++) {
         t->field_2C[self->field_10 + i].field_C = self->field_4[self->field_1C].field_64;
     }
 }

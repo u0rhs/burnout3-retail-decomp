@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3RadialBlur::Prepare() -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3RadialBlurPS2.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -39,9 +36,9 @@ int CB3RadialBlur::Prepare()
     field_20.SetY(0.0f);
     field_20.SetZ(0.0f);
     field_30 = 0;
-    UnkStruct_002FAD90_3 * t0 = D_00518688.field_0;
     int t2;
     int i;
+    UnkStruct_002FAD90_3 * t0 = D_00518688.field_0;
     for (i = 0; i < t0->field_8; i++) {
         t2 = t0->field_C[i].field_8;
         if (strcasecmp(((UnkStruct_002FAD90_blk *)(t2 + 0x90))->field_18, &D_004C4540) == 0) {

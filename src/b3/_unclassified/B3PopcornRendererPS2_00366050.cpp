@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3PopcornArray::Prepare() -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3PopcornRendererPS2.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -44,7 +41,6 @@ struct UnkStruct_00366050_blk {
 class CB3PopcornArray {
 public:
     int Prepare();
-
     unsigned char pad_0[0x1C];
     UnkStruct_00366050_q * field_1C;
     unsigned char pad_20[0x4];
@@ -70,6 +66,8 @@ static inline int func_00366050_inl1(const char * name)
     return 0;
 }
 
+#pragma push
+#pragma opt_arithtransformation off // [G] N182
 // 0x00366050
 int CB3PopcornArray::Prepare()
 {
@@ -80,3 +78,4 @@ int CB3PopcornArray::Prepare()
     field_28 = 0;
     return 1;
 }
+#pragma pop

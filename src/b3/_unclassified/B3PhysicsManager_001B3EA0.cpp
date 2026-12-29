@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // CB3PhysicsManager::UpdateNearMissArray() -- tiny-function batch (tools/tiny_batch.py, lifted).
 // [C] name: the mangled symbol in retail's tables (high); file: research/retail_names.csv -> B3PhysicsManager.cpp.
 // Area not evidenced, so _unclassified/ (docs/conventions.md). Classes and structs are declared here with only
@@ -12,7 +9,6 @@
 
 #include "b3/GtMathPs2.h"
 using namespace GtMathPs2;
-
 
 class CB3PhysicsManager;
 struct UnkStruct_001B3EA0_m;
@@ -45,7 +41,6 @@ struct UnkStruct_001B3EA0_e {
 class CB3PhysicsManager {
 public:
     void UpdateNearMissArray();
-
     unsigned char field_0[6][16];               // [G] per-car near-miss index lists (16 entries)
     unsigned char field_60[0x10];               // [G] per-car list lengths
     UnkStruct_001B3EA0_e field_70[6];           // [G] element count unknown
@@ -60,7 +55,7 @@ void CB3PhysicsManager::UpdateNearMissArray()
     int n = D_0064D37C.field_0;
     for (int i = 0; i < n; i++) {
         field_60[i] = 0;
-        for (int j = 0; j < field_E620C; j++) {
+        for (int j = 0; (j < field_E620C) != 0; j++) {
             CGtV3d d = field_70[i].field_4->field_30 - field_E6100[j]->field_204->field_30;
             if (DotProduct(d, d) < 256.0f) {
                 if (field_60[i] < 16) {

@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // func_0024B2A0 -- tiny-function batch (tools/tiny_batch.py, lifted).
 // Unnamed in every table, so a placeholder with C linkage (the asm label); file and Area unknown, so
 // _unclassified/. Structs are declared with only the fields touched; every type is [G] (instruction
@@ -23,7 +20,6 @@ struct UnkStruct_D_01D9B950;
 class CB3GraphicsManager {
 public:
     u_long128 CopyTextureAs32Bit(CGtTexture*, unsigned int, unsigned int);
-
     unsigned char pad_0[0x10];  // [G] size: absolute addressing needs > 8 bytes (N50)
 };
 
@@ -78,8 +74,9 @@ struct UnkStruct_0024B2A0_blk {
 
 static inline CGtTexture * func_0024B2A0_inl1(const void * name)
 {
+    int i;
     UnkStruct_0024B2A0_2 * t0 = D_00518688.field_0;
-    for (int i = 0; i < t0->field_8; i++) {
+    for (i = 0; i < t0->field_8; i++) {
         int t2 = t0->field_C[i].field_8;
         if (strcasecmp(((UnkStruct_0024B2A0_blk *)(t2 + 0x90))->field_18, name) == 0) {
             return (CGtTexture *)t2;

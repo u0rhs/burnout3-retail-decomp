@@ -1,9 +1,3 @@
-// NONMATCHING: func_00450EF0 -- retail 495 / ours 485 instructions, 189 in changed runs
-// a179: logic complete from m2c (stat-column text selector: kind switch 1/2/4/8/0x10/0x20/0x40/0x80/0x100/0x200, local/net/rec6 record pointers, nested switch on func_003CCFB0 result 4/5/6 -> 0x9E0/0x9DE/0x9DF), 485 vs 495 instrs, 189 changed. Not matched: s-register assignment (retail slot=s0,res=s1,net=s2,loc=s3,player=s4,kind=s5,rec6=s6,online=s7,id=fp; ours differs, declaration-order permutations had no effect), frame 0xA0 vs 0x90 (retail saves fp, ours one fewer register -> something extra is live: probably the id loop var and rec6/net/loc all live at once), and 10 fewer instructions (retail does not merge the repeated 'store kind to slot; return string 0x9E1' tails and keeps per-case null tests in separate blocks). Needs a different case-body shape (probably an inline helper per column kind).
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: unreviewed (tagged mechanically 2026-10-30, tools/tag_nonmatching_track.py)
-
 struct UnkStruct_00450EF0_vo {
     virtual void vfunc_8();
     virtual void vfunc_C();
@@ -50,8 +44,8 @@ struct UnkStruct_00450EF0_vo {
 struct UnkStruct_00450EF0_pad { unsigned char pad_0[0x1B4]; UnkStruct_00450EF0_vo * field_1B4; };
 struct UnkStruct_D_0051BA88 { UnkStruct_00450EF0_pad * field_0; unsigned char pad_4[0xC]; };
 struct UnkStruct_00450EF0_loc {
-    int field_0;
-    unsigned char pad_4[8];
+    short field_0;
+    unsigned char pad_2[10];
     float field_C;
     unsigned char pad_10[0x3C];
     int field_4C;
@@ -83,7 +77,7 @@ struct UnkStruct_00450EF0_net {
 struct UnkStruct_00450EF0_rec { unsigned char pad_0[0x3C]; unsigned char field_3C; unsigned char pad_3D[3]; int field_40; };
 struct UnkStruct_00450EF0 {
     unsigned char pad_0[0x1D8];
-    short field_1D8[1][2];
+    short field_1D8[2][2];
 };
 struct UnkStruct_Pad16 { unsigned char pad_0[0x10]; };
 struct UnkStruct_D_byte { unsigned char field_0; unsigned char pad_1[0xF]; };
@@ -112,21 +106,33 @@ extern "C" void PrintInt__10CGtUnicodeFPUsii(void *, int, int, int);
 extern "C" void * func_00271A00(void *, int);
 extern "C" void * func_003B8550(void *, float);
 extern "C" void * func_003B84F0(void *, int);
-extern "C" int func_003CCFB0(void *, int, int);
+extern "C" int func_003CCFB0(void *, int, unsigned char);
 
+static inline int GetOtherPlayer(int p) {
+    if (p == 0) return 1;
+    return 0;
+}
+
+#pragma push
+#pragma opt_rebuildconditionals off // [G] N182
+#pragma opt_loop_invariants off // [G] N182
 // 0x00450EF0
 extern "C" void * func_00450EF0(UnkStruct_00450EF0 *self, int col, int kind, int player)
 {
     UnkStruct_00450EF0_rec *s6 = 0;
+    UnkStruct_00450EF0_loc *s3 = 0;
+    UnkStruct_00450EF0_net *s2 = 0;
     void *res = 0;
     unsigned char online = D_01E65499.field_0;
-    short *slot = &self->field_1D8[col][player];
-    UnkStruct_00450EF0_net *s2;
-    UnkStruct_00450EF0_loc *s3;
+    unsigned int base = col * 4;
+    base += (unsigned int)self;
+    unsigned int p2 = player * 2;
+    p2 += base;
+    short *slot = (short *)(p2 + 0x1D8);
     *slot = 0x400;
     if (online == 0) {
-        s2 = 0;
         s3 = (UnkStruct_00450EF0_loc *)((char *)&D_00522660 + player * 0x27D0 + 0x12C410);
+        s2 = 0;
     } else {
         UnkStruct_00450EF0_vo *vo = D_0051BA88.field_0->field_1B4;
         if (vo->vfunc_9C() == 4 && (func_0026C8C0(&D_01E32AE0) == 0 || D_0051BA88.field_0->field_1B4->field_73 == 0)) {
@@ -157,43 +163,66 @@ extern "C" void * func_00450EF0(UnkStruct_00450EF0 *self, int col, int kind, int
         }
     }
     switch (kind) {
+    case 0x400:
+    case 0:
+        break;
     case 1: {
         int v = 0;
-        res = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 16);
+        void *tmp = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 16);
+        res = tmp;
         if (D_01ECDAC1.field_0 != 0) v = D_0051B978.field_0;
         else if (s3 != 0) v = s3->field_4C;
         else if (s2 != 0) v = s2->field_40;
-        ustrFromInt(res, v, 1, 0);
-        return res;
+        ustrFromInt(tmp, v, 1, 0);
+        break;
     }
     case 2:
         return func_00271A00(&D_0051BA44, s3->field_0 + 0x25F);
     case 4:
-        if (s3 != 0) return func_003B8550(&D_01E90438, s3->field_C);
-        if (s2 != 0) return func_003B8550(&D_01E90438, s2->field_1C);
+        if (s3 != 0) {
+            res = func_003B8550(&D_01E90438, s3->field_C);
+            break;
+        }
+        if (s2 != 0) {
+            res = func_003B8550(&D_01E90438, s2->field_1C);
+            break;
+        }
         *slot = kind;
         return func_00271A00(&D_0051BA44, 0x9E1);
     case 8: {
         int v = 0;
-        res = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 16);
+        void *tmp = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 16);
+        res = tmp;
         if (D_01ECDAC1.field_0 != 0) v = D_0051B97C.field_0;
         else if (s3 != 0) v = s3->field_68;
         else if (s2 != 0) v = s2->field_24;
-        PrintInt__10CGtUnicodeFPUsii(res, v, 1, 0);
-        return res;
+        PrintInt__10CGtUnicodeFPUsii(tmp, v, 1, 0);
+        break;
     }
     case 0x10:
-        if (s3 != 0) return func_003B84F0(&D_01E90438, s3->field_84);
-        if (s2 != 0) return func_003B84F0(&D_01E90438, s2->field_2C);
+        if (s3 != 0) {
+            res = func_003B84F0(&D_01E90438, s3->field_84);
+            break;
+        }
+        if (s2 != 0) {
+            res = func_003B84F0(&D_01E90438, s2->field_2C);
+            break;
+        }
         *slot = kind;
         return func_00271A00(&D_0051BA44, 0x9E1);
     case 0x20:
-        if (s3 != 0) return func_003B84F0(&D_01E90438, s3->field_90);
-        if (s2 != 0) return func_003B84F0(&D_01E90438, s2->field_38);
+        if (s3 != 0) {
+            res = func_003B84F0(&D_01E90438, s3->field_90);
+            break;
+        }
+        if (s2 != 0) {
+            res = func_003B84F0(&D_01E90438, s2->field_38);
+            break;
+        }
         *slot = kind;
         return func_00271A00(&D_0051BA44, 0x9E1);
     case 0x40: {
-        int a2 = 0;
+        unsigned char a2 = 0;
         if (D_01ECDAC9.field_0 != 0) {
             if (online != 0) {
                 if (player == 0) {
@@ -203,11 +232,16 @@ extern "C" void * func_00450EF0(UnkStruct_00450EF0 *self, int col, int kind, int
                     a2 = D_0064EB04.field_0;
                 }
             } else {
-                int a0 = player == 0 ? 1 : 0;
+                int a0;
+                if (player == 0) {
+                    a0 = (player * 0) + 1;
+                } else {
+                    a0 = 0;
+                }
                 a2 = *((unsigned char *)&D_00522660 + a0 * 0x27D0 + 0x12C4A4);
             }
         }
-        if ((a2 & 0xFF) != 0xFF) {
+        if (a2 != 0xFF) {
             int r;
             if (online != 0) {
                 if (player == 0) {
@@ -247,38 +281,50 @@ extern "C" void * func_00450EF0(UnkStruct_00450EF0 *self, int col, int kind, int
         return func_00271A00(&D_0051BA44, 0x9E1);
     }
     case 0x80:
-        if (s3 != 0) return func_003B84F0(&D_01E90438, s3->field_98);
-        if (s2 != 0) return func_003B84F0(&D_01E90438, s2->field_40);
+        if (s3 != 0) {
+            res = func_003B84F0(&D_01E90438, s3->field_98);
+            break;
+        }
+        if (s2 != 0) {
+            res = func_003B84F0(&D_01E90438, s2->field_40);
+            break;
+        }
         *slot = kind;
         return func_00271A00(&D_0051BA44, 0x9E1);
     case 0x100:
-        if (player == 0) {
-            if (online != 0 && s6 == 0) {
-                *slot = kind;
-                return func_00271A00(&D_0051BA44, 0x9E1);
-            }
-            if (online != 0 && D_0051BA88.field_0->field_1B4->field_72 == 0) {
-                *slot = kind;
-                return func_00271A00(&D_0051BA44, 0x9E1);
-            }
-            int v;
-            if (online != 0) v = s6->field_40;
-            else v = D_006512D8.field_0;
-            return func_003B84F0(&D_01E90438, s3->field_98 + v);
+        if (player != 0) {
+            return 0;
         }
-        return 0;
-    case 0x200:
-        res = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 16);
+        if (online != 0 && s6 == 0) {
+            *slot = kind;
+            return func_00271A00(&D_0051BA44, 0x9E1);
+        }
+        if (online != 0 && D_0051BA88.field_0->field_1B4->field_72 == 0) {
+            *slot = kind;
+            return func_00271A00(&D_0051BA44, 0x9E1);
+        }
+        {
+            int v;
+            if (online != 0) v = s3->field_98 + s6->field_40;
+            else v = s3->field_98 + D_006512D8.field_0;
+            res = func_003B84F0(&D_01E90438, v);
+            break;
+        }
+    case 0x200: {
+        void *tmp = AllocUTF16String__19CB3MenuStringBufferFi(&D_01E90438, 16);
+        res = tmp;
         if (s3 != 0) {
-            PrintInt__10CGtUnicodeFPUsii(res, s3->field_88, 1, 0);
-            return res;
+            PrintInt__10CGtUnicodeFPUsii(tmp, s3->field_88, 1, 0);
+            break;
         }
         if (s2 != 0) {
-            PrintInt__10CGtUnicodeFPUsii(res, s2->field_30, 1, 0);
-            return res;
+            PrintInt__10CGtUnicodeFPUsii(tmp, s2->field_30, 1, 0);
+            break;
         }
         *slot = kind;
         return func_00271A00(&D_0051BA44, 0x9E1);
     }
+    }
     return res;
 }
+#pragma pop

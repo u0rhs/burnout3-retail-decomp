@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // B3ProgressionDataStruct.cpp -- translation unit regrouped by tools/tu_merge.py from 1 proven function(s) (tools/tiny_batch.py).
 // [C]/[L] membership: 1 function(s) named in research/retail_names.csv -> B3ProgressionDataStruct.cpp.
 // Area: src/b3/SharedClasses/ProgressionData, [L] Revenge (SLUS_212.42) SharedClasses/ProgressionData/B4ProgressionDataStruct.cpp.
@@ -37,10 +34,11 @@ extern "C" void Fixup__24CB3ProgressionDataStructFUi(UnkStruct_00367E70 * self, 
     for (int i = 0; i < self->field_8; i++) {
         UnkStruct_00367E70_e0 * e = &self->field_4[i];
         e->field_0 = (UnkStruct_00367E70_e1 *)((char *)e->field_0 + p0);
-        for (int j = 0; j < e->field_4; j++) {
+        for (int j = 0; (j < e->field_4) != 0; j++) {
+            int k;
             UnkStruct_00367E70_e1 * e2 = &e->field_0[j];
             e2->field_10 = (UnkStruct_00367E70_e2 *)((char *)e2->field_10 + p0);
-            int k = 0;
+            k = 0;
             if (0 < e2->field_14) {
                 for (; k < e2->field_14; k++) {
                     e2->field_10[k].field_34 += p0;

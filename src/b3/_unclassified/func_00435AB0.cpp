@@ -1,6 +1,3 @@
-// BUILD-HOST: wine
-// N165 [C]: temporary exception -- this source matches retail only under wine; under the reference host
-// (native Windows / wibo) two registers swap. To do: re-shape the source to match natively, then drop the marker.
 // Hand-written; the lifter refused it (HUD component prepare: find-by-name as a static inline helper (N113); &D_0066A4C0 as a const pointer; shadow declared before scene but assigned after it (register order + schedule); scene elements 0x70 bytes; GetString by its label func_00271A00).
 
 #include "b3/GtMathPs2.h"
@@ -118,6 +115,8 @@ static inline CGtTexture * func_00435AB0_inl1(const char * name)
     return 0;
 }
 
+#pragma push
+#pragma opt_arithtransformation off // [G] N182
 // 0x00435AB0
 extern "C" int func_00435AB0(UnkStruct_00435AB0 * self, int p0, int p1, int p2)
 {
@@ -141,3 +140,4 @@ extern "C" int func_00435AB0(UnkStruct_00435AB0 * self, int p0, int p1, int p2)
                              CGtV2d(0.0f, 0.0f), CGtV2d(1.0f, 1.0f), 0);
     return 1;
 }
+#pragma pop
