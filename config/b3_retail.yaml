@@ -4905,7 +4905,7 @@ segments:
       - [0x33B4A0, asm, b3/_unclassified/func_0043B4A0]
       - [0x33B770, asm, game/unit_0043B770]
       - [0x33BC30, asm, b3/_unclassified/func_0043BC30]
-      - [0x33BC90, asm, game/unit_0043BC90]
+      - [0x33BC90, asm, b3/_unclassified/func_0043BC90]
       - [0x33C350, asm, b3/_unclassified/func_0043C350]
       - [0x33C360, asm, b3/_unclassified/func_0043C360]
       - [0x33C3C0, asm, b3/_unclassified/func_0043C3C0]
