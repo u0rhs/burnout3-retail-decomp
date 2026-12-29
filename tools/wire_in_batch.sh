@@ -4658,3 +4658,6 @@ cp build/mw/BuildFileName__13CGTFileSystemFPciPCcPCcc.o build/assembly/asm/b3/_u
 cp build/mw/ConvertUTF8toUTF16Fast__10CGtUnicodeFPCUcPUsi.o build/assembly/asm/b3/_unclassified/GtUnicode_00213BE0.o
 cp build/mw/func_0043CCE0.o build/assembly/asm/b3/_unclassified/func_0043CCE0.o
 cp build/mw/Register__24CB3RaceCarPhysicsAttribsFP17CB3VehiclePhysics.o build/assembly/asm/b3/_unclassified/Register__24CB3RaceCarPhysicsAttribsFP17CB3VehiclePhysics.o
+cp build/mw/func_001C7880.o build/assembly/asm/b3/_unclassified/func_001C7880.o
+cp build/mw/ustrFromInt.o build/assembly/asm/b3/_unclassified/ustrFromInt.o
+cp build/mw/func_001CFD20.o build/assembly/asm/b3/_unclassified/func_001CFD20.o
