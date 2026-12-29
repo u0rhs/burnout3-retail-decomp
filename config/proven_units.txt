@@ -4824,3 +4824,10 @@
 0x4DCD10,0x184,1,func_004DCD10,src/b3/_unclassified/func_004DCD10.cpp
 0x4D6190,0x994,1,func_004D6190,src/b3/_unclassified/func_004D6190.cpp
 0x4DD270,0xE8,1,func_004DD270,src/b3/_unclassified/func_004DD270.cpp
+0x14BB80,0xA5C,1,CalculateNextTargetPosition__11CB3AITargetFv,src/b3/_unclassified/CalculateNextTargetPosition__11CB3AITargetFv.cpp
+0x2C00C0,0x1DC,1,HeadsetControlMessageArrivedCallback__17CGtNetworkHeadsetFP17CGtNetworkMessageiPv,src/b3/_unclassified/HeadsetControlMessageArrivedCallback__17CGtNetworkHeadsetFP17CGtNetworkMessageiPv.cpp
+0x42B7C0,0x4A8,1,func_0042B7C0,src/b3/_unclassified/func_0042B7C0.cpp
+0x1D41E0,0x3C4,1,PrepareHardware__7CB3GameFv,src/b3/_unclassified/PrepareHardware__7CB3GameFv.cpp
+0x2C0DF0,0x4B8,1,func_002C0DF0,src/b3/_unclassified/func_002C0DF0.cpp
+0x3D1CA0,0x258,1,func_003D1CA0,src/b3/_unclassified/func_003D1CA0.cpp
+0x1AB090,0x90,1,func_001AB090,src/b3/_unclassified/func_001AB090.cpp

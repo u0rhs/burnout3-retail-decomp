@@ -1,12 +1,3 @@
-// NONMATCHING: CalculateNextTargetPosition__11CB3AITargetFv -- retail 663 / ours 663 instructions, 29 in changed runs
-// draftAA ab7a: 663/663, 29 changed. Left: s0-s3 permutation in the else branch (retail seg s0, lane s1, lbSuccess+loop1 n s2, l s3; ours lbSuccess/n s0, l s1, seg s2, lane s3). Fixed: int next/lnEnd (double andi), l-before-n decl in loops (loop 2 regs), lane arg via accessor inline (retail does not CSE the top lane load into the call arg). Tried: decl orders, int lbSuccess, else-assign, function-top decls, shared loop vars, loop-as-inline -- no change
-// Archived near-miss (not built, not counted): the logic is believed right, codegen still differs.
-// TRACK: near
-// EQUIV: [L] written from the retail asm; every branch, call argument and store accounted for (Ghidra 0014BB80 cross-checked)
-
-// CalculateNextTargetPosition__11CB3AITargetFv -- CB3AITarget::CalculateNextTargetPosition() @ 0x0014BB80
-// [C] name: config/symbol_addrs_b3names.txt; [L] Revenge counterpart CB4AITarget::CalculateNextTargetPosition
-// (research stabs). Hand-written from the retail asm; field names are placeholders, types [G] (widths).
 #include "b3/GtMathPs2.h"
 using GtMathPs2::CGtV3d;
 
@@ -30,7 +21,6 @@ public:
     unsigned short IncrementSegmentIndexClamped(unsigned short, short) const;
     int SegmentAIsInfrontOfSegmentB(unsigned short, unsigned short) const;
     static bool LaneIsDriveable(unsigned char, unsigned short, unsigned short);
-
     unsigned char pad_0[0x4];
     UnkStruct_0014BB80_laneinfo * field_4;
 };
@@ -52,7 +42,6 @@ public:
     void CalculateEdgePosition(unsigned short, unsigned short, int, CGtV3d *, unsigned char *, unsigned short *);
     int LaneIsUndesirable(const CB3AILane *, unsigned short, unsigned short) const;
     bool FindNextCorner(const CB3AILane *, unsigned short, unsigned short *, unsigned short *, unsigned short *, float *, float *, float *, EAITargetTurn *, EAITargetCornerState *, bool *, bool *);
-
     unsigned char pad_0[0x1D4];
     CB3AILane * field_1D4;
     unsigned short field_1D8;
@@ -96,41 +85,6 @@ public:
     unsigned short field_2A6;
 };
 
-static inline void func_0014BB80_inl1(CB3AITarget *self)
-{
-    self->FillInTargetPosition();
-    self->field_1DC = GetLeftFrac__9CB3AILaneCFUsQ29GtMathPs26CGtV3df(self->field_1D4, self->field_210, &self->field_200, 0.0f);
-}
-
-static inline void func_0014BB80_inl2(CB3AITarget *self)
-{
-    if (self->field_1F4 == 2) {
-        self->CalculateNearEdgePosition(self->field_214, self->field_1D8, 2, &self->field_220, &self->field_260, &self->field_264);
-        self->CalculateNearEdgePosition(self->field_218, self->field_216, 2, &self->field_240, &self->field_262, &self->field_268);
-        self->CalculateEdgePosition(self->field_216, self->field_214, 1, &self->field_230, &self->field_261, &self->field_266);
-        self->field_26C = 2;
-        self->field_270 = 1;
-        self->field_274 = 2;
-    } else {
-        self->CalculateNearEdgePosition(self->field_214, self->field_1D8, 1, &self->field_220, &self->field_260, &self->field_264);
-        self->CalculateNearEdgePosition(self->field_218, self->field_216, 1, &self->field_240, &self->field_262, &self->field_268);
-        self->CalculateEdgePosition(self->field_216, self->field_214, 2, &self->field_230, &self->field_261, &self->field_266);
-        self->field_26C = 1;
-        self->field_270 = 2;
-        self->field_274 = 1;
-    }
-}
-
-static inline void func_0014BB80_inl3(CB3AITarget *self)
-{
-    self->field_260 = 0xFF;
-    self->field_264 = 0xFFFF;
-    self->field_261 = 0xFF;
-    self->field_266 = 0xFFFF;
-    self->field_262 = 0xFF;
-    self->field_268 = 0xFFFF;
-}
-
 static inline const CB3AILane *func_0014BB80_inl5(const CB3AITarget *self) { return self->field_1D4; }
 
 static inline bool func_0014BB80_inl4(CB3AITarget *self)
@@ -149,14 +103,17 @@ static inline bool func_0014BB80_inl4(CB3AITarget *self)
 }
 
 // 0x0014BB80
-void CB3AITarget::CalculateNextTargetPosition()
+    void CB3AITarget::CalculateNextTargetPosition()
 {
+    unsigned char l;
+    unsigned short n;
     if ((unsigned int)field_1FC < 2) {
         switch (field_1F8) {
         case 0:
             return;
         case 1:
-            func_0014BB80_inl1(this);
+            this->FillInTargetPosition();
+            this->field_1DC = GetLeftFrac__9CB3AILaneCFUsQ29GtMathPs26CGtV3df(this->field_1D4, this->field_210, &this->field_200, 0.0f);
             break;
         case 2: {
             bool b0, b1;
@@ -194,11 +151,32 @@ void CB3AITarget::CalculateNextTargetPosition()
                 field_1FC = state;
                 field_213 = b0;
                 field_1F3 = b1;
-                func_0014BB80_inl3(this);
-                func_0014BB80_inl2(this);
-                func_0014BB80_inl1(this);
+                this->field_260 = 0xFF;
+                this->field_264 = 0xFFFF;
+                this->field_261 = 0xFF;
+                this->field_266 = 0xFFFF;
+                this->field_262 = 0xFF;
+                this->field_268 = 0xFFFF;
+                if (this->field_1F4 == 2) {
+                    this->CalculateNearEdgePosition(this->field_214, this->field_1D8, 2, &this->field_220, &this->field_260, &this->field_264);
+                    this->CalculateNearEdgePosition(this->field_218, this->field_216, 2, &this->field_240, &this->field_262, &this->field_268);
+                    this->CalculateEdgePosition(this->field_216, this->field_214, 1, &this->field_230, &this->field_261, &this->field_266);
+                    this->field_26C = 2;
+                    this->field_270 = 1;
+                    this->field_274 = 2;
+                } else {
+                    this->CalculateNearEdgePosition(this->field_214, this->field_1D8, 1, &this->field_220, &this->field_260, &this->field_264);
+                    this->CalculateNearEdgePosition(this->field_218, this->field_216, 1, &this->field_240, &this->field_262, &this->field_268);
+                    this->CalculateEdgePosition(this->field_216, this->field_214, 2, &this->field_230, &this->field_261, &this->field_266);
+                    this->field_26C = 1;
+                    this->field_270 = 2;
+                    this->field_274 = 1;
+                }
+                this->FillInTargetPosition();
+                this->field_1DC = GetLeftFrac__9CB3AILaneCFUsQ29GtMathPs26CGtV3df(this->field_1D4, this->field_210, &this->field_200, 0.0f);
             } else {
-                func_0014BB80_inl1(this);
+                this->FillInTargetPosition();
+                this->field_1DC = GetLeftFrac__9CB3AILaneCFUsQ29GtMathPs26CGtV3df(this->field_1D4, this->field_210, &this->field_200, 0.0f);
             }
             break;
         }
@@ -215,10 +193,11 @@ void CB3AITarget::CalculateNextTargetPosition()
         if (!lbSuccess) {
             do {
                 UnkStruct_0014BB80_seg *p = &field_1D4->field_4->field_8[field_1D8];
-                unsigned char l = p->field_4;
-                unsigned short n = p->field_6;
+                int lnDelta;
+                l = p->field_4;
+                n = p->field_6;
                 int lnEnd = n + 8;
-                int lnDelta = (unsigned short)lnEnd - n;
+                lnDelta = (unsigned short)lnEnd - n;
                 int flags;
                 if (lnDelta < 0) lnDelta += D_00522660.field_2C[l].field_4->field_C;
                 if (!CB3AILane::LaneIsDriveable(l, n, lnDelta)) {
@@ -269,29 +248,51 @@ void CB3AITarget::CalculateNextTargetPosition()
             field_214 = field_1D8;
             field_218 = field_1D4->field_4->field_C - 1;
             field_216 = (field_214 + field_218) / 2;
-            field_298 = field_29C = 5000;
+            field_29C = field_298 = 5000;
             field_2A0 = 0.1f;
             field_1F4 = (EAITargetTurn)0;
             field_1FC = (EAITargetCornerState)1;
             field_213 = 0;
         }
-        func_0014BB80_inl3(this);
+        this->field_260 = 0xFF;
+        this->field_264 = 0xFFFF;
+        this->field_261 = 0xFF;
+        this->field_266 = 0xFFFF;
+        this->field_262 = 0xFF;
+        this->field_268 = 0xFFFF;
         if (field_1F4 != 0) {
-            func_0014BB80_inl2(this);
+            if (this->field_1F4 == 2) {
+                this->CalculateNearEdgePosition(this->field_214, this->field_1D8, 2, &this->field_220, &this->field_260, &this->field_264);
+                this->CalculateNearEdgePosition(this->field_218, this->field_216, 2, &this->field_240, &this->field_262, &this->field_268);
+                this->CalculateEdgePosition(this->field_216, this->field_214, 1, &this->field_230, &this->field_261, &this->field_266);
+                this->field_26C = 2;
+                this->field_270 = 1;
+                this->field_274 = 2;
+            } else {
+                this->CalculateNearEdgePosition(this->field_214, this->field_1D8, 1, &this->field_220, &this->field_260, &this->field_264);
+                this->CalculateNearEdgePosition(this->field_218, this->field_216, 1, &this->field_240, &this->field_262, &this->field_268);
+                this->CalculateEdgePosition(this->field_216, this->field_214, 2, &this->field_230, &this->field_261, &this->field_266);
+                this->field_26C = 1;
+                this->field_270 = 2;
+                this->field_274 = 1;
+            }
         }
         if (field_1D4->SegmentAIsInfrontOfSegmentB(field_1D8, field_216)) {
             field_1F8 = 2;
             field_210 = field_218;
-            func_0014BB80_inl1(this);
+            this->FillInTargetPosition();
+            this->field_1DC = GetLeftFrac__9CB3AILaneCFUsQ29GtMathPs26CGtV3df(this->field_1D4, this->field_210, &this->field_200, 0.0f);
         } else if (field_1D4->SegmentAIsInfrontOfSegmentB(field_1D8, field_214)) {
             field_1F8 = 1;
             field_210 = field_216;
-            func_0014BB80_inl1(this);
+            this->FillInTargetPosition();
+            this->field_1DC = GetLeftFrac__9CB3AILaneCFUsQ29GtMathPs26CGtV3df(this->field_1D4, this->field_210, &this->field_200, 0.0f);
         } else {
             field_1F8 = 0;
             field_210 = field_214;
             field_212 = 0;
-            func_0014BB80_inl1(this);
+            this->FillInTargetPosition();
+            this->field_1DC = GetLeftFrac__9CB3AILaneCFUsQ29GtMathPs26CGtV3df(this->field_1D4, this->field_210, &this->field_200, 0.0f);
         }
     }
 }

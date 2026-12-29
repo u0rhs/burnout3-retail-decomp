@@ -4752,3 +4752,10 @@ cp build/mw/func_004DAF00.o build/assembly/asm/b3/_unclassified/func_004DAF00.o
 cp build/mw/func_004DCD10.o build/assembly/asm/b3/_unclassified/func_004DCD10.o
 cp build/mw/func_004D6190.o build/assembly/asm/b3/_unclassified/func_004D6190.o
 cp build/mw/func_004DD270.o build/assembly/asm/b3/_unclassified/func_004DD270.o
+cp build/mw/CalculateNextTargetPosition__11CB3AITargetFv.o build/assembly/asm/b3/_unclassified/CalculateNextTargetPosition__11CB3AITargetFv.o
+cp build/mw/HeadsetControlMessageArrivedCallback__17CGtNetworkHeadsetFP17CGtNetworkMessageiPv.o build/assembly/asm/b3/_unclassified/HeadsetControlMessageArrivedCallback__17CGtNetworkHeadsetFP17CGtNetworkMessageiPv.o
+cp build/mw/func_0042B7C0.o build/assembly/asm/b3/_unclassified/func_0042B7C0.o
+cp build/mw/PrepareHardware__7CB3GameFv.o build/assembly/asm/b3/_unclassified/PrepareHardware__7CB3GameFv.o
+cp build/mw/func_002C0DF0.o build/assembly/asm/b3/_unclassified/func_002C0DF0.o
+cp build/mw/func_003D1CA0.o build/assembly/asm/b3/_unclassified/func_003D1CA0.o
+cp build/mw/func_001AB090.o build/assembly/asm/b3/_unclassified/func_001AB090.o
