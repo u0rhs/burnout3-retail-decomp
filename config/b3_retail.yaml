@@ -637,7 +637,7 @@ segments:
       - [0x0631F0, asm, b3/_unclassified/B3TrafficSystem_001631F0]
       - [0x063240, asm, b3/_unclassified/IsSegmentLocked__16CB3TrafficSystemFiUs]
       - [0x0632C0, asm, b3/_unclassified/B3TrafficSystem_001632C0]
-      - [0x063700, asm, game/unit_00163700]
+      - [0x063700, asm, b3/_unclassified/UseNextTriggerData__16CB3TrafficSystemFf]
       - [0x063DD0, asm, b3/_unclassified/B3TrafficSystem_00163DD0]
       - [0x063E90, asm, b3/_unclassified/func_00163E90]
       - [0x0640A0, asm, game/unit_001640A0]

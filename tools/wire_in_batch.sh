@@ -4817,3 +4817,4 @@ cp build/mw/func_00421AF0.o build/assembly/asm/b3/_unclassified/func_00421AF0.o
 cp build/mw/func_0042C600.o build/assembly/asm/b3/_unclassified/func_0042C600.o
 cp build/mw/func_004482A0.o build/assembly/asm/b3/_unclassified/func_004482A0.o
 cp build/mw/Prepare__8CB3ScoreFi.o build/assembly/asm/b3/_unclassified/Prepare__8CB3ScoreFi.o
+cp build/mw/UseNextTriggerData__16CB3TrafficSystemFf.o build/assembly/asm/b3/_unclassified/UseNextTriggerData__16CB3TrafficSystemFf.o

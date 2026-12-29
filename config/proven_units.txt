@@ -4889,3 +4889,4 @@
 0x42C600,0x758,1,func_0042C600,src/b3/_unclassified/func_0042C600.cpp
 0x4482A0,0x690,1,func_004482A0,src/b3/_unclassified/func_004482A0.cpp
 0x15C340,0x660,1,Prepare__8CB3ScoreFi,src/b3/_unclassified/Prepare__8CB3ScoreFi.cpp
+0x163700,0x6D0,1,UseNextTriggerData__16CB3TrafficSystemFf,src/b3/_unclassified/UseNextTriggerData__16CB3TrafficSystemFf.cpp
