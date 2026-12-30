@@ -641,3 +641,49 @@ fix3-C (cond pairs, build/vt/fix3/notes_C.txt; 11 of 33 symbols real):
 - Gaps closed: func_002BEDB0 returns func_00272EA0's int (byte-identical `j`); B3ConvexHullCollide's func_002B7F70 takes 2
   arguments (the a2 at the call is a register leftover; disassembly identical); CGt2dFont +0x10 is a float [C 0x381784]
   (headsafe 44 same). Gate: verify_all 3755 SAME, 0 not identical; MATCHES RETAIL.
+
+## match/near-miss-batch (2026-12-30), rules from the near-miss archives turned exact [C on the cited functions]
+
+Starting point: **an annealed or permuted draft with the lowest score is often the wrong base.** Rewriting the function plainly
+from retail's asm, then varying declarations, finished many that the drafts did not (UseNextTriggerData: 49 changed -> 0). Drafts
+can also hold wrong logic (func_003D76C0's draft has `19.2f` where retail has `0.1f`): check every literal against the asm.
+
+Registers and locals
+- **A `const` local copy is not copy-propagated**: `const float step = dt;`, `UnkStruct * const self = self_;`. Use it to
+  move the callee-saved order or to keep a second register. [func_00461A70, func_004482A0, UseNextTriggerData]
+- **One function-scope local shared by several loops is not forward-substituted; a per-loop one is.** A shared `v = &a[i];` keeps
+  retail's `addiu base,base,4` that a loop-scope `T * v` folds into the store offset. [UseNextTriggerData; func_002FB890]
+- The position of an uninitialised declaration sets its register order (later declared -> lower register). [Prepare__17CB3PhysicsManager]
+- In-place updates (`x -= ..; n >>= 5; row += x;`) keep the variable's register. [func_00343A50, ApplyNewFormation]
+- Writing through an inline's reference parameter keeps one register per variable (no web splitting). [func_0030B190]
+- Repeat the full array expression at each use instead of caching a pointer when retail recomputes it per branch. [func_0042B7C0]
+
+Control flow
+- Plain `break;` in every case with one shared trailing statement; an early `return` in a case sends its body elsewhere. [UpdateVoIP, UseNextTriggerData]
+- Out-of-line blocks: swap the if/else arms before trying anything else. [func_00342090, UseNextTriggerData]
+- `x < 1` and `x <= 0` place blocks differently; so do `if (p)` and `if (p != 0)`. [func_002FB890]
+- `case 0: default:` stops the default block reusing the switch's compare constant. [func_00432AB0]
+- `any = any || f(g);` gives `sltu; bnez`; `n = c ? 2 : 1` gives `movz`, an if-assign does not. [func_00447E50]
+- A `switch` compare chain is emitted in reverse case order. [func_00395A40]
+- A store in the delay slot of a null check means the store comes before the check in source.
+
+Constants and globals
+- Tables and constants written by static initialisers must be declared `const` for loop-invariant hoisting. [func_003A5A00, SetupTable]
+- Objects of 8 bytes or less become `$gp`-relative; declare them as unsized arrays when retail uses `lui`.
+- Two zero stores that each rebuild the base address are `float` members set to `0.0f`. [Prepare__17CB3EffectsManager]
+- `const int & q = (const int &)GetTime().v;` gives the un-folded `addiu v0,sp,K; lw 0(v0)`.
+
+Structs, calls and stack
+- **Array members copy as a grouped 4 loads / 4 stores, separate fields one by one.** Model same-type runs as arrays. [3 functions, 7,348 bytes]
+- Stack slots of `CGtV2d(...)` temporaries go high to low in source order: read the assignment order off the frame. [func_003B90E0]
+- An inlined function's temporaries come after the caller's own; if retail's order differs, that block is itself an inline. 
+- A call argument that only reuses a compare register means the callee takes fewer arguments (func_00468850); a constant built into an
+  argument register and not reloaded means one is missing. [func_003F3B00]
+- By-value class arguments make a second stack slot; where retail has one slot the declaration here takes `const T &` under the
+  retail by-value symbol. [G as to the original source; Prepare__8CB3ScoreFi]
+- Port a proven sibling's text first (func_003F7AE0 from func_003F8040, func_00432AB0 from func_00433C80).
+
+Limits
+- Static initialisers with several vector constants need a labelled volatile load to fix the constant order (the FAKEMATCH notes in
+  func_004D*.cpp). Changing the shared header instead breaks proven units (42 to 49 differ), so it stays per unit. [G] as source.
+- Open: the `sscanf(&a[0..3])` address-parsing family (func_00230480 and siblings) is a register tie that depends on the compile host (N165).

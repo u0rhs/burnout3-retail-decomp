@@ -9,8 +9,8 @@ filed in Criterion's own folder structure.</p>
 
 <!-- badges:start -->
 <p align="center">
-  <a href="#progress"><img alt="Functions byte-matched 82.4%" src="https://img.shields.io/badge/functions%20matched-82.4%25-2ea043?style=for-the-badge&labelColor=0d1117"></a>
-  <a href="#progress"><img alt="Code byte-matched 49.2%" src="https://img.shields.io/badge/code%20matched-49.2%25-2ea043?style=for-the-badge&labelColor=0d1117"></a>
+  <a href="#progress"><img alt="Functions byte-matched 86.9%" src="https://img.shields.io/badge/functions%20matched-86.9%25-2ea043?style=for-the-badge&labelColor=0d1117"></a>
+  <a href="#progress"><img alt="Code byte-matched 60.0%" src="https://img.shields.io/badge/code%20matched-60.0%25-2ea043?style=for-the-badge&labelColor=0d1117"></a>
   <a href="#progress"><img alt="Code with complete C 100.0%" src="https://img.shields.io/badge/code%20with%20complete%20C-100.0%25-388bfd?style=for-the-badge&labelColor=0d1117"></a>
   <a href="#progress"><img alt="Game functions with a name 48%" src="https://img.shields.io/badge/game%20names-48%25-8957e5?style=for-the-badge&labelColor=0d1117"></a>
   <a href="#target"><img alt="Build matches retail" src="https://img.shields.io/badge/build-matches%20retail-1f6feb?style=for-the-badge&labelColor=0d1117"></a>
@@ -39,8 +39,8 @@ filed in Criterion's own folder structure.</p>
 
 | State | Functions | | Code | |
 |:---|---:|---:|---:|---:|
-| 🟩 &nbsp;**Byte-matched** | 4,655 | 82.4% | 1.33 MB | 49.2% |
-| 🟦 &nbsp;**Complete C** | 997 | 17.6% | 1.38 MB | 50.8% |
+| 🟩 &nbsp;**Byte-matched** | 4,914 | 86.9% | 1.63 MB | 60.0% |
+| 🟦 &nbsp;**Complete C** | 738 | 13.1% | 1.08 MB | 40.0% |
 | 🟧 &nbsp;**Partial C** | 0 | 0.0% | 0 KB | 0.0% |
 | ⬛ &nbsp;**No C yet** | 0 | 0.0% | 0 KB | 0.0% |
 | **Total game code** | **5,652** | | **2.71 MB** | |
@@ -49,7 +49,7 @@ filed in Criterion's own folder structure.</p>
 - **Complete C:** behaviour-equivalent to retail and audited against it (`tools/behaviour_audit.py`), but compiles to different bytes. Lives in `src/nonmatching/` for the PC port.
 - **Partial C:** drafted, with regions still missing.
 
-<sub>170 of 355 known source files complete &middot; 173 started &middot; 4,630 units proven &middot; pipeline cycle 823 &middot; updated 2026-11-09 (commit #5522) &middot; game code only; only byte-matched code counts toward the match, and non-matching C is never linked into the matching build</sub>
+<sub>170 of 355 known source files complete &middot; 173 started &middot; 4,887 units proven &middot; pipeline cycle 823 &middot; updated 2026-12-30 &middot; game code only; only byte-matched code counts toward the match, and non-matching C is never linked into the matching build</sub>
 
 <sub>Function names: game code 2,692 of 5,641 named (48%), 2,949 still `func_XXXXXXXX`; libraries 2,565 of 3,454 named (74%), 889 still `func_XXXXXXXX` (glabels in `assembly/asm`)</sub>
 
